@@ -1,0 +1,28 @@
+{
+  "_note": "All thresholds and weights are EXAMPLES. Confirm them with a physiotherapist before use with patients.",
+  "id": "shoulder_abduction",
+  "name": "Shoulder abduction",
+  "camera_view": "front",
+  "setup_hint": "Face the camera. Show your upper body and hips. Raise the arm to the side.",
+  "angle": {"points": ["hip", "shoulder", "elbow"], "label": "Shoulder"},
+  "direction": "increase",
+  "rest_angle": 20,
+  "enter_angle": 60,
+  "exit_angle": 35,
+  "target_angle": 150,
+  "rom_tolerance": 10,
+  "min_rep_seconds": 0.8,
+  "required": ["shoulder", "elbow", "hip"],
+  "errors": [
+    {"id": "incomplete_rom", "type": "rom", "weight": 10, "dimension": "completeness",
+     "message": {"en": "Raise your arm a little higher.", "ar": "ارفع ذراعك أعلى قليلًا."}},
+    {"id": "trunk_lean", "type": "metric_max", "metric": "trunk_tilt_change", "threshold": 10, "weight": 8,
+     "dimension": "alignment",
+     "message": {"en": "Keep your body straight.", "ar": "حافظ على استقامة جسمك ولا تمِل للجانب."}},
+    {"id": "shoulder_shrug", "type": "metric_max", "metric": "shoulder_elevation", "threshold": 0.35, "weight": 6,
+     "dimension": "stability",
+     "message": {"en": "Relax your shoulder down.", "ar": "أرخِ كتفك إلى الأسفل."}},
+    {"id": "too_fast", "type": "too_fast", "min_seconds": 1.5, "weight": 4, "dimension": "tempo",
+     "message": {"en": "Move more slowly.", "ar": "تحرّك ببطء أكثر."}}
+  ]
+}
