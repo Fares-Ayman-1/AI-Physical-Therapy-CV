@@ -1,0 +1,25 @@
+{
+  "_note": "All thresholds and weights are EXAMPLES. Confirm them with a physiotherapist before use with patients.",
+  "id": "squat",
+  "name": "Deep squat",
+  "camera_view": "side",
+  "setup_hint": "Stand sideways to the camera. Your whole body must be visible.",
+  "angle": {"points": ["hip", "knee", "ankle"], "label": "Knee"},
+  "direction": "decrease",
+  "rest_angle": 170,
+  "enter_angle": 140,
+  "exit_angle": 160,
+  "target_angle": 100,
+  "rom_tolerance": 10,
+  "min_rep_seconds": 0.8,
+  "required": ["shoulder", "hip", "knee", "ankle"],
+  "errors": [
+    {"id": "incomplete_rom", "type": "rom", "weight": 10, "dimension": "completeness",
+     "message": {"en": "Go a little deeper.", "ar": "انزل أعمق قليلًا."}},
+    {"id": "trunk_lean", "type": "metric_max", "metric": "trunk_tilt", "threshold": 50, "weight": 8,
+     "dimension": "alignment",
+     "message": {"en": "Keep your chest up.", "ar": "ارفع صدرك وحافظ على استقامة ظهرك."}},
+    {"id": "too_fast", "type": "too_fast", "min_seconds": 1.5, "weight": 4, "dimension": "tempo",
+     "message": {"en": "Move more slowly.", "ar": "تحرّك ببطء أكثر."}}
+  ]
+}

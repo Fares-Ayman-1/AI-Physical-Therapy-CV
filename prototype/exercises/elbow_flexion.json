@@ -1,0 +1,28 @@
+{
+  "_note": "All thresholds and weights are EXAMPLES. Confirm them with a physiotherapist before use with patients.",
+  "id": "elbow_flexion",
+  "name": "Elbow flexion",
+  "camera_view": "side",
+  "setup_hint": "Stand sideways with the working arm toward the camera.",
+  "angle": {"points": ["shoulder", "elbow", "wrist"], "label": "Elbow"},
+  "direction": "decrease",
+  "rest_angle": 160,
+  "enter_angle": 120,
+  "exit_angle": 145,
+  "target_angle": 50,
+  "rom_tolerance": 10,
+  "min_rep_seconds": 0.8,
+  "required": ["shoulder", "elbow", "wrist", "hip"],
+  "errors": [
+    {"id": "incomplete_rom", "type": "rom", "weight": 10, "dimension": "completeness",
+     "message": {"en": "Bend your elbow a little more.", "ar": "اثنِ كوعك أكثر قليلًا."}},
+    {"id": "upper_arm_drift", "type": "metric_max", "metric": "upper_arm_drift", "threshold": 25, "weight": 8,
+     "dimension": "alignment",
+     "message": {"en": "Keep your upper arm still at your side.", "ar": "ثبّت ذراعك العلوي بجانب جسمك."}},
+    {"id": "body_swing", "type": "metric_max", "metric": "trunk_tilt_change", "threshold": 10, "weight": 6,
+     "dimension": "stability",
+     "message": {"en": "Don't swing your body.", "ar": "لا تهزّ جسمك."}},
+    {"id": "too_fast", "type": "too_fast", "min_seconds": 1.5, "weight": 4, "dimension": "tempo",
+     "message": {"en": "Move more slowly.", "ar": "تحرّك ببطء أكثر."}}
+  ]
+}
