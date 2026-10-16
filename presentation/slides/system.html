@@ -1,0 +1,87 @@
+<section id="system" data-transition="fade" style="background:#f6f7f4;color:#3d4757;font-family:'Plus Jakarta Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<p style="font-size:24px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#2e6fb7">Architecture and tools</p>
+<h2 style="font-size:64px;font-weight:700;line-height:1.15;color:#1b2433">How the system fits together</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:12px;align-items:stretch">
+<div style="flex:1;background:#e8eef5;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<h3 style="font-size:30px;font-weight:700;color:#1b2433">1 · Before launch</h3>
+<p style="font-size:24px;line-height:1.4;color:#5b6676">Like school: the system learns from thousands of examples</p>
+</div>
+<div style="background:#fdfdfb;border:1px solid #d0d8e2;border-radius:12px;padding:10px 16px;display:flex;flex-direction:column;gap:2px">
+<p style="font-size:24px;line-height:1.4;font-weight:700;color:#1b2433">Collect recordings of rehab exercises</p>
+<p style="font-size:24px;line-height:1.4;color:#5b6676">9 public datasets</p>
+</div>
+<div style="background:#fdfdfb;border:1px solid #d0d8e2;border-radius:12px;padding:10px 16px;display:flex;flex-direction:column;gap:2px">
+<p style="font-size:24px;line-height:1.4;font-weight:700;color:#1b2433">Train the model (the skill it learns)</p>
+<p style="font-size:24px;line-height:1.4;color:#5b6676">scikit-learn · PyTorch</p>
+</div>
+<div style="background:#fdfdfb;border:1px solid #d0d8e2;border-radius:12px;padding:10px 16px;display:flex;flex-direction:column;gap:2px">
+<p style="font-size:24px;line-height:1.4;font-weight:700;color:#1b2433">Pack the model into one small file</p>
+<p style="font-size:24px;line-height:1.4;color:#5b6676">ONNX</p>
+</div>
+</div>
+<x-connector style="width:40px;align-self:center;color:#5b6676;border-width:4px"></x-connector>
+<div style="flex:1;background:#dbe7f6;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<h3 style="font-size:30px;font-weight:700;color:#1b2433">2 · On the device</h3>
+<p style="font-size:24px;line-height:1.4;color:#5b6676">Like the job itself: live, on the patient's phone or laptop</p>
+</div>
+<div style="background:#fdfdfb;border:1px solid #d0d8e2;border-radius:12px;padding:10px 16px;display:flex;flex-direction:column;gap:2px">
+<p style="font-size:24px;line-height:1.4;font-weight:700;color:#1b2433">The eyes: find 33 body points</p>
+<p style="font-size:24px;line-height:1.4;color:#5b6676">MediaPipe Pose</p>
+</div>
+<div style="background:#fdfdfb;border:1px solid #d0d8e2;border-radius:12px;padding:10px 16px;display:flex;flex-direction:column;gap:2px">
+<p style="font-size:24px;line-height:1.4;font-weight:700;color:#1b2433">The judge: angles, reps, mistakes</p>
+<p style="font-size:24px;line-height:1.4;color:#5b6676">Rules + the trained model</p>
+</div>
+<div style="background:#fdfdfb;border:1px solid #d0d8e2;border-radius:12px;padding:10px 16px;display:flex;flex-direction:column;gap:2px">
+<p style="font-size:24px;line-height:1.4;font-weight:700;color:#1b2433">The coach: shows and speaks feedback</p>
+<p style="font-size:24px;line-height:1.4;color:#5b6676">React web app</p>
+</div>
+</div>
+<x-connector style="width:40px;align-self:center;color:#5b6676;border-width:4px"></x-connector>
+<div style="flex:1;background:#f6e7d6;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<h3 style="font-size:30px;font-weight:700;color:#1b2433">3 · Online server</h3>
+<p style="font-size:24px;line-height:1.4;color:#5b6676">Server = a computer on the internet that keeps everyone's data</p>
+</div>
+<div style="background:#fdfdfb;border:1px solid #d0d8e2;border-radius:12px;padding:10px 16px;display:flex;flex-direction:column;gap:2px">
+<p style="font-size:24px;line-height:1.4;font-weight:700;color:#1b2433">The messenger (API): receives the numbers</p>
+<p style="font-size:24px;line-height:1.4;color:#5b6676">FastAPI</p>
+</div>
+<div style="background:#fdfdfb;border:1px solid #d0d8e2;border-radius:12px;padding:10px 16px;display:flex;flex-direction:column;gap:2px">
+<p style="font-size:24px;line-height:1.4;font-weight:700;color:#1b2433">The filing cabinet (database)</p>
+<p style="font-size:24px;line-height:1.4;color:#5b6676">PostgreSQL</p>
+</div>
+<div style="background:#fdfdfb;border:1px solid #d0d8e2;border-radius:12px;padding:10px 16px;display:flex;flex-direction:column;gap:2px">
+<p style="font-size:24px;line-height:1.4;font-weight:700;color:#1b2433">The therapist's desk: dashboard &amp; alerts</p>
+<p style="font-size:24px;line-height:1.4;color:#5b6676">React web app</p>
+</div>
+</div>
+</div>
+<div style="background:#1b2b4a;border-radius:12px;padding:12px 24px;display:flex;flex-direction:row;align-items:center;gap:16px">
+<x-icon name="Lock" style="color:#e9a25a;width:32px;height:32px"></x-icon>
+<p style="font-size:24px;line-height:1.4;color:#f6f7f4"><b>Privacy:</b> video never leaves the device. Only numbers travel: a report card, not a video of the exam.</p>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1000px;font-size:24px;color:#5b6676">AI Physical Therapy · DEPI 2026</p>
+<p style="position:absolute;right:128px;bottom:64px;width:200px;font-size:24px;color:#5b6676;text-align:right">7 / 15</p>
+<aside>This is the whole system in one picture. The code lives in three places. Read it left to right.
+
+Box 1, before launch: this is like school. On our own computers, we collect recordings of people doing rehab exercises. Then we train a model. A model is simply the skill the computer learns from examples, like a student who has seen thousands of solved exercises. Finally we pack that model into one small file so phones and browsers can open it. The tool names in grey are for the engineers in the room: scikit-learn and PyTorch are the standard Python toolkits for training models, and ONNX is a common file format for a trained model.
+
+Box 2, on the device: this is the job itself, live, on the patient's own phone or laptop. Three parts work together:
+- The eyes: MediaPipe, a free tool from Google, finds the 33 body points.
+- The judge: our rules plus the trained model turn those points into angles, repetitions and mistakes.
+- The coach: the screen and voice that give feedback. It is a web app built with React, so it opens in a normal browser, with nothing to install.
+
+Box 3, the online server. A server is just a computer on the internet that keeps everyone's data in one place.
+- The messenger, called an API, receives the numbers from the patient's device. We build it with FastAPI.
+- The filing cabinet, called a database, stores every session. We use PostgreSQL.
+- The therapist's desk is the dashboard with charts and alerts.
+
+The dark bar at the bottom is the key design choice: the video never leaves the patient's device. Only numbers travel. Like mailing the teacher a report card instead of a video of the whole exam.
+
+Likely question: "Why do the heavy work on the phone and not on a powerful server?" Answer: it's faster (feedback in under a third of a second), it keeps health data private, and it costs almost nothing to run.</aside>
+</section>

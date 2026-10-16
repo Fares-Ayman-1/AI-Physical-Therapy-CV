@@ -1,0 +1,107 @@
+<section id="seeing" data-transition="fade" style="background:#f6f7f4;color:#3d4757;font-family:'Plus Jakarta Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<p style="font-size:24px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#2e6fb7">The computer vision part</p>
+<h2 style="font-size:64px;font-weight:700;line-height:1.15;color:#1b2433">How the camera "sees" movement</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:16px;align-items:stretch">
+<div style="flex:1;background:#fdfdfb;border:1px solid #d8dee6;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<h3 style="font-size:30px;font-weight:700;color:#1b2433">1 · Find the body</h3>
+<div style="position:relative;width:440px;height:240px;align-self:center">
+<svg aria-label="A stick figure inside a camera frame, with blue dots on every joint" style="position:absolute;left:0;top:0" width="440" height="240" viewBox="0 0 440 240">
+<g fill="none" stroke="#9aa8bb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M110 38 L110 8 L140 8"/>
+<path d="M300 8 L330 8 L330 38"/>
+<path d="M110 202 L110 232 L140 232"/>
+<path d="M330 202 L330 232 L300 232"/>
+</g>
+<g fill="none" stroke="#b8c4d6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="220" cy="36" r="20"/>
+<path d="M220 56 L220 72"/>
+<path d="M184 72 L256 72"/>
+<path d="M184 72 L194 150"/>
+<path d="M256 72 L246 150"/>
+<path d="M194 150 L246 150"/>
+<path d="M184 72 L160 116 L150 158"/>
+<path d="M256 72 L280 116 L290 158"/>
+<path d="M194 150 L190 192 L186 226"/>
+<path d="M246 150 L250 192 L254 226"/>
+</g>
+<g fill="#2e6fb7">
+<circle cx="212" cy="32" r="4"/>
+<circle cx="228" cy="32" r="4"/>
+<circle cx="220" cy="41" r="4"/>
+<circle cx="184" cy="72" r="7"/>
+<circle cx="256" cy="72" r="7"/>
+<circle cx="160" cy="116" r="7"/>
+<circle cx="280" cy="116" r="7"/>
+<circle cx="150" cy="158" r="7"/>
+<circle cx="290" cy="158" r="7"/>
+<circle cx="194" cy="150" r="7"/>
+<circle cx="246" cy="150" r="7"/>
+<circle cx="190" cy="192" r="7"/>
+<circle cx="250" cy="192" r="7"/>
+<circle cx="186" cy="226" r="7"/>
+<circle cx="254" cy="226" r="7"/>
+</g>
+</svg>
+</div>
+<div style="background:#e8eef5;border-left:6px solid #2e6fb7;border-radius:0px 12px 12px 0px;padding:12px 20px">
+<p style="font-size:24px;line-height:1.4;color:#1b2433"><b>Pose estimation</b> = AI that finds 33 body points in every video frame, like connect-the-dots.</p>
+</div>
+</div>
+<x-connector style="width:40px;align-self:center;color:#9aa8bb;border-width:3px"></x-connector>
+<div style="flex:1;background:#fdfdfb;border:1px solid #d8dee6;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<h3 style="font-size:30px;font-weight:700;color:#1b2433">2 · Measure the angle</h3>
+<div style="position:relative;width:440px;height:240px;align-self:center">
+<svg aria-label="A leg seen from the side: hip, knee and ankle dots joined by lines, with a 100 degree angle marked at the knee" style="position:absolute;left:0;top:0" width="440" height="240" viewBox="0 0 440 240">
+<g fill="none" stroke="#b8c4d6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+<path d="M150 30 L290 120 L250 215"/>
+</g>
+<path d="M 272.6 161.5 A 45 45 0 0 1 252.1 95.7" fill="none" stroke="#d9822b" stroke-width="6" stroke-linecap="round"/>
+<g fill="#2e6fb7">
+<circle cx="150" cy="30" r="10"/>
+<circle cx="290" cy="120" r="10"/>
+<circle cx="250" cy="215" r="10"/>
+</g>
+</svg>
+<p style="position:absolute;left:40px;top:13px;width:92px;font-size:24px;font-weight:700;color:#1b2433;text-align:right">Hip</p>
+<p style="position:absolute;left:312px;top:103px;width:100px;font-size:24px;font-weight:700;color:#1b2433">Knee</p>
+<p style="position:absolute;left:272px;top:198px;width:100px;font-size:24px;font-weight:700;color:#1b2433">Ankle</p>
+<p style="position:absolute;left:156px;top:112px;width:80px;font-size:24px;font-weight:800;color:#a8560f;text-align:right">100°</p>
+</div>
+<div style="background:#e8eef5;border-left:6px solid #2e6fb7;border-radius:0px 12px 12px 0px;padding:12px 20px">
+<p style="font-size:24px;line-height:1.4;color:#1b2433"><b>Joint angle</b> = how bent a joint is, measured from three points, like a protractor.</p>
+</div>
+</div>
+<x-connector style="width:40px;align-self:center;color:#9aa8bb;border-width:3px"></x-connector>
+<div style="flex:1;background:#fdfdfb;border:1px solid #d8dee6;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px">
+<h3 style="font-size:30px;font-weight:700;color:#1b2433">3 · Count the reps</h3>
+<div style="position:relative;width:440px;height:240px;align-self:center">
+<svg aria-label="The knee angle over time dips twice past two dashed lines, counted as rep 1 and rep 2; a small wobble that crosses only one line is not counted" style="position:absolute;left:0;top:0" width="440" height="240" viewBox="0 0 440 240">
+<path d="M0 130.5 L405 130.5" fill="none" stroke="#d9822b" stroke-width="4" stroke-dasharray="12 8"/>
+<path d="M0 84.5 L405 84.5" fill="none" stroke="#5b6676" stroke-width="4" stroke-dasharray="4 6"/>
+<path d="M0 61.5 C 30 61.5, 40 222.5, 70 222.5 C 100 222.5, 110 61.5, 140 61.5 C 160 61.5, 175 107.5, 190 107.5 C 205 107.5, 215 61.5, 230 61.5 C 260 61.5, 270 222.5, 300 222.5 C 330 222.5, 340 61.5, 370 61.5 L 400 61.5" fill="none" stroke="#2e6fb7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<p style="position:absolute;left:30px;top:0px;width:80px;font-size:24px;font-weight:700;color:#2e6fb7;text-align:center">Rep 1</p>
+<p style="position:absolute;left:125px;top:0px;width:130px;font-size:24px;color:#5b6676;text-align:center">Not a rep</p>
+<p style="position:absolute;left:260px;top:0px;width:80px;font-size:24px;font-weight:700;color:#2e6fb7;text-align:center">Rep 2</p>
+<p style="position:absolute;left:412px;top:67px;width:28px;font-size:24px;font-weight:700;color:#5b6676">2</p>
+<p style="position:absolute;left:412px;top:113px;width:28px;font-size:24px;font-weight:700;color:#a8560f">1</p>
+</div>
+<div style="background:#e8eef5;border-left:6px solid #2e6fb7;border-radius:0px 12px 12px 0px;padding:12px 20px">
+<p style="font-size:24px;line-height:1.4;color:#1b2433"><b>Repetition (rep)</b> = one full movement. It counts only after passing line 1, then line 2, like a turnstile.</p>
+</div>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1000px;font-size:24px;color:#5b6676">AI Physical Therapy · DEPI 2026</p>
+<p style="position:absolute;right:128px;bottom:64px;width:200px;font-size:24px;color:#5b6676;text-align:right">6 / 15</p>
+<aside>How does a normal camera understand movement? In three simple steps. This part of the project is called computer vision: teaching computers to understand pictures and video.
+
+Step 1, find the body (left panel). A video is just a fast series of pictures, about 30 every second. For each picture, a ready-made AI tool from Google called MediaPipe finds 33 points on the body: shoulders, elbows, wrists, hips, knees, ankles, and a few on the face. This is called pose estimation. Think of it as connect-the-dots, done automatically 30 times a second. It runs on the patient's own device, so the video never has to leave it.
+
+Step 2, measure the angle (middle panel). Take three dots, for example hip, knee and ankle. They form an angle at the knee, exactly like putting a protractor on the leg. Here the knee is bent to 100 degrees. That is the joint angle. Because it's an angle, it doesn't matter if the person is tall or short, or near or far from the camera.
+
+Step 3, count the repetitions (right panel). The blue line is the knee angle over time during squats: going down, coming back up. A repetition, or rep, is one full movement. To count a rep, the angle must go past line 1 on the way down, and then past line 2 on the way back up. It works like a turnstile: you have to go all the way through. The small wobble in the middle crosses only one line, so it is not counted. This stops shaky or half movements from being counted as reps.
+
+Likely question: "Why not just count when the angle hits one number?" Answer: the measurement shakes a little, so one line would count the same rep many times. Two lines fix that.</aside>
+</section>

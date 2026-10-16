@@ -1,0 +1,61 @@
+<section id="ai" data-transition="fade" style="background:#f6f7f4;color:#3d4757;font-family:'Plus Jakarta Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:32px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<p style="font-size:24px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#2e6fb7">The AI part</p>
+<h2 style="font-size:64px;font-weight:700;line-height:1.15;color:#1b2433">What comes out, and why it matters</h2>
+<p style="font-size:30px;line-height:1.4;color:#5b6676">In: body points from the camera, frame after frame. Out: answers to four questions.</p>
+</div>
+<div style="display:flex;flex-direction:row;gap:32px;align-items:start">
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<div style="display:grid;grid-template-columns:repeat(2, 1fr);gap:16px">
+<div style="background:#fdfdfb;border:1px solid #d8dee6;border-radius:16px;padding:20px 24px;display:flex;flex-direction:column;gap:4px">
+<h3 style="font-size:30px;font-weight:700;color:#1b2433">1. Which exercise is this?</h3>
+<p style="font-size:24px;line-height:1.4;color:#5b6676">Why: so the right rules are used</p>
+</div>
+<div style="background:#fdfdfb;border:1px solid #d8dee6;border-radius:16px;padding:20px 24px;display:flex;flex-direction:column;gap:4px">
+<h3 style="font-size:30px;font-weight:700;color:#1b2433">2. Was this rep done right?</h3>
+<p style="font-size:24px;line-height:1.4;color:#5b6676">Why: so only good reps count</p>
+</div>
+<div style="background:#fdfdfb;border:1px solid #d8dee6;border-radius:16px;padding:20px 24px;display:flex;flex-direction:column;gap:4px">
+<h3 style="font-size:30px;font-weight:700;color:#1b2433">3. Which mistake happened?</h3>
+<p style="font-size:24px;line-height:1.4;color:#5b6676">Why: so the patient knows what to fix</p>
+</div>
+<div style="background:#fdfdfb;border:1px solid #d8dee6;border-radius:16px;padding:20px 24px;display:flex;flex-direction:column;gap:4px">
+<h3 style="font-size:30px;font-weight:700;color:#1b2433">4. How good was the session?</h3>
+<p style="font-size:24px;line-height:1.4;color:#5b6676">Why: a score from 0 to 100 shows progress week by week</p>
+</div>
+</div>
+<div style="background:#e8eef5;border-left:6px solid #2e6fb7;border-radius:0px 12px 12px 0px;padding:12px 20px">
+<p style="font-size:24px;line-height:1.4;color:#1b2433"><b>Rules first:</b> clear limits based on physiotherapy references, easy to explain. <b>Machine learning on top:</b> the computer learns from thousands of labelled examples, like a trainee therapist, to catch subtler mistakes.</p>
+</div>
+</div>
+<div style="width:600px;background:#fdfdfb;border:1px solid #d8dee6;border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#2e6fb7">Example session report</p>
+<p style="font-size:24px;line-height:1.4;font-style:italic;color:#5b6676">Illustrative, from our proposal. Not a real patient.</p>
+<table style="width:544px;font-size:24px;color:#1b2433">
+<tr><td style="width:38%;color:#5b6676">Patient</td><td style="width:62%">Ahmed, knee (ACL), week 4</td></tr>
+<tr style="background:#eef2f6"><td style="color:#5b6676">Exercise</td><td>Knee extension</td></tr>
+<tr><td style="color:#5b6676">Reps</td><td>20: 17 correct, 3 not</td></tr>
+<tr style="background:#eef2f6"><td style="color:#5b6676">Best angle</td><td>105° (target 110°)</td></tr>
+<tr><td style="color:#5b6676">Mistakes</td><td>Knee not fully straight ×2, too fast ×1</td></tr>
+<tr style="background:#eef2f6"><td style="color:#5b6676">Pain</td><td>3 / 10</td></tr>
+<tr><td style="color:#5b6676">Score</td><td>89%</td></tr>
+</table>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1000px;font-size:24px;color:#5b6676">AI Physical Therapy · DEPI 2026</p>
+<p style="position:absolute;right:128px;bottom:64px;width:200px;font-size:24px;color:#5b6676;text-align:right">9 / 15</p>
+<aside>What does the "AI" actually do? What goes in is the stream of body points from the camera, frame after frame. What comes out are answers to four questions (point to the four cards):
+
+1. Which exercise is this? So the app applies the right rules. A squat and a shoulder raise are judged very differently.
+2. Was this repetition done right? So only good repetitions count toward the plan.
+3. Which mistake happened? For example: not going deep enough, leaning the trunk, or moving too fast. This is what lets the app say exactly what to fix.
+4. How good was the whole session? We combine everything into one score from 0 to 100. In our prototype the score is 35% how far the joint moved compared with the target, 35% the share of correct repetitions, 15% steady pace, and 15% a steady body. That one number lets patient and therapist see progress week by week.
+
+How do we answer these? Two layers (point to the blue box):
+- Rules first. Clear limits, like "the knee must reach 100 degrees", based on physiotherapy references. Rules are easy to explain and work from day one.
+- Machine learning on top. Machine learning means the computer learns from thousands of labelled examples instead of hand-written rules, like a trainee therapist who has watched thousands of good and bad repetitions. It catches subtler mistakes the rules miss.
+
+On the right is what the therapist receives after a session. This is the example from our proposal, so it is illustrative, not a real patient: Ahmed did 20 repetitions, 17 correct. His best knee angle was 105 degrees against a target of 110. Two times he didn't fully straighten his knee, once he went too fast. Pain 3 out of 10, score 89%.
+
+Why it matters: the therapist gets objective numbers from every home session, not just a guess.</aside>
+</section>
