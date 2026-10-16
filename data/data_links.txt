@@ -1,0 +1,74 @@
+AI Physical Therapy — datasets used in the project (updated 2026-10-08)
+=======================================================================
+Every dataset has its own folder here with a README.md that explains it.
+Download:  python data/download_data.py --list      (sizes)
+           python data/download_data.py all         (core files, ~5 GB)
+
+TRAINING
+--------
+1. UI-PRMD — 10 rehab movements, correct/incorrect, Vicon + Kinect skeletons (PDDL, free)      -> 01_UI-PRMD/
+   https://zenodo.org/records/23104965
+   Size: 1.26 GB (all 7 files)
+
+2. IntelliRehabDS — 9 upper-body exercises, 15 patients + 14 healthy, Kinect v2 (CC BY 4.0)    -> 02_IntelliRehabDS/
+   https://zenodo.org/records/4610859
+   NOTE: download only SkeletonData.zip (199 MB), not the 41 GB of depth images
+
+3. KERAAL — 3 low-back-pain exercises, error type + body part + error timing,                  -> 03_KERAAL/
+   video + Kinect + OpenPose + BlazePose (CC BY-NC-SA, free)
+   https://keraal.enstb.org/KeraalDataset.html
+   Files: https://keraal.enstb.org/data/group1A.tar.xz (1.47 GB, labelled patients)
+          https://keraal.enstb.org/data/group2A.tar.xz (0.35 GB, labelled healthy)
+          https://keraal.enstb.org/data/group3.tar.xz  (8.71 GB, healthy making errors) — DOWNLOADED
+   NOTE: use https:// — plain http:// was redirected by the Internet provider
+   Annotation guide (French, 534 kB): https://github.com/nguyensmai/KeraalDataset/blob/main/annotate_videos/LabellisationDesVideos_fr.pdf
+            -> 03_KERAAL/archives/  (local only) — DOWNLOADED
+
+4. ExeCheck — 10 rehab exercises, 7 healthy people, correct + incorrect pairs,                 -> 04_ExeCheck/
+   Azure Kinect RGB-D + 3D joints, mistakes + joints of attention (CC BY 4.0 per paper)
+   https://www.cs.bu.edu/faculty/betke/ExeChecker
+   Dropbox: https://www.dropbox.com/scl/fo/afw5kn4tq12sd7t22nib9/AGmMX0ogpzWtmUxqy2JXGvE?rlkey=utbatchbzwfafj5zg82xkp2cz&dl=0
+            (whole folder 48 GB; we take processed_dataset 139 MB + processing_scripts 32 kB)
+   Paper:   https://arxiv.org/abs/2412.10573
+
+5. KIMORE — 5 rehab exercises, 78 people (34 patients), Kinect v2, clinical scores              -> 05_KIMORE/
+   Skeleton + depth (free): https://drive.google.com/drive/folders/1b1anGzSytePiCUyoz8AlGMV2G54e_ZeC
+                            (folders: CG = healthy controls, GPP = patients)
+                            we take the CSV + Excel files (0.47 GB); depth videos ~9 GB optional
+   RGB video: by email request + signed EULA — Prof. Marianna Capecci / Prof. Luca Romeo (see the paper)
+   Paper:   https://ieeexplore.ieee.org/document/8736767
+   Rep annotations (third party, no license file; local check only, not uploaded):
+            https://github.com/abediai/repetition-segmentation  (folder "Kimore Segmentation Annotations",
+            2 CSV files, 90 kB) -> 05_KIMORE/rep_annotations/   — DOWNLOADED
+
+TESTING
+-------
+6. MobiPhysio — 3,686 phone videos, 9 range-of-motion exercises, 58 people,                    -> 06_MobiPhysio/
+   physiotherapist scores 0-100 (CC0 1.0)
+   Data:    https://doi.org/10.7910/DVN/XSI0QN   (Harvard Dataverse, 159 GB in total)
+            we take the scores CSV + a ~1 GB test set of videos
+   Article: https://www.sciencedirect.com/science/article/pii/S2352340926001885 (Data in Brief, 2026)
+
+RESEARCH
+--------
+7. QEVD-FIT-COACH — workout videos with timed live coaching feedback                           -> 07_QEVD-FIT-COACH/
+   (Qualcomm research-only license)
+   Kaggle copy (CVPR 2025 competition part, 100 videos, 1.47 GB, needs Kaggle login) — DOWNLOADED
+   NOTE: this copy has exercise start/end times only, NO coach comments:
+            https://www.kaggle.com/datasets/martinp77/qevd-fit-coach
+   Official (149 + 74 videos, needs Qualcomm login): https://www.qualcomm.com/developer/software/qevd-dataset
+
+8. QEVD-FIT-300K — 289k short labelled fitness clips, 148 exercises (QEVD = 474+ hours);       -> 08_QEVD-FIT-300K/
+   needed only for FitAQA's videos (Qualcomm login + research license)
+   https://www.qualcomm.com/developer/software/qevd-dataset
+
+9. FitAQA — 30 bodyweight exercises, 38 form errors in 6 quality dimensions;                   -> 09_FitAQA/
+   annotations only, 1.4 MB (Apache 2.0)
+   https://huggingface.co/datasets/Kelly0510/FitAQA
+   Paper:   https://arxiv.org/abs/2608.08736
+   NOTE: videos are not included — most come from QEVD-FIT-300K (item 8)
+
+REFERENCE ONLY (not used as data)
+---------------------------------
+MyoMechanix — paper in data/2608.26094v1.pdf; we use its ideas (knowledge graph, weighted scoring) only.
+   https://github.com/HaoYin116/MyoMechanix
