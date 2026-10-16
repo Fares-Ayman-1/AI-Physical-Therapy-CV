@@ -1,0 +1,18 @@
+# Datasets are far too big for GitHub: teammates run  python data/download_data.py
+# (the README.md files, data_links.txt and download_data.py ARE uploaded)
+data/*/archives/
+data/*/raw/
+data/*/archive.zip
+data/05_KIMORE/_drive_index.json
+# third-party KIMORE rep annotations (no license file): used locally to check phase 4, never uploaded
+data/05_KIMORE/rep_annotations/
+data/interim/
+data/processed/
+
+# MediaPipe model: re-download with  python prototype/download_model.py full
+prototype/models/*.task
+prototype/reports/
+
+__pycache__/
+*.pyc
+.pytest_cache/
