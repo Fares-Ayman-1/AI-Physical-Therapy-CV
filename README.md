@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AI Physical Therapy
 
 **An AI rehabilitation assistant that turns any phone or laptop camera into a home exercise coach.**
@@ -386,3 +387,6 @@ python data_pipeline/tests/test_split.py
 
 No licence has been chosen for the code yet. Each dataset keeps its own licence (see the data table), and
 none of the data is included in this repository.
+=======
+"# AI-Physical-Therapy-CV" 
+>>>>>>> f0a34b352782e932a5b5cae1fbb8a7df3f9f643c
