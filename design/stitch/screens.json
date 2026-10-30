@@ -1,0 +1,325 @@
+{
+ "project": "projects/14838688067925323817",
+ "designSystem": "assets/4238464335870878336",
+ "screens": {
+  "patient/01-welcome-consent/mobile": {
+   "screen": "projects/14838688067925323817/screens/13f7e8482d9e4d66b3ff2cfbe93831eb",
+   "title": "Patient Onboarding - Welcome & Consent",
+   "device": "MOBILE",
+   "size": [
+    "780",
+    "2390"
+   ],
+   "png": "screens/patient/01-welcome-consent/mobile.png",
+   "html": "screens/patient/01-welcome-consent/mobile.html"
+  },
+  "patient/02-today/desktop": {
+   "screen": "projects/14838688067925323817/screens/7ed695a2cfbc45f7ae6ed58fcded7a5a",
+   "title": "Patient Portal - Today (Desktop)",
+   "device": "DESKTOP",
+   "size": [
+    "2560",
+    "2048"
+   ],
+   "png": "screens/patient/02-today/desktop.png",
+   "html": "screens/patient/02-today/desktop.html"
+  },
+  "patient/02-today/mobile": {
+   "screen": "projects/14838688067925323817/screens/e62aa1d9cada4ca896ffab5504df3a47",
+   "title": "Patient Portal - Today",
+   "device": "MOBILE",
+   "size": [
+    "780",
+    "2544"
+   ],
+   "png": "screens/patient/02-today/mobile.png",
+   "html": "screens/patient/02-today/mobile.html"
+  },
+  "patient/02-today/mobile-ar": {
+   "screen": "projects/14838688067925323817/screens/0aba85a3385546df8b82eaa2c571f600",
+   "title": "Patient Portal - Today (Arabic Mobile)",
+   "device": "MOBILE",
+   "size": [
+    "780",
+    "2108"
+   ],
+   "png": "screens/patient/02-today/mobile-ar.png",
+   "html": "screens/patient/02-today/mobile-ar.html"
+  },
+  "patient/03-exercise-guide/mobile": {
+   "screen": "projects/14838688067925323817/screens/13e626e1c4334dbcbc4a6c2253c53949",
+   "title": "Exercise Guide - Mini Squat",
+   "device": "MOBILE",
+   "size": [
+    "780",
+    "2816"
+   ],
+   "png": "screens/patient/03-exercise-guide/mobile.png",
+   "html": "screens/patient/03-exercise-guide/mobile.html"
+  },
+  "patient/04-camera-setup/mobile": {
+   "screen": "projects/14838688067925323817/screens/85f925d88bba4876a8ba7278b1742bf8",
+   "title": "Camera Setup Check - Mini Squat",
+   "device": "MOBILE",
+   "size": [
+    "780",
+    "2576"
+   ],
+   "png": "screens/patient/04-camera-setup/mobile.png",
+   "html": "screens/patient/04-camera-setup/mobile.html"
+  },
+  "patient/05-live-session/desktop": {
+   "screen": "projects/14838688067925323817/screens/e9ff4b23ceb447f7aec973bb7b7255b7",
+   "title": "Live Exercise Session - Mini Squat (Desktop 1440px)",
+   "device": "DESKTOP",
+   "size": [
+    "2560",
+    "2048"
+   ],
+   "png": "screens/patient/05-live-session/desktop.png",
+   "html": "screens/patient/05-live-session/desktop.html"
+  },
+  "patient/05-live-session/mobile": {
+   "screen": "projects/14838688067925323817/screens/8f515f3089044e18af51151bf2ae8572",
+   "title": "Live Exercise Session - Mini Squat (Mobile)",
+   "device": "MOBILE",
+   "size": [
+    "780",
+    "1768"
+   ],
+   "png": "screens/patient/05-live-session/mobile.png",
+   "html": "screens/patient/05-live-session/mobile.html"
+  },
+  "patient/05-live-session/mobile-ar": {
+   "screen": "projects/14838688067925323817/screens/db64972af7cd45899cbb24bdf3d49235",
+   "title": "جلسة تمرين مباشرة - قرفصاء خفيفة (عربي) - Mobile",
+   "device": "MOBILE",
+   "size": [
+    "780",
+    "1768"
+   ],
+   "png": "screens/patient/05-live-session/mobile-ar.png",
+   "html": "screens/patient/05-live-session/mobile-ar.html"
+  },
+  "patient/06-pain-check/mobile": {
+   "screen": "projects/14838688067925323817/screens/dbc6f51256534e5cb1ad3c4214fdb6de",
+   "title": "Pain Check - Mini Squat",
+   "device": "MOBILE",
+   "size": [
+    "780",
+    "2546"
+   ],
+   "png": "screens/patient/06-pain-check/mobile.png",
+   "html": "screens/patient/06-pain-check/mobile.html"
+  },
+  "patient/07-session-summary/mobile": {
+   "screen": "projects/14838688067925323817/screens/641d10fca2044d43b751b03500c1863e",
+   "title": "Session Summary - Knee Extension",
+   "device": "MOBILE",
+   "size": [
+    "780",
+    "3252"
+   ],
+   "png": "screens/patient/07-session-summary/mobile.png",
+   "html": "screens/patient/07-session-summary/mobile.html"
+  },
+  "patient/08-progress/desktop": {
+   "screen": "projects/14838688067925323817/screens/ee75507451dc4b9c94c54f36f82d8c28",
+   "title": "Patient Portal - My progress (Desktop 1440px)",
+   "device": "DESKTOP",
+   "size": [
+    "2560",
+    "4380"
+   ],
+   "png": "screens/patient/08-progress/desktop.png",
+   "html": "screens/patient/08-progress/desktop.html"
+  },
+  "patient/08-progress/mobile": {
+   "screen": "projects/14838688067925323817/screens/415c28eb6aec472d9bc4282b734a5bfd",
+   "title": "Patient Portal - Progress",
+   "device": "MOBILE",
+   "size": [
+    "780",
+    "2940"
+   ],
+   "png": "screens/patient/08-progress/mobile.png",
+   "html": "screens/patient/08-progress/mobile.html"
+  },
+  "patient/09-settings/mobile": {
+   "screen": "projects/14838688067925323817/screens/f1c7494457e7403d9a02f4564b604378",
+   "title": "Patient Portal - Settings",
+   "device": "MOBILE",
+   "size": [
+    "780",
+    "2426"
+   ],
+   "png": "screens/patient/09-settings/mobile.png",
+   "html": "screens/patient/09-settings/mobile.html"
+  },
+  "shared/01-landing/desktop": {
+   "screen": "projects/14838688067925323817/screens/b126f01b11d045e1bfb102c1de09b421",
+   "title": "AI Physical Therapy - Landing Page",
+   "device": "DESKTOP",
+   "size": [
+    "2560",
+    "6272"
+   ],
+   "png": "screens/shared/01-landing/desktop.png",
+   "html": "screens/shared/01-landing/desktop.html"
+  },
+  "shared/01-landing/mobile": {
+   "screen": "projects/14838688067925323817/screens/5efbbad31ee44b2b9d7a68ce90f4d746",
+   "title": "AI Physical Therapy - Mobile Landing Page",
+   "device": "MOBILE",
+   "size": [
+    "780",
+    "6138"
+   ],
+   "png": "screens/shared/01-landing/mobile.png",
+   "html": "screens/shared/01-landing/mobile.html"
+  },
+  "shared/02-sign-in/desktop": {
+   "screen": "projects/14838688067925323817/screens/2f7e1fd10e47453eae65ed95256ef31e",
+   "title": "Desktop Sign In - AI Physical Therapy",
+   "device": "DESKTOP",
+   "size": [
+    "2560",
+    "2048"
+   ],
+   "png": "screens/shared/02-sign-in/desktop.png",
+   "html": "screens/shared/02-sign-in/desktop.html"
+  },
+  "shared/02-sign-in/mobile": {
+   "screen": "projects/14838688067925323817/screens/37781f734b0a48899a9fb0bf2a145bf8",
+   "title": "Sign In - AI Physical Therapy",
+   "device": "MOBILE",
+   "size": [
+    "780",
+    "1768"
+   ],
+   "png": "screens/shared/02-sign-in/mobile.png",
+   "html": "screens/shared/02-sign-in/mobile.html"
+  },
+  "therapist/01-dashboard/desktop": {
+   "screen": "projects/14838688067925323817/screens/b8ae27831af04ca48bcc4c8d1583d10d",
+   "title": "Physiotherapist Dashboard - Dr. Salma Adel",
+   "device": "DESKTOP",
+   "size": [
+    "2560",
+    "3028"
+   ],
+   "png": "screens/therapist/01-dashboard/desktop.png",
+   "html": "screens/therapist/01-dashboard/desktop.html"
+  },
+  "therapist/01-dashboard/mobile": {
+   "screen": "projects/14838688067925323817/screens/7a10232e42f848f3962c7ec626db85b1",
+   "title": "Physiotherapist Monitoring Dashboard - Mobile",
+   "device": "MOBILE",
+   "size": [
+    "780",
+    "4306"
+   ],
+   "png": "screens/therapist/01-dashboard/mobile.png",
+   "html": "screens/therapist/01-dashboard/mobile.html"
+  },
+  "therapist/01-dashboard/tablet": {
+   "screen": "projects/14838688067925323817/screens/df762cd83255484d89691118ba635ba6",
+   "title": "Physiotherapist Monitoring Dashboard - Tablet",
+   "device": "TABLET",
+   "size": [
+    "2560",
+    "3636"
+   ],
+   "png": "screens/therapist/01-dashboard/tablet.png",
+   "html": "screens/therapist/01-dashboard/tablet.html"
+  },
+  "therapist/02-patients/desktop": {
+   "screen": "projects/14838688067925323817/screens/959d4652a94d4e9aa0aa53f834444c33",
+   "title": "Physiotherapist Portal - Patients List",
+   "device": "DESKTOP",
+   "size": [
+    "2560",
+    "2248"
+   ],
+   "png": "screens/therapist/02-patients/desktop.png",
+   "html": "screens/therapist/02-patients/desktop.html"
+  },
+  "therapist/03-add-patient/desktop": {
+   "screen": "projects/14838688067925323817/screens/3b8d60bdb51e49bab46967141fcde64c",
+   "title": "Add a Patient - Modal Dialog (Desktop)",
+   "device": "DESKTOP",
+   "size": [
+    "2560",
+    "2048"
+   ],
+   "png": "screens/therapist/03-add-patient/desktop.png",
+   "html": "screens/therapist/03-add-patient/desktop.html"
+  },
+  "therapist/04-patient-profile/desktop": {
+   "screen": "projects/14838688067925323817/screens/e3524b60d33144deb34394b45c83224d",
+   "title": "Physiotherapist Portal - Patient Profile: Ahmed Mahmoud",
+   "device": "DESKTOP",
+   "size": [
+    "2560",
+    "3876"
+   ],
+   "png": "screens/therapist/04-patient-profile/desktop.png",
+   "html": "screens/therapist/04-patient-profile/desktop.html"
+  },
+  "therapist/04-patient-profile/tablet": {
+   "screen": "projects/14838688067925323817/screens/12bc1607f3fb48bc8dbe799a45e01e3e",
+   "title": "Patient Profile - Ahmed Mahmoud (Tablet)",
+   "device": "TABLET",
+   "size": [
+    "2560",
+    "4784"
+   ],
+   "png": "screens/therapist/04-patient-profile/tablet.png",
+   "html": "screens/therapist/04-patient-profile/tablet.html"
+  },
+  "therapist/05-session-report/desktop": {
+   "screen": "projects/14838688067925323817/screens/f92ddfdadd5a427aa05589a4dd029b9d",
+   "title": "Session Report Detail - Knee Extension",
+   "device": "DESKTOP",
+   "size": [
+    "2560",
+    "4044"
+   ],
+   "png": "screens/therapist/05-session-report/desktop.png",
+   "html": "screens/therapist/05-session-report/desktop.html"
+  },
+  "therapist/06-plan-builder/desktop": {
+   "screen": "projects/14838688067925323817/screens/ee5300da5e9347e69e3e734461e67898",
+   "title": "Rehab Plan Builder - Ahmed Mahmoud",
+   "device": "DESKTOP",
+   "size": [
+    "2560",
+    "2754"
+   ],
+   "png": "screens/therapist/06-plan-builder/desktop.png",
+   "html": "screens/therapist/06-plan-builder/desktop.html"
+  },
+  "therapist/07-alerts/desktop": {
+   "screen": "projects/14838688067925323817/screens/7f29e65ce2b54c2a8a0e707d3eb1dbf1",
+   "title": "Physiotherapist Portal - Alerts",
+   "device": "DESKTOP",
+   "size": [
+    "2560",
+    "3278"
+   ],
+   "png": "screens/therapist/07-alerts/desktop.png",
+   "html": "screens/therapist/07-alerts/desktop.html"
+  },
+  "therapist/07-alerts/mobile": {
+   "screen": "projects/14838688067925323817/screens/b0f793e1f9ab47478326aa9f8334a927",
+   "title": "Physiotherapist Portal - Alerts (Mobile)",
+   "device": "MOBILE",
+   "size": [
+    "780",
+    "2832"
+   ],
+   "png": "screens/therapist/07-alerts/mobile.png",
+   "html": "screens/therapist/07-alerts/mobile.html"
+  }
+ }
+}

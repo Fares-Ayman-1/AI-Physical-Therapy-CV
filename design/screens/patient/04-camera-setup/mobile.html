@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Camera Setup · Mini Squat - AI Physical Therapy</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "error": "#ba1a1a",
+            "on-secondary-fixed-variant": "#0e4785",
+            "surface-container-highest": "#e2e3e0",
+            "secondary-container": "#8cb7fd",
+            "surface": "#f9faf7",
+            "on-tertiary-fixed-variant": "#6a3c00",
+            "on-tertiary-container": "#c6843f",
+            "background": "#f9faf7",
+            "outline-variant": "#c5c6cf",
+            "outline": "#75777e",
+            "on-error": "#ffffff",
+            "tertiary-fixed": "#ffdcbe",
+            "primary-container": "#1b2b4a",
+            "surface-container-high": "#e7e8e6",
+            "on-secondary": "#ffffff",
+            "on-primary-fixed-variant": "#374667",
+            "on-surface": "#191c1b",
+            "tertiary": "#261200",
+            "secondary-fixed-dim": "#a8c8ff",
+            "on-error-container": "#93000a",
+            "primary-fixed": "#d8e2ff",
+            "on-secondary-container": "#0f4786",
+            "on-surface-variant": "#44474e",
+            "inverse-on-surface": "#f0f1ee",
+            "inverse-primary": "#b7c6ed",
+            "surface-container-low": "#f3f4f1",
+            "inverse-surface": "#2e312f",
+            "surface-container": "#edeeeb",
+            "tertiary-fixed-dim": "#ffb872",
+            "primary-fixed-dim": "#b7c6ed",
+            "on-background": "#191c1b",
+            "surface-bright": "#f9faf7",
+            "on-secondary-fixed": "#001b3c",
+            "surface-tint": "#4f5e80",
+            "secondary": "#305f9f",
+            "surface-variant": "#e2e3e0",
+            "on-tertiary-fixed": "#2d1600",
+            "primary": "#041634",
+            "secondary-fixed": "#d5e3ff",
+            "on-tertiary": "#ffffff",
+            "tertiary-container": "#432400",
+            "surface-dim": "#d9dad7",
+            "surface-container-lowest": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-primary-fixed": "#091b39",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#8393b7"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          fontFamily: {
+            headline: ["Plus Jakarta Sans", "sans-serif"],
+            display: ["Plus Jakarta Sans", "sans-serif"],
+            body: ["Plus Jakarta Sans", "sans-serif"],
+            label: ["Plus Jakarta Sans", "sans-serif"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.15); }
+    }
+    .pulse-dot {
+      animation: pulseGlow 1.8s ease-in-out infinite;
+    }
+    .viewfinder-grid {
+      background-image: 
+        linear-gradient(to right, rgba(201, 212, 227, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(201, 212, 227, 0.07) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased min-h-screen flex flex-col items-center justify-start pb-10 selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- Mobile Canvas Constraint Wrapper -->
+<div class="w-full max-w-lg min-h-screen flex flex-col bg-surface shadow-sm relative">
+<!-- Top App Bar (Task Flow: Linear setup screen with back navigation & language toggle) -->
+<header class="fixed top-0 left-0 right-0 z-50 h-16 flex items-center justify-between px-4 w-full max-w-lg mx-auto bg-surface-container-lowest border-b border-outline-variant shadow-sm transition-all">
+<div class="flex items-center gap-2">
+<a aria-label="Go back to exercises list" class="min-h-[48px] min-w-[48px] inline-flex items-center justify-center rounded-full hover:bg-surface-container-high active:scale-95 transition-all text-primary" href="#back">
+<span class="material-symbols-outlined text-2xl" data-icon="arrow_back">arrow_back</span>
+</a>
+<div class="flex flex-col">
+<span class="font-headline font-bold text-base text-primary tracking-tight leading-tight">Mini squat setup</span>
+<span class="text-xs text-on-surface-variant font-medium">Session preparation</span>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button aria-label="Switch Language" class="h-10 px-3.5 rounded-full border border-outline-variant bg-surface hover:bg-surface-container text-xs font-semibold text-primary tracking-wide transition-colors flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-base" data-icon="translate">translate</span>
+<span>EN | ع</span>
+</button>
+</div>
+</header>
+<!-- Main Content Container with Top Bar Spacing -->
+<main class="flex-1 px-4 pt-20 pb-8 flex flex-col gap-4">
+<!-- Page Header Instructions -->
+<section class="mt-1">
+<div class="flex items-center gap-2 mb-1">
+<span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-primary text-on-primary text-xs font-bold font-headline">1</span>
+<span class="text-xs uppercase tracking-wider font-bold text-on-surface-variant">Step 1 of 2</span>
+</div>
+<h1 class="text-2xl font-headline font-bold text-primary tracking-tight leading-snug">
+          Set up your camera
+        </h1>
+<p class="mt-1.5 text-[15px] sm:text-base leading-relaxed text-on-surface-variant">
+          Place your phone at hip height, 2–3 metres away, with your right side facing the camera. Your whole body must be visible.
+        </p>
+</section>
+<!-- Camera Preview Stage Viewport (#0B111E) -->
+<section class="relative w-full rounded-xl overflow-hidden bg-[#0B111E] border border-[#1B2B4A] shadow-md aspect-[3/4] max-h-[460px] flex flex-col justify-between p-3 select-none">
+<!-- Subtle Alignment Grid -->
+<div class="absolute inset-0 viewfinder-grid opacity-80 pointer-events-none"></div>
+<!-- Calibration Corner Reticles -->
+<div class="absolute top-2.5 left-2.5 w-4 h-4 border-t-2 border-l-2 border-[#C9D4E3]/40 pointer-events-none"></div>
+<div class="absolute top-2.5 right-2.5 w-4 h-4 border-t-2 border-r-2 border-[#C9D4E3]/40 pointer-events-none"></div>
+<div class="absolute bottom-2.5 left-2.5 w-4 h-4 border-b-2 border-l-2 border-[#C9D4E3]/40 pointer-events-none"></div>
+<div class="absolute bottom-2.5 right-2.5 w-4 h-4 border-b-2 border-r-2 border-[#C9D4E3]/40 pointer-events-none"></div>
+<!-- Camera Header Pill Bar -->
+<div class="relative z-10 flex items-center justify-between gap-2">
+<!-- Live Camera Badge with Pulse -->
+<div class="flex items-center gap-1.5 bg-[#041634]/90 backdrop-blur-sm border border-[#2F5E9E]/40 px-2.5 py-1 rounded-full text-white text-xs font-medium"><span class="w-2 h-2 rounded-full bg-[#34C77B] pulse-dot"></span>
+<span class="font-semibold tracking-wide">Live camera</span></div>
+<!-- Exercise & Angle Badge -->
+<div class="bg-[#1B2B4A]/90 border border-[#2F5E9E]/40 px-2.5 py-1 rounded-full text-[11px] font-semibold text-[#C9D4E3] tracking-tight">
+            Mini squat · Side view
+          </div>
+</div>
+<!-- Biomechanical Pose Rig & Human Silhouette SVG Canvas -->
+<div class="relative z-0 flex-1 w-full flex items-center justify-center py-2">
+<svg aria-label="Biomechanical body tracking preview" class="w-full h-full max-h-[300px] overflow-visible" viewbox="0 0 240 320">
+<defs>
+<!-- Target Angle Arc Radial Gradient -->
+<radialgradient cx="50%" cy="50%" id="targetGlow" r="50%">
+<stop offset="0%" stop-color="#E9A25A" stop-opacity="0.4"></stop>
+<stop offset="100%" stop-color="#E9A25A" stop-opacity="0"></stop>
+</radialgradient>
+</defs>
+<!-- Guide Silhouette Target Outline (Dashed reference posture) -->
+<g fill="none" opacity="0.25" stroke="#C9D4E3" stroke-dasharray="4 4" stroke-width="1.5">
+<!-- Head -->
+<circle cx="118" cy="48" r="16"></circle>
+<!-- Torso spine line -->
+<path d="M118 64 L114 140"></path>
+<!-- Hip to Knee to Ankle -->
+<path d="M114 140 L126 210 L112 284"></path>
+<!-- Foot baseline indicator -->
+<line stroke-dasharray="2 2" x1="96" x2="132" y1="284" y2="284"></line>
+</g>
+<!-- Active Skeleton Tracking Bones (#C9D4E3) -->
+<g stroke="#C9D4E3" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+<!-- Head to Shoulder line -->
+<line x1="120" x2="116" y1="46" y2="78"></line>
+<!-- Shoulder to Elbow to Wrist (Side profile resting position) -->
+<line x1="116" x2="108" y1="78" y2="118"></line>
+<line x1="108" x2="118" y1="118" y2="152"></line>
+<!-- Shoulder to Hip -->
+<line x1="116" x2="112" y1="78" y2="142"></line>
+<!-- Hip to Knee -->
+<line x1="112" x2="128" y1="142" y2="212"></line>
+<!-- Knee to Ankle (partially tracked bone) -->
+<line stroke="#E9A25A" stroke-dasharray="6 3" stroke-width="2.5" x1="128" x2="116" y1="212" y2="274"></line>
+</g>
+<!-- Target Knee Flexion Angle Arc Guideline (#E9A25A) -->
+<g>
+<circle cx="128" cy="212" fill="url(#targetGlow)" r="24"></circle>
+<path d="M 121 189 A 24 24 0 0 1 138 234" fill="none" stroke="#E9A25A" stroke-dasharray="3 3" stroke-width="2.5"></path>
+<!-- Target Angle Text Overlay Tag -->
+<rect fill="#041634" height="18" rx="4" stroke="#E9A25A" stroke-width="1" width="46" x="144" y="200"></rect>
+<text fill="#E9A25A" font-family="Plus Jakarta Sans" font-size="10" font-weight="700" text-anchor="middle" x="167" y="213">45° MAX</text>
+</g>
+<!-- Tracking Joint Landmarks -->
+<!-- Head joint -->
+<circle cx="120" cy="46" fill="#34C77B" r="4.5" stroke="#0B111E" stroke-width="2"></circle>
+<!-- Shoulder Joint (Green: Correct / Tracked) -->
+<circle cx="116" cy="78" fill="#34C77B" r="6" stroke="#0B111E" stroke-width="2"></circle>
+<circle cx="116" cy="78" fill="none" opacity="0.6" r="9" stroke="#34C77B" stroke-width="1.2"></circle>
+<!-- Hip Joint (Green: Correct / Tracked) -->
+<circle cx="112" cy="142" fill="#34C77B" r="6" stroke="#0B111E" stroke-width="2"></circle>
+<circle cx="112" cy="142" fill="none" opacity="0.6" r="9" stroke="#34C77B" stroke-width="1.2"></circle>
+<!-- Knee Joint (Green: Correct / Tracked) -->
+<circle cx="128" cy="212" fill="#34C77B" r="6.5" stroke="#0B111E" stroke-width="2"></circle>
+<circle cx="128" cy="212" fill="none" opacity="0.75" r="10" stroke="#34C77B" stroke-width="1.5"></circle>
+<!-- Ankle Joint (Amber Alert: Partially hidden) -->
+<circle class="pulse-dot" cx="116" cy="274" fill="#E9A25A" r="7" stroke="#0B111E" stroke-width="2"></circle>
+<circle cx="116" cy="274" fill="none" r="12" stroke="#E9A25A" stroke-dasharray="3 2" stroke-width="1.5"></circle>
+<!-- Floor Baseline Boundary Guide -->
+<line opacity="0.8" stroke="#FF5A4E" stroke-dasharray="4 4" stroke-width="1.5" x1="20" x2="220" y1="284" y2="284"></line>
+<text fill="#FF5A4E" font-family="Plus Jakarta Sans" font-size="9" font-weight="600" letter-spacing="0.5" text-anchor="middle" x="120" y="300">CAMERA CUT-OFF LINE</text>
+</svg>
+</div>
+<!-- Floating Guidance Pill overlay at bottom of viewfinder -->
+<div class="relative z-10 w-full flex justify-center pb-1">
+<div class="w-full bg-[#1B2B4A]/95 backdrop-blur-md border border-[#E9A25A]/60 px-3 py-2 rounded-xl text-center shadow-lg flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[#E9A25A] text-lg shrink-0" data-icon="straighten">straighten</span>
+<span class="text-xs sm:text-sm font-semibold text-white tracking-normal">
+              Step back ~30cm to bring your feet into view
+            </span>
+</div>
+</div>
+</section>
+<!-- Detection Checklist Card (Clinical verification) -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-4 shadow-sm">
+<div class="flex items-center justify-between mb-3 border-b border-surface-container pb-2">
+<h2 class="text-sm font-headline font-bold text-primary tracking-tight">
+            Body alignment check
+          </h2>
+<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#FDF1E3] text-[#8A4808]">
+            3 of 4 detected
+          </span>
+</div>
+<!-- Checklist Grid -->
+<div class="flex flex-col gap-2.5">
+<!-- Shoulder visible -->
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center gap-2.5">
+<div class="w-6 h-6 rounded-full bg-[#E6F4EC] text-[#1F7A4D] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-base" data-icon="check" data-weight="fill">check</span>
+</div>
+<span class="font-medium text-on-surface">Shoulder visible</span>
+</div>
+<span class="text-xs font-bold text-[#1F7A4D]">Ready</span>
+</div>
+<!-- Hip visible -->
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center gap-2.5">
+<div class="w-6 h-6 rounded-full bg-[#E6F4EC] text-[#1F7A4D] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-base" data-icon="check" data-weight="fill">check</span>
+</div>
+<span class="font-medium text-on-surface">Hip visible</span>
+</div>
+<span class="text-xs font-bold text-[#1F7A4D]">Ready</span>
+</div>
+<!-- Knee visible -->
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center gap-2.5">
+<div class="w-6 h-6 rounded-full bg-[#E6F4EC] text-[#1F7A4D] flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-base" data-icon="check" data-weight="fill">check</span>
+</div>
+<span class="font-medium text-on-surface">Knee visible</span>
+</div>
+<span class="text-xs font-bold text-[#1F7A4D]">Ready</span>
+</div>
+<!-- Ankle Alert Item -->
+<div class="flex items-center justify-between text-sm bg-[#FDF1E3] border border-[#E9A25A]/40 rounded-lg px-2.5 py-2">
+<div class="flex items-center gap-2.5">
+<div class="w-6 h-6 rounded-full bg-[#E9A25A] text-white flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-sm font-bold" data-icon="warning">warning</span>
+</div>
+<span class="font-semibold text-[#8A4808]">Ankle partly hidden</span>
+</div>
+<span class="text-xs font-bold text-[#8A4808]">Step back a little</span>
+</div>
+</div>
+</section>
+<!-- Environmental Status Badges Row -->
+<section class="grid grid-cols-3 gap-2">
+<!-- Good lighting -->
+<div class="bg-surface-container-low border border-outline-variant/60 rounded-xl px-2.5 py-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-[#1F7A4D] text-lg" data-icon="light_mode">light_mode</span>
+<div class="flex flex-col">
+<span class="text-[11px] text-on-surface-variant leading-none">Lighting</span>
+<span class="text-xs font-bold text-on-surface">Good light</span>
+</div>
+</div>
+<!-- Phone steady -->
+<div class="bg-surface-container-low border border-outline-variant/60 rounded-xl px-2.5 py-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-[#1F7A4D] text-lg" data-icon="screen_rotation">screen_rotation</span>
+<div class="flex flex-col">
+<span class="text-[11px] text-on-surface-variant leading-none">Angle</span>
+<span class="text-xs font-bold text-on-surface">Phone steady</span>
+</div>
+</div>
+<!-- On-device AI Privacy -->
+<div class="bg-surface-container-low border border-outline-variant/60 rounded-xl px-2.5 py-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-lg" data-icon="security">security</span>
+<div class="flex flex-col">
+<span class="text-[11px] text-on-surface-variant leading-none">Privacy</span>
+<span class="text-xs font-bold text-on-surface">On-device AI</span>
+</div>
+</div>
+</section>
+<!-- Action Area -->
+<section class="mt-2 flex flex-col gap-3">
+<!-- Primary Action CTA (Active & Touch target ≥ 48px) -->
+<button class="w-full h-14 min-h-[48px] bg-primary-container hover:bg-[#24395F] active:scale-[0.99] text-white rounded-xl font-headline font-bold text-base shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2" type="button">
+<span>Start session</span>
+<span class="material-symbols-outlined text-xl" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<!-- Secondary Assist Link / Modal Trigger -->
+<button class="min-h-[48px] inline-flex items-center justify-center gap-1.5 text-secondary font-semibold text-sm hover:underline active:opacity-80 transition-opacity" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="help_outline">help_outline</span>
+<span>Show me how to place my phone</span>
+</button>
+</section>
+<!-- Trust & Safety Clinical Verification Note -->
+<footer class="mt-auto pt-3 border-t border-outline-variant/50">
+<div class="flex items-start gap-2.5 px-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-base text-secondary mt-0.5 shrink-0" data-icon="lock">lock</span>
+<p class="text-xs leading-relaxed text-on-surface-variant">Your video never leaves your device. Only the numbers are sent to your physiotherapist.</p>
+</div>
+</footer>
+</main>
+</div>
+</body></html>

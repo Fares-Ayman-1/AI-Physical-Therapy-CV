@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Alerts — AI Physical Therapy Clinical Portal</title>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Plus Jakarta Sans Font -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Theme Configuration Verbatim -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary": "#ffffff",
+            "tertiary-fixed": "#ffdcbe",
+            "surface": "#f9faf7",
+            "on-tertiary-fixed": "#2d1600",
+            "background": "#f9faf7",
+            "secondary-container": "#8cb7fd",
+            "primary-container": "#1b2b4a",
+            "primary-fixed": "#d8e2ff",
+            "on-tertiary-container": "#c6843f",
+            "on-primary-fixed": "#091b39",
+            "surface-container-low": "#f3f4f1",
+            "on-secondary-fixed-variant": "#0e4785",
+            "error": "#ba1a1a",
+            "on-tertiary-fixed-variant": "#6a3c00",
+            "on-primary-container": "#8393b7",
+            "surface-container-high": "#e7e8e6",
+            "surface-container-highest": "#e2e3e0",
+            "primary": "#041634",
+            "surface-bright": "#f9faf7",
+            "outline-variant": "#c5c6cf",
+            "surface-tint": "#4f5e80",
+            "tertiary": "#261200",
+            "on-secondary": "#ffffff",
+            "surface-variant": "#e2e3e0",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#f0f1ee",
+            "secondary-fixed-dim": "#a8c8ff",
+            "primary-fixed-dim": "#b7c6ed",
+            "on-primary-fixed-variant": "#374667",
+            "on-error": "#ffffff",
+            "on-surface": "#191c1b",
+            "tertiary-fixed-dim": "#ffb872",
+            "inverse-primary": "#b7c6ed",
+            "on-surface-variant": "#44474e",
+            "on-secondary-fixed": "#001b3c",
+            "inverse-surface": "#2e312f",
+            "surface-container": "#edeeeb",
+            "outline": "#75777e",
+            "on-background": "#191c1b",
+            "on-secondary-container": "#0f4786",
+            "surface-dim": "#d9dad7",
+            "secondary-fixed": "#d5e3ff",
+            "on-error-container": "#93000a",
+            "tertiary-container": "#432400",
+            "secondary": "#305f9f",
+            "error-container": "#ffdad6",
+            "on-tertiary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {},
+          "fontFamily": {
+            "headline": [
+              "Plus Jakarta Sans"
+            ],
+            "display": [
+              "Plus Jakarta Sans"
+            ],
+            "body": [
+              "Plus Jakarta Sans"
+            ],
+            "label": [
+              "Plus Jakarta Sans"
+            ]
+          },
+          "fontSize": {}
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-family: 'Material Symbols Outlined';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 20px;
+      line-height: 1;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-smoothing: antialiased;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased min-h-screen flex selection:bg-secondary selection:text-on-primary">
+<!-- ========================================================================= -->
+<!-- SHARED COMPONENT: SideNavBar (Strict implementation from JSON Blueprint) -->
+<!-- ========================================================================= -->
+<aside class="fixed inset-y-0 left-0 w-[248px] flex flex-col justify-between p-4 z-40 bg-primary border-r border-outline-variant/20 select-none">
+<!-- Sidebar Top Group -->
+<div class="flex flex-col gap-6">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 pt-1 pb-2">
+<div aria-label="AI Physical Therapy clinician brand mark icon" class="w-9 h-9 rounded-lg bg-surface-tint/25 flex items-center justify-center text-on-primary border border-outline-variant/30 flex-shrink-0">
+<!-- Stick figure clinician joint arc brand mark -->
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="4" r="2"></circle>
+<path d="M12 6v7"></path>
+<path d="m8 9 4-1 4 1"></path>
+<path d="m9 17 3-4 3 4"></path>
+<circle cx="15" cy="13" fill="#c6843f" r="1.5" stroke="#c6843f"></circle>
+</svg>
+</div>
+<div class="flex flex-col leading-tight overflow-hidden">
+<span class="text-base font-bold text-on-primary tracking-tight truncate">AI Physical Therapy</span>
+<span class="text-xs text-on-primary-container font-medium tracking-normal">Clinical Portal</span>
+</div>
+</div>
+<!-- Quick Assessment CTA -->
+<!-- Main Navigation Menu -->
+<nav aria-label="Clinical primary navigation" class="flex flex-col gap-1.5 font-headline text-sm font-semibold tracking-normal"><a class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-primary-container hover:text-on-primary hover:bg-surface-tint/15 transition-all duration-150 ease-in-out cursor-pointer group" href="#dashboard">
+<span class="material-symbols-outlined text-on-primary-container group-hover:text-on-primary">dashboard</span>
+<span class="truncate">Dashboard</span>
+</a>
+<a class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-on-primary-container hover:text-on-primary hover:bg-surface-tint/15 transition-all duration-150 ease-in-out cursor-pointer group" href="#patients">
+<div class="flex items-center gap-3 min-w-0">
+<span class="material-symbols-outlined text-on-primary-container group-hover:text-on-primary">group</span>
+<span class="truncate">Patients</span>
+</div>
+<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-surface-tint/30 text-on-primary">12</span>
+</a>
+<a aria-current="page" class="flex items-center justify-between px-3.5 py-2.5 rounded-lg bg-surface-tint/25 text-on-primary font-semibold transition-all duration-150 ease-in-out cursor-pointer shadow-inner" href="#alerts">
+<div class="flex items-center gap-3 min-w-0">
+<span class="material-symbols-outlined text-on-primary" data-weight="fill" style="font-variation-settings: 'FILL' 1;">notifications</span>
+<span class="truncate">Alerts</span>
+</div>
+<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-error text-on-error shadow-sm animate-pulse">4</span>
+</a></nav>
+</div>
+<!-- Sidebar Footer Group: Clinician Profile & Session Termination -->
+<div class="pt-4 border-t border-outline-variant/20 flex flex-col gap-1 font-headline text-sm font-semibold tracking-normal">
+<div class="flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-on-primary-container hover:text-on-primary transition-all duration-150 ease-in-out cursor-pointer group">
+<div class="w-8 h-8 rounded-full bg-secondary text-on-primary flex items-center justify-center font-bold text-xs flex-shrink-0">
+          SA
+        </div>
+<div class="flex flex-col min-w-0 leading-tight">
+<span class="text-xs font-bold text-on-primary truncate">Dr. Salma Adel, PT</span>
+<span class="text-[11px] text-on-primary-container font-normal truncate">Lead Physiotherapist</span>
+</div>
+</div>
+<button class="flex items-center gap-3 px-3.5 py-2 rounded-lg text-on-primary-container hover:text-on-primary hover:bg-surface-tint/15 transition-all duration-150 ease-in-out cursor-pointer text-left w-full">
+<span class="material-symbols-outlined text-on-primary-container">logout</span>
+<span class="text-xs font-medium">Sign Out</span>
+</button>
+</div>
+</aside>
+<!-- ========================================================================= -->
+<!-- MAIN WORKSPACE CONTAINER (Offset by 248px left sidebar docking)          -->
+<!-- ========================================================================= -->
+<div class="pl-[248px] w-full min-h-screen flex flex-col bg-background">
+<!-- ========================================================================= -->
+<!-- SHARED COMPONENT: TopNavBar (Strict implementation from JSON Blueprint)   -->
+<!-- ========================================================================= -->
+<header class="flex justify-between items-center w-full px-8 h-16 sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant/40 shadow-none">
+<!-- Left: Clinical Search Input -->
+<div class="w-96 flex items-center">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full h-10 pl-10 pr-4 rounded-xl bg-surface-container-low border border-outline-variant/60 text-sm font-body text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-secondary focus:border-secondary transition-all" placeholder="Search patients, alerts, exercises..." type="text"/>
+</div>
+</div>
+<!-- Right: Utility Cluster (Status, Bilingual pill, Notifications, Help, Profile) -->
+<div class="flex items-center gap-3.5">
+<!-- Edge Telemetry Live Status Pill -->
+<!-- Bilingual Switch Pill (EN | ع) -->
+<button class="h-8 px-3 rounded-full border border-outline-variant/50 hover:bg-surface-container-low text-xs font-bold text-primary flex items-center gap-1.5 transition-colors cursor-pointer" title="Switch interface language to Arabic">
+<span class="text-secondary">EN</span>
+<span class="text-outline text-[10px]">|</span>
+<span class="font-normal text-on-surface-variant font-['IBM_Plex_Sans_Arabic',sans-serif]">ع</span>
+</button>
+<div class="h-5 w-px bg-outline-variant/40 mx-0.5"></div>
+<!-- Help Icon -->
+<button class="w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" title="Clinical Knowledge Base">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<!-- Notification Bell Icon (Active indicator) -->
+<button class="relative w-8 h-8 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors" title="System Notifications">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full ring-2 ring-surface-container-lowest"></span>
+</button>
+</div>
+</header>
+<!-- ========================================================================= -->
+<!-- CONTENT CANVAS: Header & Actions Row                                      -->
+<!-- ========================================================================= -->
+<main class="flex-1 px-8 py-7 max-w-[1440px] w-full mx-auto flex flex-col gap-6">
+<!-- Breadcrumbs & Headline Section -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div>
+<div class="flex items-center gap-2 text-xs font-medium text-on-surface-variant mb-1">
+<span>Physiotherapist Portal</span>
+<span class="text-outline-variant">/</span>
+<span class="text-primary font-semibold">Triage &amp; Alerts</span>
+</div>
+<h1 class="font-headline text-3xl font-extrabold text-primary tracking-tight">Alerts</h1>
+<p class="font-body text-sm text-on-surface-variant mt-0.5">Prioritized clinical risk triggers requiring Dr. Salma's review &amp; protocol adjustment</p>
+</div>
+<!-- Primary Header Operational Actions -->
+<div class="flex items-center gap-3">
+<button class="h-10 px-4 rounded-xl border border-outline-variant/80 hover:bg-surface-container-low text-primary font-headline text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer bg-surface-container-lowest">
+<span class="material-symbols-outlined text-[18px]">checklist</span>
+<span>Mark all as reviewed</span>
+</button>
+<button class="h-10 px-4 rounded-xl border border-outline-variant/80 hover:bg-surface-container-low text-primary font-headline text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer bg-surface-container-lowest">
+<span class="material-symbols-outlined text-[18px]">ios_share</span>
+<span>Export alert log</span>
+</button>
+</div>
+</div>
+<!-- Tab Bar & Filter Chips Bar (Asymmetric Bento Header) -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-b border-outline-variant/40 pb-3">
+<!-- Primary Tabs: Open vs Resolved -->
+<div class="flex items-center gap-6">
+<button class="relative pb-3 text-sm font-bold text-primary flex items-center gap-2 transition-colors">
+<span>Open</span>
+<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-error-container text-on-error-container">4</span>
+<!-- Active underline indicator -->
+<span class="absolute bottom-0 left-0 right-0 h-0.5 bg-primary rounded-full"></span>
+</button>
+<button class="pb-3 text-sm font-semibold text-on-surface-variant hover:text-primary flex items-center gap-2 transition-colors">
+<span>Resolved</span>
+<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-surface-container-high text-on-surface-variant">28</span>
+</button>
+</div>
+<!-- Quick Filter Chips Row by Alert Type -->
+<div class="flex items-center gap-2 overflow-x-auto scrollbar-none py-1">
+<button class="px-3.5 py-1.5 rounded-full bg-primary text-on-primary text-xs font-semibold whitespace-nowrap shadow-sm flex items-center gap-1.5 cursor-pointer">
+<span>All</span>
+<span class="opacity-80 text-[11px] font-bold">4</span>
+</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container-lowest hover:bg-surface-container-low border border-outline-variant/60 text-xs font-medium text-on-surface-variant whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span>High pain</span>
+<span class="text-outline text-[11px]">1</span>
+</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container-lowest hover:bg-surface-container-low border border-outline-variant/60 text-xs font-medium text-on-surface-variant whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container"></span>
+<span>Missed sessions</span>
+<span class="text-outline text-[11px]">1</span>
+</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container-lowest hover:bg-surface-container-low border border-outline-variant/60 text-xs font-medium text-on-surface-variant whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container"></span>
+<span>Performance drop</span>
+<span class="text-outline text-[11px]">1</span>
+</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container-lowest hover:bg-surface-container-low border border-outline-variant/60 text-xs font-medium text-on-surface-variant whitespace-nowrap transition-colors flex items-center gap-1.5 cursor-pointer">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container"></span>
+<span>Getting worse</span>
+<span class="text-outline text-[11px]">1</span>
+</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container-lowest hover:bg-surface-container-low border border-outline-variant/30 text-xs font-medium text-outline whitespace-nowrap transition-colors opacity-60 cursor-not-allowed">
+<span>Abnormal movement</span>
+<span class="text-[11px]">0</span>
+</button>
+</div>
+</div>
+</section>
+<!-- ========================================================================= -->
+<!-- MAIN TWO-COLUMN CLINICAL LAYOUT                                           -->
+<!-- ========================================================================= -->
+<div class="grid grid-cols-12 gap-8 items-start">
+<!-- ======================================================================= -->
+<!-- LEFT COLUMN: Alert Cards Feed (approx 69% / 8 columns in 12-col grid)   -->
+<!-- ======================================================================= -->
+<div class="col-span-12 xl:col-span-8 flex flex-col gap-4">
+<!-- CLINICAL ALERT CARD 1: Omar Said (Critical Alert - Pain 7-8/10) -->
+<article class="bg-surface-container-lowest rounded-xl border border-outline-variant/50 relative overflow-hidden transition-all duration-200 hover:border-error/40 hover:shadow-sm">
+<!-- Left severity accent bar -->
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-error"></div>
+<div class="p-5 pl-6 flex flex-col gap-4">
+<!-- Top Metadata & Patient Header -->
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-center gap-3.5">
+<!-- Patient Avatar/Initials OS -->
+<div class="w-11 h-11 rounded-xl bg-error-container text-on-error-container font-headline font-bold text-sm flex items-center justify-center flex-shrink-0 border border-error/20">
+                    OS
+                  </div>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline text-base font-bold text-primary hover:underline cursor-pointer">Omar Said</h2>
+<span class="px-2 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase bg-error-container text-on-error-container border border-error/20 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-ping"></span>
+                        HIGH PAIN
+                      </span>
+</div>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant font-medium mt-0.5">
+<span>Knee replacement rehab · Day 18</span>
+<span class="text-outline-variant">•</span>
+<span>Last logged: 2 h ago</span>
+</div>
+</div>
+</div>
+<!-- Triage Priority Badge -->
+<div class="text-right">
+<span class="text-[11px] font-bold text-error bg-error-container/40 px-2.5 py-1 rounded-md">Immediate Review</span>
+</div>
+</div>
+<!-- Rule Trigger Box -->
+<div class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/30 flex items-start gap-3">
+<div class="p-1 rounded bg-error-container text-error flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+</div>
+<div class="flex-1 text-sm font-medium text-on-surface"><p class="font-semibold text-primary">Pain 7/10 and 8/10 in two sessions in a row (sit-to-stand).</p></div>
+<span class="text-xs font-semibold text-error whitespace-nowrap bg-surface-container-lowest px-2 py-1 rounded border border-error/20">
+                  Threshold ≥ 7/10
+                </span>
+</div>
+<!-- Context Tags & Metric telemetry bar -->
+<div class="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-outline-variant/20">
+<div class="flex items-center gap-4 text-xs text-on-surface-variant font-medium">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-outline">fitness_center</span>
+                    Sit-to-stand protocol
+                  </span>
+<span class="flex items-center gap-1.5 text-error font-semibold">
+<span class="material-symbols-outlined text-[16px]">show_chart</span>
+                    Peak VAS: 8 / 10
+                  </span>
+</div>
+<!-- Interactive Clinical Actions -->
+<div class="flex items-center gap-2.5">
+<button class="text-xs font-semibold text-secondary hover:text-primary transition-colors underline-offset-4 hover:underline px-2 py-1">
+                    Adjust protocol
+                  </button>
+<button class="h-9 px-3.5 rounded-lg border border-outline-variant hover:bg-surface-container-low text-primary font-headline text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer bg-surface-container-lowest">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Mark resolved</span>
+</button>
+<button class="h-9 px-4 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-headline text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm">
+<span>Open patient</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- CLINICAL ALERT CARD 2: Laila Mostafa (Missed Sessions - 3 Days Inactive) -->
+<article class="bg-surface-container-lowest rounded-xl border border-outline-variant/50 relative overflow-hidden transition-all duration-200 hover:border-on-tertiary-container/40 hover:shadow-sm">
+<!-- Left severity accent bar -->
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-on-tertiary-container"></div>
+<div class="p-5 pl-6 flex flex-col gap-4">
+<!-- Top Metadata & Patient Header -->
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-center gap-3.5">
+<!-- Patient Avatar/Initials LM -->
+<div class="w-11 h-11 rounded-xl bg-tertiary-fixed text-on-tertiary-fixed-variant font-headline font-bold text-sm flex items-center justify-center flex-shrink-0 border border-on-tertiary-container/20">
+                    LM
+                  </div>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline text-base font-bold text-primary hover:underline cursor-pointer">Laila Mostafa</h2>
+<span class="px-2 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase bg-tertiary-fixed text-on-tertiary-fixed-variant border border-on-tertiary-container/20 flex items-center gap-1">
+                        MISSED SESSIONS
+                      </span>
+</div>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant font-medium mt-0.5">
+<span>Rotator cuff repair · Week 3</span>
+<span class="text-outline-variant">•</span>
+<span>Last active: Friday · Logged: today</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="text-[11px] font-semibold text-on-tertiary-fixed-variant bg-tertiary-fixed/40 px-2.5 py-1 rounded-md">Adherence Risk</span>
+</div>
+</div>
+<!-- Rule Trigger Box -->
+<div class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/30 flex items-start gap-3">
+<div class="p-1 rounded bg-tertiary-fixed text-on-tertiary-container flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">event_busy</span>
+</div>
+<div class="flex-1 text-sm font-medium text-on-surface">
+<p class="font-semibold text-primary">No session for 3 planned days</p>
+<p class="text-xs text-on-surface-variant mt-1 leading-relaxed">
+                    Patient was scheduled for daily gentle pendulum exercises and scapular retractions. Zero camera logins logged since Friday morning.
+                  </p>
+</div>
+<span class="text-xs font-semibold text-on-tertiary-container whitespace-nowrap bg-surface-container-lowest px-2 py-1 rounded border border-on-tertiary-container/20">
+                  ≥ 3 consecutive days missed
+                </span>
+</div>
+<!-- Context Tags & Action Bar -->
+<div class="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-outline-variant/20">
+<div class="flex items-center gap-4 text-xs text-on-surface-variant font-medium">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-outline">calendar_today</span>
+                    3 sessions overdue
+                  </span>
+<span class="flex items-center gap-1.5 text-on-tertiary-container font-semibold">
+<span class="material-symbols-outlined text-[16px]">sms</span>
+                    Last reminder: 48h ago
+                  </span>
+</div>
+<!-- Interactive Actions -->
+<div class="flex items-center gap-2.5">
+<button class="text-xs font-semibold text-secondary hover:text-primary transition-colors underline-offset-4 hover:underline px-2 py-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">chat</span>
+                    Send reminder SMS
+                  </button>
+<button class="h-9 px-3.5 rounded-lg border border-outline-variant hover:bg-surface-container-low text-primary font-headline text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer bg-surface-container-lowest">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Mark resolved</span>
+</button>
+<button class="h-9 px-4 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-headline text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm">
+<span>Open patient</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- CLINICAL ALERT CARD 3: Mariam Fathy (Performance Drop - 24% Form Regression) -->
+<article class="bg-surface-container-lowest rounded-xl border border-outline-variant/50 relative overflow-hidden transition-all duration-200 hover:border-on-tertiary-container/40 hover:shadow-sm">
+<!-- Left severity accent bar -->
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-on-tertiary-container"></div>
+<div class="p-5 pl-6 flex flex-col gap-4">
+<!-- Top Metadata & Patient Header -->
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-center gap-3.5">
+<!-- Patient Avatar/Initials MF -->
+<div class="w-11 h-11 rounded-xl bg-tertiary-fixed text-on-tertiary-fixed-variant font-headline font-bold text-sm flex items-center justify-center flex-shrink-0 border border-on-tertiary-container/20">
+                    MF
+                  </div>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline text-base font-bold text-primary hover:underline cursor-pointer">Mariam Fathy</h2>
+<span class="px-2 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase bg-tertiary-fixed text-on-tertiary-fixed-variant border border-on-tertiary-container/20 flex items-center gap-1">
+                        PERFORMANCE DROP
+                      </span>
+</div>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant font-medium mt-0.5">
+<span>Left frozen shoulder · Week 2</span>
+<span class="text-outline-variant">•</span>
+<span>Last logged: yesterday 18:30</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="text-[11px] font-semibold text-on-tertiary-fixed-variant bg-tertiary-fixed/40 px-2.5 py-1 rounded-md">Form Accuracy Decline</span>
+</div>
+</div>
+<!-- Rule Trigger Box -->
+<div class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/30 flex items-start gap-3">
+<div class="p-1 rounded bg-tertiary-fixed text-on-tertiary-container flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">trending_down</span>
+</div>
+<div class="flex-1 text-sm font-medium text-on-surface">
+<p class="font-semibold text-primary">Score 62%, 24% below last week's average (shoulder abduction)</p>
+<p class="text-xs text-on-surface-variant mt-1 leading-relaxed">
+                    Compensatory trunk lean detected at &gt;75° abduction. Pose model identified significant shoulder hiking to substitute for restricted glenohumeral motion.
+                  </p>
+</div>
+<span class="text-xs font-semibold text-on-tertiary-container whitespace-nowrap bg-surface-container-lowest px-2 py-1 rounded border border-on-tertiary-container/20">
+                  Form drop &gt; 20%
+                </span>
+</div>
+<!-- Context Tags & Action Bar -->
+<div class="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-outline-variant/20">
+<div class="flex items-center gap-4 text-xs text-on-surface-variant font-medium">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-outline">insights</span>
+                    Baseline: 86% → Curr: 62%
+                  </span>
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-outline">timer</span>
+                    Duration: 14 min
+                  </span>
+</div>
+<!-- Interactive Actions -->
+<div class="flex items-center gap-2.5">
+<button class="text-xs font-semibold text-secondary hover:text-primary transition-colors underline-offset-4 hover:underline px-2 py-1">View session</button>
+<button class="h-9 px-3.5 rounded-lg border border-outline-variant hover:bg-surface-container-low text-primary font-headline text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer bg-surface-container-lowest">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Mark resolved</span>
+</button>
+<button class="h-9 px-4 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-headline text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm">
+<span>Open patient</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+<!-- CLINICAL ALERT CARD 4: Youssef Kamal (Getting Worse / ROM Regression) -->
+<article class="bg-surface-container-lowest rounded-xl border border-outline-variant/50 relative overflow-hidden transition-all duration-200 hover:border-on-tertiary-container/40 hover:shadow-sm">
+<!-- Left severity accent bar -->
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-on-tertiary-container"></div>
+<div class="p-5 pl-6 flex flex-col gap-4">
+<!-- Top Metadata & Patient Header -->
+<div class="flex items-start justify-between gap-4">
+<div class="flex items-center gap-3.5">
+<!-- Patient Avatar/Initials YK -->
+<div class="w-11 h-11 rounded-xl bg-tertiary-fixed text-on-tertiary-fixed-variant font-headline font-bold text-sm flex items-center justify-center flex-shrink-0 border border-on-tertiary-container/20">
+                    YK
+                  </div>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline text-base font-bold text-primary hover:underline cursor-pointer">Youssef Kamal</h2>
+<span class="px-2 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase bg-tertiary-fixed text-on-tertiary-fixed-variant border border-on-tertiary-container/20 flex items-center gap-1">
+                        GETTING WORSE
+                      </span>
+</div>
+<div class="flex items-center gap-2 text-xs text-on-surface-variant font-medium mt-0.5">
+<span>Right elbow post-fracture · Week 6</span>
+<span class="text-outline-variant">•</span>
+<span>Last logged: yesterday 07:15</span>
+</div>
+</div>
+</div>
+<div class="text-right">
+<span class="text-[11px] font-semibold text-on-tertiary-fixed-variant bg-tertiary-fixed/40 px-2.5 py-1 rounded-md">ROM Stagnation</span>
+</div>
+</div>
+<!-- Rule Trigger Box -->
+<div class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/30 flex items-start gap-3">
+<div class="p-1 rounded bg-tertiary-fixed text-on-tertiary-container flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">history_toggle_off</span>
+</div>
+<div class="flex-1 text-sm font-medium text-on-surface">
+<p class="font-semibold text-primary">Best elbow angle went down in 3 sessions in a row: 58°, 61°, 64° (target 50°)</p>
+<p class="text-xs text-on-surface-variant mt-1 leading-relaxed">
+                    Terminal elbow flexion contracture regression. Patient unable to achieve passive stretch limit without guarding.
+                  </p>
+</div>
+<span class="text-xs font-semibold text-on-tertiary-container whitespace-nowrap bg-surface-container-lowest px-2 py-1 rounded border border-on-tertiary-container/20">
+                  3 consecutive ROM drops
+                </span>
+</div>
+<!-- Context Tags & Action Bar -->
+<div class="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-outline-variant/20">
+<div class="flex items-center gap-4 text-xs text-on-surface-variant font-medium">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-outline">straighten</span>
+                    Target: 50° · Current: 64°
+                  </span>
+<span class="flex items-center gap-1.5 text-secondary font-semibold">
+<span class="material-symbols-outlined text-[16px]">show_chart</span>
+                    Delta: -14° deficit
+                  </span>
+</div>
+<!-- Interactive Actions -->
+<div class="flex items-center gap-2.5">
+<button class="text-xs font-semibold text-secondary hover:text-primary transition-colors underline-offset-4 hover:underline px-2 py-1">
+                    Review ROM trend
+                  </button>
+<button class="h-9 px-3.5 rounded-lg border border-outline-variant hover:bg-surface-container-low text-primary font-headline text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer bg-surface-container-lowest">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+<span>Mark resolved</span>
+</button>
+<button class="h-9 px-4 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-headline text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm">
+<span>Open patient</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</article>
+</div>
+<!-- ======================================================================= -->
+<!-- RIGHT COLUMN: Alert Rules Reference & Configuration Panel (approx 31%)  -->
+<!-- ======================================================================= -->
+<aside class="col-span-12 xl:col-span-4 flex flex-col gap-5 sticky top-20">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/60 p-5 shadow-none flex flex-col gap-5">
+<!-- Panel Header -->
+<div class="flex items-start justify-between border-b border-outline-variant/30 pb-4">
+<div>
+<div class="flex items-center gap-2 text-primary font-headline font-bold text-base">
+<span class="material-symbols-outlined text-secondary text-[20px]">tune</span>
+<span>Alert rules</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-0.5">Automated clinical risk triggers</p>
+</div>
+<button class="text-xs font-bold text-secondary hover:text-primary transition-colors flex items-center gap-1">
+<span>Configure</span>
+<span class="material-symbols-outlined text-[16px]">settings</span>
+</button>
+</div>
+<!-- Clinical Disclaimer Box -->
+<div class="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/40 flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px] flex-shrink-0 mt-0.5">info</span>
+<div class="text-xs font-medium text-on-surface-variant leading-relaxed">
+<span class="font-bold text-primary block mb-0.5">Example rules</span>
+                To be agreed with a physiotherapist based on specific clinical safety parameters and patient pathology.
+              </div>
+</div>
+<!-- Detailed Rules 1-5 List -->
+<div class="flex flex-col divide-y divide-outline-variant/30">
+<!-- Rule 1: High pain -->
+<div class="py-3.5 first:pt-0 flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+<span class="text-xs font-bold text-primary">High pain</span>
+</div>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-error-container text-on-error-container">Critical</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                  Triggered when patient reports VAS score ≥ 7/10 or pain ≥ 6/10 across 2 consecutive sessions.
+                </p>
+<div class="flex items-center justify-between text-[11px] text-outline pt-1">
+<span>Threshold: ≥ 7 VAS</span>
+<span class="text-primary font-semibold">Active &amp; locked</span>
+</div>
+</div>
+<!-- Rule 2: Missed sessions -->
+<div class="py-3.5 flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-on-tertiary-container"></span>
+<span class="text-xs font-bold text-primary">Missed sessions</span>
+</div>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-surface-container-high text-on-surface-variant">Default rule</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                  Triggered when no exercise session is logged for 3 or more planned rehabilitation days.
+                </p>
+<div class="flex items-center justify-between text-[11px] text-outline pt-1">
+<span>Threshold: 3 days</span>
+<span class="text-secondary font-semibold cursor-pointer hover:underline">Edit (3d)</span>
+</div>
+</div>
+<!-- Rule 3: Performance drop -->
+<div class="py-3.5 flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-on-tertiary-container"></span>
+<span class="text-xs font-bold text-primary">Performance drop</span>
+</div>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-surface-container-high text-on-surface-variant">Editable</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                  Triggered when rep form accuracy score declines by ≥ 20% compared to previous 7-day average.
+                </p>
+<div class="flex items-center justify-between text-[11px] text-outline pt-1">
+<span>Threshold: -20% score</span>
+<span class="text-secondary font-semibold cursor-pointer hover:underline">Edit (-20%)</span>
+</div>
+</div>
+<!-- Rule 4: Getting worse (ROM Regression) -->
+<div class="py-3.5 flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-on-tertiary-container"></span>
+<span class="text-xs font-bold text-primary">Getting worse (ROM)</span>
+</div>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-surface-container-high text-on-surface-variant">Editable</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                  Triggered when joint range of motion (ROM) peak angles decrease across 3 consecutive exercise sessions.
+                </p>
+<div class="flex items-center justify-between text-[11px] text-outline pt-1">
+<span>Threshold: 3 drops</span>
+<span class="text-secondary font-semibold cursor-pointer hover:underline">Edit (3 sessions)</span>
+</div>
+</div>
+<!-- Rule 5: Abnormal movement -->
+<div class="py-3.5 last:pb-0 flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-outline"></span>
+<span class="text-xs font-bold text-primary">Abnormal movement</span>
+</div>
+<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-surface-container text-outline">0 Triggers</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                  Triggered when on-device camera detects compensatory posture (e.g. pelvic tilt or excessive torso lean) in &gt; 30% of repetitions.
+                </p>
+<div class="flex items-center justify-between text-[11px] text-outline pt-1">
+<span>Threshold: &gt; 30% reps</span>
+<span class="text-primary font-semibold">Active</span>
+</div>
+</div>
+</div>
+<!-- Footer Action link -->
+</div>
+<!-- Quick Telemetry & Privacy Clinical Anchor -->
+<div class="bg-surface-container-low/70 rounded-xl p-4 border border-outline-variant/40 flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px] flex-shrink-0 mt-0.5">verified_user</span>
+<div class="text-xs text-on-surface-variant leading-relaxed">
+<strong class="text-primary font-semibold block">Clinician safety check:</strong>
+              When high pain (≥ 7/10) is triggered, the patient application locks that movement pattern until clinical authorization.
+            </div>
+</div>
+</aside>
+</div>
+<!-- ========================================================================= -->
+<!-- COMPLIANCE & ZERO-VIDEO PRIVACY FOOTER BANNER                             -->
+<!-- ========================================================================= -->
+<footer class="mt-8 mb-4 p-4 rounded-xl bg-surface-container-low border border-outline-variant/40 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-on-surface-variant"><div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[18px]">lock</span>
+<span><strong>Privacy notice:</strong> Video never leaves the patient's device. Only the numbers are sent here.</span>
+</div></footer>
+</main>
+</div>
+</body></html>

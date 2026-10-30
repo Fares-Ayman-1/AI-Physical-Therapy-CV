@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sign In - AI Physical Therapy</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              DEFAULT: '#1B2B4A',
+              hover: '#131F35',
+              surface: '#0F1A2E',
+            },
+            amber: {
+              accent: '#E69C24',
+              soft: 'rgba(230, 156, 36, 0.15)',
+            },
+            clinical: {
+              bg: '#F8FAFC',
+              card: '#FFFFFF',
+              border: '#E2E8F0',
+              text: '#0F172A',
+              muted: '#64748B',
+            }
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+    .material-symbols-outlined.filled {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="h-full bg-slate-50 font-sans antialiased text-clinical-text flex flex-col min-h-screen">
+<div class="flex-1 min-h-screen w-full grid grid-cols-1 lg:grid-cols-12">
+<!-- Left Hero Panel (Navy) -->
+<div class="lg:col-span-5 xl:col-span-5 bg-[#1B2B4A] text-white flex flex-col justify-between p-8 lg:p-14 relative overflow-hidden">
+<!-- Background subtle decorative pattern -->
+<div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
+<!-- Top Brand Header on Left Panel -->
+<div class="relative z-10 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-white/10 backdrop-blur border border-white/15 flex items-center justify-center text-white shadow-inner">
+<span class="material-symbols-outlined text-2xl text-white">accessibility_new</span>
+</div>
+<span class="font-bold text-xl tracking-tight text-white">AI Physical Therapy</span>
+</div>
+<!-- Center Feature / Illustration Block -->
+<div class="relative z-10 my-auto py-10 max-w-md">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-slate-200 mb-6"><span class="inline-block w-2 h-2 rounded-full bg-[#E69C24] animate-pulse"></span>DEPI graduation project · 2026</div>
+<h1 class="text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight mb-4">
+          A camera that coaches home rehab exercises
+        </h1>
+<p class="text-slate-300 text-base leading-relaxed mb-10 font-normal">
+          Real-time joint tracking and angle measurement guided by your prescribed recovery plan. Completely private and on-device.
+        </p>
+<!-- Skeleton Illustration with Amber Angle Arc -->
+<div class="relative w-full max-w-sm mx-auto p-6 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-sm shadow-2xl">
+<!-- Live Angle Tag -->
+<div class="absolute top-4 right-4 bg-[#E69C24] text-[#1B2B4A] px-2.5 py-1 rounded-lg text-xs font-bold flex items-center gap-1 shadow-md">
+<span class="material-symbols-outlined text-sm">straighten</span>
+<span>Target: 110°</span>
+</div>
+<svg class="w-full h-auto drop-shadow-md" fill="none" viewbox="0 0 320 280" xmlns="http://www.w3.org/2000/svg">
+<!-- Grid lines / reference -->
+<line stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 4" stroke-width="1.5" x1="30" x2="290" y1="240" y2="240"></line>
+<line stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3" stroke-width="1" x1="160" x2="160" y1="30" y2="250"></line>
+<!-- Skeleton Bones / Lines (Light cyan / white glow) -->
+<!-- Torso / Spine -->
+<path d="M160 52 L160 130" stroke="#93C5FD" stroke-linecap="round" stroke-width="4.5"></path>
+<!-- Pelvis horizontal -->
+<path d="M136 130 L184 130" stroke="#93C5FD" stroke-linecap="round" stroke-width="4"></path>
+<!-- Shoulders horizontal -->
+<path d="M125 76 L195 76" stroke="#93C5FD" stroke-linecap="round" stroke-width="4"></path>
+<!-- Left arm -->
+<path d="M125 76 L105 115 L95 155" opacity="0.6" stroke="#93C5FD" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"></path>
+<!-- Right arm -->
+<path d="M195 76 L215 115 L225 155" opacity="0.6" stroke="#93C5FD" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"></path>
+<!-- Inactive Left Leg (straight support) -->
+<path d="M136 130 L134 185 L132 240" opacity="0.4" stroke="#93C5FD" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"></path>
+<!-- Active Right Leg (Knee flexion with angle) -->
+<!-- Thigh: Hip(184, 130) -> Knee(184, 186) -->
+<path d="M184 130 L184 186" stroke="#FFFFFF" stroke-linecap="round" stroke-width="5"></path>
+<!-- Shin: Knee(184, 186) -> Ankle(235, 222) -->
+<path d="M184 186 L235 222" stroke="#FFFFFF" stroke-linecap="round" stroke-width="5"></path>
+<!-- Foot -->
+<path d="M235 222 L252 226" stroke="#FFFFFF" stroke-linecap="round" stroke-width="4"></path>
+<!-- Amber Angle Arc & Ray -->
+<!-- Baseline extension ray downward from knee -->
+<line opacity="0.8" stroke="#E69C24" stroke-dasharray="4 3" stroke-width="2" x1="184" x2="184" y1="186" y2="238"></line>
+<!-- Arc representing angle from vertical extension ray to shin -->
+<path d="M 184 218 A 32 32 0 0 1 209 203" fill="none" stroke="#E69C24" stroke-linecap="round" stroke-width="3.5"></path>
+<!-- Arc highlight fill wedge -->
+<path d="M 184 186 L 184 218 A 32 32 0 0 1 209 203 Z" fill="rgba(230, 156, 36, 0.22)"></path>
+<!-- Angle readout near knee -->
+<text fill="#E69C24" font-family="'Plus Jakarta Sans', sans-serif" font-size="14" font-weight="700" x="206" y="180">110°</text>
+<!-- Skeleton Joint Nodes -->
+<!-- Head -->
+<circle cx="160" cy="38" fill="#93C5FD" fill-opacity="0.2" r="14" stroke="#93C5FD" stroke-width="3"></circle>
+<!-- Shoulders -->
+<circle cx="125" cy="76" fill="#FFFFFF" r="4.5"></circle>
+<circle cx="195" cy="76" fill="#FFFFFF" r="4.5"></circle>
+<!-- Hips -->
+<circle cx="136" cy="130" fill="#FFFFFF" r="4.5"></circle>
+<circle cx="184" cy="130" fill="#FFFFFF" r="5" stroke="#38BDF8" stroke-width="2"></circle>
+<!-- Knees -->
+<circle cx="134" cy="185" fill="#93C5FD" opacity="0.6" r="4"></circle>
+<!-- Active Knee Joint with Amber target halo -->
+<circle cx="184" cy="186" fill="rgba(230, 156, 36, 0.25)" r="8"></circle>
+<circle cx="184" cy="186" fill="#E69C24" r="5.5" stroke="#FFFFFF" stroke-width="2.5"></circle>
+<!-- Ankles -->
+<circle cx="132" cy="240" fill="#93C5FD" opacity="0.6" r="4"></circle>
+<circle cx="235" cy="222" fill="#FFFFFF" r="5" stroke="#38BDF8" stroke-width="2"></circle>
+</svg>
+<!-- Status badge below diagram -->
+</div>
+</div>
+<!-- Bottom Privacy note on Left Panel -->
+<div class="relative z-10 pt-6 border-t border-white/10 flex items-center gap-3 text-xs text-slate-300">
+<span class="material-symbols-outlined text-lg text-emerald-400">lock</span>
+<span>Your video is processed strictly on-device. Raw video feeds never leave your computer.</span>
+</div>
+</div>
+<!-- Right Form Section -->
+<div class="lg:col-span-7 xl:col-span-7 bg-[#F8FAFC] flex flex-col justify-between p-6 sm:p-10 lg:p-16">
+<!-- Top Bar: Logo & Language Pill -->
+<div class="w-full max-w-xl mx-auto flex items-center justify-between pb-8">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-[#1B2B4A] flex items-center justify-center text-white shadow-sm">
+<span class="material-symbols-outlined text-lg">accessibility_new</span>
+</div>
+<span class="font-bold text-base text-[#1B2B4A] tracking-tight">AI Physical Therapy</span>
+</div>
+<!-- Language Pill -->
+<button class="inline-flex items-center px-3.5 py-1.5 rounded-full border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 tracking-wide transition-colors shadow-sm" type="button">
+          EN | ع
+        </button>
+</div>
+<!-- Main Sign-In Card Centered -->
+<main class="w-full max-w-md mx-auto my-auto py-4">
+<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-7 sm:p-9">
+<!-- Headline & Subline -->
+<div class="mb-7">
+<h2 class="text-2xl sm:text-3xl font-extrabold text-[#1B2B4A] tracking-tight">
+              Welcome back
+            </h2>
+<p class="text-slate-500 text-sm mt-1.5 font-normal">
+              Sign in to continue your rehab plan.
+            </p>
+</div>
+<!-- Segmented Control: Patient vs Physiotherapist -->
+<div class="bg-slate-100 p-1.5 rounded-xl flex items-center mb-6"><button class="flex-1 py-2 px-2.5 rounded-lg bg-[#1B2B4A] text-white text-xs sm:text-sm font-semibold shadow-sm transition-all flex items-center justify-center gap-1.5 whitespace-nowrap" type="button"><span class="material-symbols-outlined text-base">person</span><span>I'm a patient</span></button><button class="flex-1 py-2 px-2.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs sm:text-sm font-medium transition-all flex items-center justify-center gap-1.5 whitespace-nowrap" type="button"><span class="material-symbols-outlined text-base">stethoscope</span><span>I'm a physiotherapist</span></button></div>
+<!-- Sign-In Form -->
+<form class="space-y-4" onsubmit="event.preventDefault();">
+<!-- Email Field -->
+<div>
+<label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5" for="email">
+                Email
+              </label>
+<div class="relative rounded-xl shadow-sm">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+<span class="material-symbols-outlined text-xl">mail</span>
+</div>
+<input class="block w-full pl-11 pr-4 py-3 text-sm text-slate-900 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1B2B4A] focus:border-transparent transition-all" id="email" name="email" placeholder="name@example.com" required="" type="email" value="ahmed.mahmoud@example.com"/>
+</div>
+</div>
+<!-- Password Field -->
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<label class="block text-xs font-bold text-slate-700 uppercase tracking-wider" for="password">
+                  Password
+                </label>
+<a class="text-xs font-semibold text-[#1B2B4A] hover:underline focus:outline-none" href="#forgot">
+                  Forgot password?
+                </a>
+</div>
+<div class="relative rounded-xl shadow-sm">
+<div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+<span class="material-symbols-outlined text-xl">lock</span>
+</div>
+<input class="block w-full pl-11 pr-11 py-3 text-sm text-slate-900 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1B2B4A] focus:border-transparent tracking-widest transition-all" id="password" name="password" placeholder="••••••••••••" required="" type="password" value="••••••••••••"/>
+<button aria-label="Toggle password visibility" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 focus:outline-none" type="button">
+<span class="material-symbols-outlined text-xl">visibility</span>
+</button>
+</div>
+</div>
+<!-- Primary Action Button (56px tall) -->
+<div class="pt-2">
+<button class="w-full h-14 bg-[#1B2B4A] hover:bg-[#131F35] text-white font-semibold text-base rounded-xl flex items-center justify-center gap-2 shadow-md hover:shadow-lg active:scale-[0.99] transition-all" type="submit">
+<span>Sign in</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+</div>
+</form>
+<!-- Muted Helper Card -->
+<div class="mt-6 p-4 rounded-xl bg-slate-50 border border-slate-100 flex items-start gap-3">
+<span class="material-symbols-outlined text-slate-500 text-xl flex-shrink-0 mt-0.5">info</span>
+<p class="text-xs text-slate-600 leading-relaxed">
+<strong class="font-semibold text-slate-800">New patient?</strong> Your physiotherapist sends you an invitation link to create your account.
+            </p>
+</div>
+</div>
+</main>
+<!-- Footer Clinical Note with Info Icon -->
+<footer class="w-full max-w-xl mx-auto pt-6 text-center">
+<div class="flex items-center justify-center gap-2 text-xs text-slate-500">
+<span class="material-symbols-outlined text-base text-slate-400">info</span>
+<span>This app assists your physiotherapist. It does not diagnose.</span>
+</div>
+</footer>
+</div>
+</div>
+</body>
+</html>

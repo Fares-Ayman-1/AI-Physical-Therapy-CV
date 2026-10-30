@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Progress - AI Physical Therapy</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary": "#261200",
+            "on-tertiary-container": "#c6843f",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed": "#001b3c",
+            "on-primary-container": "#8393b7",
+            "secondary-container": "#8cb7fd",
+            "primary-fixed": "#d8e2ff",
+            "outline-variant": "#c5c6cf",
+            "on-surface-variant": "#44474e",
+            "surface-dim": "#d9dad7",
+            "on-primary-fixed-variant": "#374667",
+            "on-tertiary-fixed": "#2d1600",
+            "surface-bright": "#f9faf7",
+            "secondary-fixed-dim": "#a8c8ff",
+            "inverse-on-surface": "#f0f1ee",
+            "tertiary-fixed-dim": "#ffb872",
+            "on-error": "#ffffff",
+            "on-secondary-fixed-variant": "#0e4785",
+            "on-background": "#191c1b",
+            "surface-container": "#edeeeb",
+            "inverse-surface": "#2e312f",
+            "on-tertiary-fixed-variant": "#6a3c00",
+            "surface": "#f9faf7",
+            "tertiary-fixed": "#ffdcbe",
+            "primary-fixed-dim": "#b7c6ed",
+            "primary-container": "#1b2b4a",
+            "on-surface": "#191c1b",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "outline": "#75777e",
+            "surface-container-high": "#e7e8e6",
+            "on-secondary-container": "#0f4786",
+            "secondary-fixed": "#d5e3ff",
+            "error": "#ba1a1a",
+            "on-primary-fixed": "#091b39",
+            "on-error-container": "#93000a",
+            "tertiary-container": "#432400",
+            "surface-container-highest": "#e2e3e0",
+            "surface-tint": "#4f5e80",
+            "primary": "#041634",
+            "secondary": "#305f9f",
+            "surface-container-low": "#f3f4f1",
+            "error-container": "#ffdad6",
+            "on-secondary": "#ffffff",
+            "inverse-primary": "#b7c6ed",
+            "surface-variant": "#e2e3e0",
+            "background": "#f9faf7"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1.5rem",
+            "space-sm": "1rem",
+            "space-lg": "2rem",
+            "margin": "1rem",
+            "gutter": "1rem",
+            "space-xl": "3rem",
+            "gutter-desktop": "1.5rem",
+            "margin-desktop": "2rem",
+            "space-xs": "0.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-default": ["Plus Jakarta Sans"],
+            "display-number": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "body-patient": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "body-default": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-number": ["64px", { "lineHeight": "72px", "fontWeight": "800" }],
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "body-patient": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .material-symbols-outlined.fill-icon {
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-default antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- Mobile Wrapper Container -->
+<div class="max-w-lg mx-auto min-h-screen flex flex-col bg-background relative pb-24">
+<!-- TopAppBar (Shared Component) -->
+<header class="fixed top-0 left-0 right-0 z-50 h-16 flex items-center justify-between px-4 w-full max-w-lg mx-auto bg-surface-container-lowest border-b border-outline-variant shadow-sm">
+<div class="flex items-center space-x-2">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="accessibility_new">accessibility_new</span>
+<span class="font-headline-sm text-headline-sm text-primary tracking-tight font-bold">AI Physical Therapy</span>
+</div>
+<button aria-label="Change Language" class="px-3 py-1.5 rounded-full border border-outline-variant bg-surface-container-low text-primary font-label-md text-label-md hover:bg-surface-container-high transition-colors active:scale-95">
+        EN | ع
+      </button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-4 pt-20 pb-6 space-y-6">
+<!-- Header Section & Segmented Filter -->
+<section class="space-y-3 pt-2">
+<div class="flex flex-col">
+<h1 class="font-headline-lg text-headline-lg text-primary tracking-tight">My progress</h1>
+<p class="font-body-default text-on-surface-variant text-sm mt-0.5">Your numbers over the last 4 weeks</p>
+</div>
+<!-- Segmented Control -->
+<div class="inline-flex p-1 bg-surface-container rounded-xl w-full max-w-xs border border-outline-variant">
+<button class="flex-1 py-1.5 px-3 rounded-lg bg-surface-container-lowest shadow-sm font-label-md text-label-md text-primary font-semibold text-center transition-all">
+            4 weeks
+          </button>
+<button class="flex-1 py-1.5 px-3 rounded-lg text-on-surface-variant hover:text-primary font-label-md text-label-md font-medium text-center transition-colors">
+            All
+          </button>
+</div>
+</section>
+<!-- Key Clinical Metrics (Bento Row / Cards) -->
+<section class="grid grid-cols-3 gap-2.5">
+<!-- Card 1: Sessions Planned -->
+<div class="bg-surface-container-lowest p-3 rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium block leading-snug">Sessions</span>
+<div class="flex items-baseline space-x-0.5">
+<span class="font-headline-md text-headline-md text-primary font-bold">14</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-normal">/16</span>
+</div>
+</div>
+<div class="mt-2.5">
+<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#E6F4EC] text-[#1F7A4D]">
+              88%
+            </span>
+</div>
+</div>
+<!-- Card 2: Knee Extension -->
+<div class="bg-surface-container-lowest p-3 rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium block leading-snug">Best knee angle</span>
+<div class="flex items-baseline">
+<span class="font-headline-md text-headline-md text-primary font-bold">105°</span>
+</div>
+</div>
+<div class="mt-2.5">
+<span class="text-[11px] font-semibold text-[#1F7A4D] block truncate">
+              +18° wk 1
+            </span>
+</div>
+</div>
+<!-- Card 3: Pain Score -->
+<div class="bg-surface-container-lowest p-3 rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<div class="space-y-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium block leading-snug">Average pain</span>
+<div class="flex items-baseline space-x-0.5">
+<span class="font-headline-md text-headline-md text-primary font-bold">3</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-normal">/10</span>
+</div>
+</div>
+<div class="mt-2.5">
+<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#E6F4EC] text-[#1F7A4D]">Mild</span>
+</div>
+</div>
+</section>
+<!-- Primary Range of Motion Chart Card -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-4 shadow-sm space-y-4">
+<div class="flex items-start justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary font-semibold">Knee extension — best angle</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Best angle each week</p>
+</div>
+<div class="flex items-center space-x-1.5 bg-[#FDF1E3] px-2.5 py-1 rounded-full border border-[#fbd3aa]">
+<span class="w-2 h-2 rounded-full bg-[#E9A25A]"></span>
+<span class="font-label-sm text-[12px] text-[#8A4808] font-semibold">5° to target goal</span>
+</div>
+</div>
+<!-- SVG Line Chart Canvas -->
+<div class="relative w-full pt-2">
+<!-- Top Target Indicator Banner inside chart -->
+<div class="flex items-center justify-between text-[12px] font-semibold mb-1 text-on-surface-variant">
+<span class="flex items-center space-x-1 text-[#8A4808]">
+<span class="w-3 border-t-2 border-dashed border-[#E9A25A]"></span>
+<span>Target 110°</span>
+</span>
+<span class="text-secondary font-bold">Current: 105°</span>
+</div>
+<svg class="w-full h-44 overflow-visible" preserveaspectratio="none" viewbox="0 0 340 180">
+<defs>
+<lineargradient id="romGradient" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#305f9f" stop-opacity="0.25"></stop>
+<stop offset="100%" stop-color="#305f9f" stop-opacity="0.01"></stop>
+</lineargradient>
+</defs>
+<!-- Horizontal Background Gridlines -->
+<line stroke="#DCE2EA" stroke-width="1" x1="20" x2="330" y1="20" y2="20"></line>
+<text class="text-[10px] fill-[#75777E] font-medium" text-anchor="end" x="12" y="24">110°</text>
+<line stroke="#DCE2EA" stroke-dasharray="3 3" stroke-width="1" x1="20" x2="330" y1="60" y2="60"></line>
+<text class="text-[10px] fill-[#75777E] font-medium" text-anchor="end" x="12" y="64">100°</text>
+<line stroke="#DCE2EA" stroke-dasharray="3 3" stroke-width="1" x1="20" x2="330" y1="100" y2="100"></line>
+<text class="text-[10px] fill-[#75777E] font-medium" text-anchor="end" x="12" y="104">90°</text>
+<line stroke="#DCE2EA" stroke-width="1" x1="20" x2="330" y1="140" y2="140"></line>
+<text class="text-[10px] fill-[#75777E] font-medium" text-anchor="end" x="12" y="144">80°</text>
+<!-- Prescribed Target Dashed Line at 110° (Y=20) -->
+<line stroke="#E9A25A" stroke-dasharray="5 4" stroke-width="2" x1="20" x2="330" y1="20" y2="20"></line>
+<!-- Trajectory Area Fill (87° at x=40 to 105° at x=310) -->
+<!-- Scale: 80° is Y=140, 110° is Y=20 -> 1° = 4px vertically -> 87°=112, 92°=92, 99°=64, 105°=40 -->
+<polygon fill="url(#romGradient)" points="40,112 130,92 220,64 310,40 310,140 40,140"></polygon>
+<!-- Active ROM Trajectory Line -->
+<polyline fill="none" points="40,112 130,92 220,64 310,40" stroke="#2F5E9E" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></polyline>
+<!-- Historical Point Markers -->
+<circle cx="40" cy="112" fill="#FFFFFF" r="4.5" stroke="#2F5E9E" stroke-width="2.5"></circle>
+<text class="text-[10px] fill-[#44474E] font-semibold" text-anchor="middle" x="40" y="130">87°</text>
+<circle cx="130" cy="92" fill="#FFFFFF" r="4.5" stroke="#2F5E9E" stroke-width="2.5"></circle>
+<text class="text-[10px] fill-[#44474E] font-semibold" text-anchor="middle" x="130" y="82">92°</text>
+<circle cx="220" cy="64" fill="#FFFFFF" r="4.5" stroke="#2F5E9E" stroke-width="2.5"></circle>
+<text class="text-[10px] fill-[#44474E] font-semibold" text-anchor="middle" x="220" y="54">99°</text>
+<!-- Highlighted Week 4 Current Target Point -->
+<circle cx="310" cy="40" fill="#2F5E9E" r="6" stroke="#FFFFFF" stroke-width="2.5"></circle>
+<text class="text-[11px] fill-[#041634] font-bold" text-anchor="middle" x="310" y="30">105°</text>
+</svg>
+<!-- Week Labels -->
+<div class="flex justify-between px-7 pt-1 font-label-sm text-[12px] text-on-surface-variant font-medium">
+<span>Week 1</span>
+<span>Week 2</span>
+<span>Week 3</span>
+<span class="text-primary font-bold">Week 4</span>
+</div>
+</div>
+</section>
+<!-- Secondary Biomechanical Charts (Side-by-side) -->
+<section class="grid grid-cols-2 gap-3">
+<!-- Form Precision / Accuracy Sparkline -->
+<div class="bg-surface-container-lowest p-3.5 rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Accuracy</span>
+<div class="flex items-baseline space-x-1.5 mt-0.5">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">89%</span>
+<span class="text-[11px] text-[#1F7A4D] font-semibold">+17%</span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-0.5">Correct reps</p>
+</div>
+<!-- Micro Sparkline SVG -->
+<div class="mt-3 pt-2 border-t border-outline-variant">
+<svg class="w-full h-10 overflow-visible" viewbox="0 0 120 40">
+<polyline fill="none" points="5,32 40,24 80,18 115,8" stroke="#2F5E9E" stroke-linecap="round" stroke-width="2.5"></polyline>
+<circle cx="5" cy="32" fill="#2F5E9E" r="3"></circle>
+<circle cx="115" cy="8" fill="#2F5E9E" r="3.5"></circle>
+</svg>
+<div class="flex justify-between text-[10px] text-outline pt-0.5">
+<span>72%</span>
+<span class="font-bold text-secondary">89%</span>
+</div>
+</div>
+</div>
+<!-- Post-Session Pain Distribution -->
+<div class="bg-surface-container-lowest p-3.5 rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Pain after sessions</span>
+<div class="flex items-baseline space-x-1.5 mt-0.5">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">3.0</span>
+<span class="text-[11px] text-[#1F7A4D] font-semibold">Mild</span>
+</div>
+<p class="text-[11px] text-on-surface-variant mt-0.5">Scale 0 to 10</p>
+</div>
+<!-- Discrete Session Bar Chart -->
+<div class="mt-3 pt-2 border-t border-outline-variant">
+<div class="flex items-end justify-between h-10 px-1 gap-1.5">
+<!-- Bar 1: pain 2 -->
+<div class="flex flex-col items-center flex-1">
+<div class="w-full bg-secondary-container rounded-t-sm" style="height: 16px;"></div>
+<span class="text-[9px] text-outline mt-0.5">S1</span>
+</div>
+<!-- Bar 2: pain 3 -->
+<div class="flex flex-col items-center flex-1">
+<div class="w-full bg-secondary rounded-t-sm" style="height: 24px;"></div>
+<span class="text-[9px] text-outline mt-0.5">S2</span>
+</div>
+<!-- Bar 3: pain 4 -->
+<div class="flex flex-col items-center flex-1">
+<div class="w-full bg-secondary rounded-t-sm" style="height: 30px;"></div>
+<span class="text-[9px] text-outline mt-0.5">S3</span>
+</div>
+<!-- Bar 4: pain 3 -->
+<div class="flex flex-col items-center flex-1">
+<div class="w-full bg-secondary rounded-t-sm" style="height: 24px;"></div>
+<span class="text-[9px] text-outline mt-0.5">S4</span>
+</div>
+<!-- Bar 5: pain 3 -->
+<div class="flex flex-col items-center flex-1">
+<div class="w-full bg-primary rounded-t-sm" style="height: 24px;"></div>
+<span class="text-[9px] text-outline mt-0.5">S5</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Sessions List -->
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-primary font-semibold">Recent sessions</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Past 7 days</span>
+</div>
+<div class="space-y-2">
+<!-- Session Row 1 -->
+<div class="bg-surface-container-lowest p-3 rounded-xl border border-outline-variant shadow-sm flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-xl" data-icon="fitness_center">fitness_center</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-primary font-bold">Knee extension</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Tue 28 Oct · 12 min</p>
+</div>
+</div>
+<div class="flex items-center space-x-3">
+<div class="text-right">
+<span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#E6F4EC] text-[#1F7A4D]">
+                  89% accuracy
+                </span>
+<p class="text-[11px] text-on-surface-variant mt-0.5">Pain 3/10</p>
+</div>
+<span class="material-symbols-outlined text-outline text-lg" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+<!-- Session Row 2 -->
+<div class="bg-surface-container-lowest p-3 rounded-xl border border-outline-variant shadow-sm flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-xl" data-icon="accessibility_new">accessibility_new</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-primary font-bold">Mini squat</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Mon 27 Oct · 15 min</p>
+</div>
+</div>
+<div class="flex items-center space-x-3">
+<div class="text-right">
+<span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#E6F4EC] text-[#1F7A4D]">
+                  84% accuracy
+                </span>
+<p class="text-[11px] text-on-surface-variant mt-0.5">Pain 3/10</p>
+</div>
+<span class="material-symbols-outlined text-outline text-lg" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+<!-- Session Row 3 -->
+<div class="bg-surface-container-lowest p-3 rounded-xl border border-outline-variant shadow-sm flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-xl" data-icon="fitness_center">fitness_center</span>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-primary font-bold">Knee extension</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Sun 26 Oct · 10 min</p>
+</div>
+</div>
+<div class="flex items-center space-x-3">
+<div class="text-right">
+<span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#E6F4EC] text-[#1F7A4D]">
+                  86% accuracy
+                </span>
+<p class="text-[11px] text-on-surface-variant mt-0.5">Pain 2/10</p>
+</div>
+<span class="material-symbols-outlined text-outline text-lg" data-icon="chevron_right">chevron_right</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Mandatory Plain Language Privacy & Clinical Safety Disclaimer Card -->
+<section class="bg-surface-container-low rounded-xl p-3.5 border border-outline-variant space-y-2 mt-4">
+<div class="flex items-start space-x-2.5">
+<span class="material-symbols-outlined text-secondary text-lg mt-0.5" data-icon="lock">lock</span>
+<div class="space-y-1">
+<p class="text-xs text-on-surface font-medium leading-relaxed">
+              Your video never leaves your device. Only the numbers are sent to your physiotherapist.
+            </p>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">This app assists your physiotherapist. It does not diagnose.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Shared Component) -->
+<!-- Destination count: 3 | Labels: "Today", "Progress", "Settings" | "Progress" is active -->
+<nav aria-label="Bottom Navigation" class="fixed bottom-0 left-0 right-0 z-50 h-16 flex items-center justify-around px-6 w-full max-w-lg mx-auto pb-safe bg-surface-container-lowest border-t border-outline-variant shadow-sm">
+<!-- Item 1: Today (Inactive) -->
+<a aria-current="false" class="flex flex-col items-center justify-center min-h-[48px] min-w-[48px] py-1 text-on-surface-variant font-medium hover:text-primary transition-colors active:scale-95" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-sm text-[12px] tracking-normal mt-0.5">Today</span>
+</a>
+<!-- Item 2: Progress (Active / Selected) -->
+<a aria-current="page" class="flex flex-col items-center justify-center min-h-[48px] min-w-[48px] py-1 text-primary font-bold hover:text-primary transition-colors active:scale-95" href="#">
+<span class="material-symbols-outlined text-2xl fill-icon" data-icon="monitoring" data-weight="fill" style="font-variation-settings: 'FILL' 1;">monitoring</span>
+<span class="font-label-sm text-[12px] tracking-normal mt-0.5">Progress</span>
+</a>
+<!-- Item 3: Settings (Inactive) -->
+<a aria-current="false" class="flex flex-col items-center justify-center min-h-[48px] min-w-[48px] py-1 text-on-surface-variant font-medium hover:text-primary transition-colors active:scale-95" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="settings">settings</span>
+<span class="font-label-sm text-[12px] tracking-normal mt-0.5">Settings</span>
+</a>
+</nav>
+</div>
+</body></html>

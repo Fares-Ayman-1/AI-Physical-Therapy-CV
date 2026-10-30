@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>بوابة المريض - اليوم | AI Physical Therapy</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#041634",
+            background: "#f9faf7",
+            secondary: "#305f9f",
+            "primary-container": "#1b2b4a",
+            "on-primary": "#ffffff",
+            "surface": "#f9faf7",
+            "surface-container": "#edeeeb",
+            "surface-container-high": "#e7e8e6",
+            "surface-container-highest": "#e2e3e0",
+            "surface-container-low": "#f3f4f1",
+            "surface-container-lowest": "#ffffff",
+            "on-surface": "#191c1b",
+            "on-surface-variant": "#44474e",
+            "outline": "#75777e",
+            "outline-variant": "#c5c6cf",
+            "emerald-pt": "#059669",
+            "emerald-bg": "#ecfdf5",
+          },
+          fontFamily: {
+            arabic: ["IBM Plex Sans Arabic", "sans-serif"],
+            sans: ["IBM Plex Sans Arabic", "Plus Jakarta Sans", "sans-serif"],
+            headline: ["IBM Plex Sans Arabic", "sans-serif"]
+          },
+          borderRadius: {
+            xl: "0.75rem",
+            "2xl": "1rem"
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      direction: rtl;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      line-height: 1;
+      display: inline-block;
+    }
+    .pb-safe {
+      padding-bottom: env(safe-area-inset-bottom, 16px);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex antialiased select-none">
+<!-- Mobile Container (Max 430px) -->
+<div class="w-full min-h-screen bg-background flex flex-col relative pb-24 shadow-sm border-outline-variant/30">
+<!-- Top App Bar (Mirrored: Brand on Right, Lang pill "ع | EN" on Left) -->
+<header class="fixed top-0 left-0 right-0 z-50 h-16 flex items-center justify-between px-4 w-full bg-surface-container-lowest border-b border-outline-variant/60 shadow-xs">
+<!-- Right: Brand Logo & Title -->
+<div class="flex items-center gap-2">
+<div class="w-9 h-9 rounded-xl bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[22px]">accessibility_new</span>
+</div>
+<span class="font-bold text-base text-primary tracking-tight font-headline">AI Physical Therapy</span>
+</div>
+<!-- Left: Language Switcher Pill -->
+<button aria-label="تبديل اللغة" class="px-3 py-1.5 rounded-full border border-outline-variant/80 bg-surface-container-low text-xs font-semibold text-primary hover:bg-surface-container transition-colors active:scale-95 flex items-center gap-1 font-arabic" type="button">
+<span>ع</span>
+<span class="text-outline-variant">|</span>
+<span class="font-normal text-on-surface-variant">EN</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-4 pt-20 pb-4 flex flex-col gap-4">
+<!-- Greeting Header -->
+<section class="pt-1 flex flex-col gap-1 text-right">
+<h1 class="text-2xl font-bold tracking-tight text-primary font-headline">صباح الخير يا أحمد</h1>
+<p class="text-xs text-on-surface-variant font-medium leading-relaxed">الأسبوع 4 من 8 · الركبة اليمنى بعد جراحة الرباط الصليبي · خطة أخصائية العلاج الطبيعي د. سلمى عادل</p>
+</section>
+<!-- Card: هذا الأسبوع (This Week) -->
+<section class="bg-surface-container-lowest border border-outline-variant/70 rounded-2xl p-4 shadow-xs">
+<div class="flex items-center justify-between mb-3">
+<h2 class="text-sm font-bold text-primary font-headline">هذا الأسبوع</h2>
+<span class="text-[11px] font-bold text-secondary bg-surface-container-high px-2.5 py-0.5 rounded-full">
+            الهدف: 5 أيام
+          </span>
+</div>
+<!-- 7 Days Circles RTL: السبت ... الجمعة -->
+<div class="grid grid-cols-7 gap-1.5 text-center my-1">
+<!-- السبت - Done -->
+<div class="flex flex-col items-center gap-1">
+<span class="text-[11px] font-medium text-on-surface-variant">السبت</span>
+<div class="w-9 h-9 rounded-full bg-emerald-bg border border-emerald-pt/30 text-emerald-pt flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'wght' 600;">check</span>
+</div>
+</div>
+<!-- الأحد - Done -->
+<div class="flex flex-col items-center gap-1">
+<span class="text-[11px] font-medium text-on-surface-variant">الأحد</span>
+<div class="w-9 h-9 rounded-full bg-emerald-bg border border-emerald-pt/30 text-emerald-pt flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'wght' 600;">check</span>
+</div>
+</div>
+<!-- الإثنين - Done -->
+<div class="flex flex-col items-center gap-1">
+<span class="text-[11px] font-medium text-on-surface-variant">الإثنين</span>
+<div class="w-9 h-9 rounded-full bg-emerald-bg border border-emerald-pt/30 text-emerald-pt flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'wght' 600;">check</span>
+</div>
+</div>
+<!-- الثلاثاء - TODAY HIGHLIGHTED -->
+<div class="flex flex-col items-center gap-1">
+<span class="text-[11px] font-bold text-primary">الثلاثاء</span>
+<div class="w-9 h-9 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs ring-4 ring-secondary/20 shadow-xs">
+<span>اليوم</span>
+</div>
+</div>
+<!-- الأربعاء - Upcoming -->
+<div class="flex flex-col items-center gap-1">
+<span class="text-[11px] font-medium text-outline">الأربعاء</span>
+<div class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center">
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+</div>
+</div>
+<!-- الخميس - Upcoming -->
+<div class="flex flex-col items-center gap-1">
+<span class="text-[11px] font-medium text-outline">الخميس</span>
+<div class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center">
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+</div>
+</div>
+<!-- الجمعة - Upcoming -->
+<div class="flex flex-col items-center gap-1">
+<span class="text-[11px] font-medium text-outline">الجمعة</span>
+<div class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center">
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+</div>
+</div>
+</div>
+<!-- Progress bar & Progress text -->
+<div class="mt-3 pt-3 border-t border-outline-variant/40 flex items-center justify-between">
+<span class="text-xs font-medium text-on-surface-variant">
+            تم 3 من 5 أيام مخططة
+          </span>
+<div class="w-28 h-2 bg-surface-container-high rounded-full overflow-hidden"><div class="bg-secondary h-full rounded-full" style="width: 60%; margin-right: 0; margin-left: auto;"></div></div>
+</div>
+</section>
+<!-- Section: تمارين اليوم (Today's Exercises) -->
+<section class="flex flex-col gap-3">
+<div class="flex items-center justify-between px-0.5">
+<h2 class="text-base font-bold text-primary font-headline">تمارين اليوم</h2>
+<span class="text-[11px] font-medium text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-md">
+            1 مكتمل · 2 متبقي
+          </span>
+</div>
+<!-- Exercise 1: مدّ الركبة (Done) -->
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-2xl p-4 shadow-xs flex items-center justify-between gap-3">
+<div class="flex items-start gap-3 flex-1">
+<div class="w-12 h-12 rounded-xl bg-surface-container-low border border-outline-variant/50 flex items-center justify-center shrink-0 text-secondary">
+<!-- Visual Exercise Mini Icon / Graphic -->
+<svg class="stroke-primary" fill="none" height="28" viewbox="0 0 40 40" width="28">
+<!-- Seated leg extension silhouette representation -->
+<circle cx="20" cy="10" r="3.5" stroke-width="2.5"></circle>
+<path d="M20 14V23L27 25L34 21" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+<path d="M20 23L14 32" stroke-linecap="round" stroke-width="2"></path>
+<!-- Angle arc indicator -->
+<path d="M25 24.5C25.5 22 24.5 20.5 22 20" stroke="#059669" stroke-dasharray="2 2" stroke-width="2"></path>
+</svg>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<h3 class="text-sm font-bold text-primary font-headline">مدّ الركبة</h3>
+</div>
+<p class="text-xs text-on-surface-variant mt-0.5">مجموعتان × 10 تكرارات · الهدف 110°</p>
+<div class="flex items-center gap-1.5 text-[11px] text-outline mt-1.5">
+<span class="material-symbols-outlined text-[15px]">videocam</span>
+<span>كاميرا جانبية</span>
+</div>
+</div>
+</div>
+<!-- Status pill: تم · 89% -->
+<div class="shrink-0 flex items-center gap-1 bg-emerald-bg text-emerald-pt border border-emerald-pt/20 px-2.5 py-1 rounded-full text-xs font-bold">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'wght' 600;">check_circle</span>
+<span>تم · 89%</span>
+</div>
+</div>
+<!-- Exercise 2: قرفصاء خفيفة (Mini Squat - Next up with Start Button) -->
+<div class="bg-surface-container-lowest border-2 border-primary/20 rounded-2xl p-4 shadow-sm flex flex-col gap-3.5 relative overflow-hidden">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-start gap-3 flex-1">
+<div class="w-12 h-12 rounded-xl bg-surface-container-low border border-outline-variant/50 flex items-center justify-center shrink-0 text-primary">
+<!-- Mini Squat Vector Representation -->
+<svg class="stroke-primary" fill="none" height="28" viewbox="0 0 40 40" width="28">
+<circle cx="20" cy="8" r="3.5" stroke-width="2.5"></circle>
+<path d="M20 12L18 20L13 25L15 33" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+<path d="M18 16L24 20L21 27" stroke-linecap="round" stroke-width="2"></path>
+<!-- Target Angle arc indicator -->
+<path d="M16 23C18 22 20 23.5 21 26" stroke="#c6843f" stroke-dasharray="2 2" stroke-width="2"></path>
+</svg>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<h3 class="text-sm font-bold text-primary font-headline">قرفصاء خفيفة</h3>
+<span class="text-[10px] font-bold text-secondary bg-secondary/10 px-2 py-0.5 rounded-md">التالي</span>
+</div>
+<p class="text-xs text-on-surface-variant mt-0.5">مجموعتان × 10 تكرارات · هدف الركبة 100°</p>
+<div class="flex items-center gap-2 text-[11px] text-outline mt-1.5">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">videocam</span>
+<span>كاميرا جانبية</span>
+</span>
+<span>·</span>
+<span class="flex items-center gap-1 text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-[15px]">timer</span>
+<span>~6 دقائق</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Navy CTA: ابدأ -->
+<button class="w-full bg-primary hover:bg-primary-container text-white py-3 px-4 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-xs active:scale-[0.99] transition-all" type="button">
+<span class="material-symbols-outlined text-[19px]" style="transform: scaleX(-1);">play_arrow</span>
+<span>ابدأ</span>
+</button>
+</div>
+<!-- Exercise 3: الوقوف من الجلوس (Sit-to-stand - Not started) -->
+<div class="bg-surface-container-lowest border border-outline-variant/60 rounded-2xl p-4 shadow-xs flex items-center justify-between gap-3">
+<div class="flex items-start gap-3 flex-1">
+<div class="w-12 h-12 rounded-xl bg-surface-container-low border border-outline-variant/50 flex items-center justify-center shrink-0 text-on-surface-variant">
+<!-- Sit to stand vector -->
+<svg class="stroke-on-surface-variant" fill="none" height="28" viewbox="0 0 40 40" width="28">
+<circle cx="20" cy="8" r="3.5" stroke-width="2.2"></circle>
+<path d="M20 12V22L24 33" stroke-linecap="round" stroke-width="2.2"></path>
+<path d="M20 18L14 24" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+<div class="flex flex-col">
+<h3 class="text-sm font-bold text-primary font-headline">الوقوف من الجلوس</h3>
+<p class="text-xs text-on-surface-variant mt-0.5">مجموعتان × 8 تكرارات</p>
+<div class="flex items-center gap-1.5 text-[11px] text-outline mt-1.5">
+<span class="material-symbols-outlined text-[15px]">stay_current_portrait</span>
+<span>كاميرا أمامية</span>
+</div>
+</div>
+</div>
+<!-- Status tag: لم يبدأ -->
+<div class="shrink-0 bg-surface-container text-on-surface-variant px-3 py-1 rounded-full text-xs font-semibold border border-outline-variant/40">
+            لم يبدأ
+          </div>
+</div>
+</section>
+<!-- Previous Session Summary Card -->
+<section class="bg-surface-container-lowest border border-outline-variant/60 rounded-2xl p-3.5 shadow-xs flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-surface-container flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">history</span>
+</div>
+<div class="flex flex-col">
+<div class="text-[11px] font-semibold text-outline">الجلسة السابقة · أمس</div>
+<div class="text-xs font-bold text-primary mt-0.5">مدّ الركبة · 17 من 20 تكرار صحيح (ألم 3/10)</div>
+</div>
+</div>
+<button class="text-secondary text-xs font-bold flex items-center gap-0.5 hover:underline pl-1" type="button">
+<span>التفاصيل</span>
+<span class="material-symbols-outlined text-[16px]" style="transform: scaleX(-1);">arrow_back</span>
+</button>
+</section>
+<!-- Privacy Note -->
+<footer class="mt-1 px-3 py-3 rounded-xl bg-surface-container-low border border-outline-variant/60 flex items-start gap-2.5">
+<span class="material-symbols-outlined text-secondary text-base mt-0.5 shrink-0">lock</span>
+<p class="text-xs leading-relaxed text-on-surface-variant font-medium">
+          الفيديو لا يغادر جهازك أبدًا. تُرسل الأرقام فقط إلى أخصائي العلاج الطبيعي.
+        </p>
+</footer>
+</main>
+<!-- Bottom Tab Bar (RTL Mirrored: اليوم selected, التقدّم, الإعدادات) -->
+<nav class="fixed bottom-0 left-0 right-0 z-50 h-16 flex items-center justify-around px-6 w-full pb-safe bg-surface-container-lowest border-t border-outline-variant shadow-sm">
+<!-- Destination 1: اليوم (Today - Active) -->
+<a aria-current="page" class="flex flex-col items-center justify-center min-h-[48px] min-w-[48px] py-1 text-primary font-bold transition-transform active:scale-95" href="#">
+<span class="material-symbols-outlined text-[23px]" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+<span class="text-xs tracking-normal mt-0.5 font-bold">اليوم</span>
+</a>
+<!-- Destination 2: التقدّم (Progress) -->
+<a class="flex flex-col items-center justify-center min-h-[48px] min-w-[48px] py-1 text-on-surface-variant font-medium hover:text-primary transition-colors active:scale-95" href="#">
+<span class="material-symbols-outlined text-[23px]">monitoring</span>
+<span class="text-xs tracking-normal mt-0.5">التقدّم</span>
+</a>
+<!-- Destination 3: الإعدادات (Settings) -->
+<a class="flex flex-col items-center justify-center min-h-[48px] min-w-[48px] py-1 text-on-surface-variant font-medium hover:text-primary transition-colors active:scale-95" href="#">
+<span class="material-symbols-outlined text-[23px]">settings</span>
+<span class="text-xs tracking-normal mt-0.5">الإعدادات</span>
+</a>
+</nav>
+</div>
+</body>
+</html>
