@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Physical Therapy — DEPI Graduation Project</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary": "#305f9f",
+            "on-tertiary": "#ffffff",
+            "background": "#f9faf7",
+            "surface-container-highest": "#e2e3e0",
+            "primary-fixed": "#d8e2ff",
+            "tertiary-container": "#432400",
+            "surface-variant": "#e2e3e0",
+            "error-container": "#ffdad6",
+            "on-primary-fixed-variant": "#374667",
+            "surface-bright": "#f9faf7",
+            "surface": "#f9faf7",
+            "on-tertiary-fixed": "#2d1600",
+            "inverse-primary": "#b7c6ed",
+            "secondary-fixed-dim": "#a8c8ff",
+            "on-background": "#191c1b",
+            "on-secondary": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-container": "#edeeeb",
+            "tertiary-fixed": "#ffdcbe",
+            "surface-tint": "#4f5e80",
+            "secondary-container": "#8cb7fd",
+            "on-surface": "#191c1b",
+            "on-primary-fixed": "#091b39",
+            "secondary-fixed": "#d5e3ff",
+            "primary-fixed-dim": "#b7c6ed",
+            "surface-container-low": "#f3f4f1",
+            "primary-container": "#1b2b4a",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-high": "#e7e8e6",
+            "inverse-surface": "#2e312f",
+            "on-tertiary-fixed-variant": "#6a3c00",
+            "on-tertiary-container": "#c6843f",
+            "on-secondary-fixed-variant": "#0e4785",
+            "on-secondary-container": "#0f4786",
+            "tertiary-fixed-dim": "#ffb872",
+            "surface-dim": "#d9dad7",
+            "primary": "#041634",
+            "tertiary": "#261200",
+            "outline": "#75777e",
+            "on-surface-variant": "#44474e",
+            "inverse-on-surface": "#f0f1ee",
+            "on-primary": "#ffffff",
+            "outline-variant": "#c5c6cf",
+            "on-secondary-fixed": "#001b3c",
+            "on-error": "#ffffff",
+            "on-primary-container": "#8393b7",
+            "error": "#ba1a1a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "fontFamily": {
+            "headline": ["Plus Jakarta Sans", "sans-serif"],
+            "display": ["Plus Jakarta Sans", "sans-serif"],
+            "body": ["Plus Jakarta Sans", "sans-serif"],
+            "label": ["Plus Jakarta Sans", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f9faf7;
+      color: #191c1b;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background min-h-screen text-on-surface flex justify-center selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- Mobile Screen Container (390px layout viewport) -->
+<div class="w-full max-w-[390px] min-h-screen bg-background flex flex-col relative shadow-2xl overflow-x-hidden border-x border-surface-container-high">
+<!-- Drawer Overlay & Panel (Contextual Mobile Navigation) -->
+<div class="fixed inset-0 bg-primary/40 backdrop-blur-sm z-50 hidden transition-opacity duration-200" id="drawerBackdrop"></div>
+<aside class="fixed inset-y-0 left-0 w-72 z-50 rounded-r-xl bg-surface-container-lowest border-r border-surface-container-high shadow-xl flex flex-col h-full p-4 transform -translate-x-full transition-transform duration-200 ease-in-out" id="navDrawer">
+<div class="flex items-center justify-between pb-4 border-b border-surface-container-high mb-4">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]" data-icon="accessibility_new">accessibility_new</span>
+</div>
+<span class="font-headline text-base font-bold text-primary tracking-tight">AI Physical Therapy</span>
+</div>
+<button aria-label="Close navigation" class="p-1 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" id="closeDrawer">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<nav class="flex flex-col gap-1.5 flex-1">
+<a class="flex items-center gap-3 bg-surface-container-low text-primary rounded-lg px-4 py-3 font-semibold text-sm transition-colors" href="#for-patients">
+<span class="material-symbols-outlined text-secondary" data-icon="accessibility_new">accessibility_new</span>
+<span>For Patients</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant rounded-lg px-4 py-3 hover:bg-surface-container-low hover:text-primary transition-colors text-sm" href="#for-therapists">
+<span class="material-symbols-outlined" data-icon="clinical_notes">clinical_notes</span>
+<span>For Physiotherapists</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant rounded-lg px-4 py-3 hover:bg-surface-container-low hover:text-primary transition-colors text-sm" href="#privacy">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+<span>Privacy &amp; Trust</span>
+</a>
+<a class="flex items-center gap-3 text-on-surface-variant rounded-lg px-4 py-3 hover:bg-surface-container-low hover:text-primary transition-colors text-sm" href="#clinical-evidence">
+<span class="material-symbols-outlined" data-icon="vital_signs">vital_signs</span>
+<span>Clinical Evidence</span>
+</a>
+</nav>
+<div class="pt-4 border-t border-surface-container-high">
+<div class="text-[11px] text-on-surface-variant leading-relaxed mb-3">
+          University DEPI Graduation Project · 2026. Clinical assistive tool.
+        </div>
+<a class="w-full h-11 bg-primary text-on-primary rounded-xl flex items-center justify-center font-semibold text-sm tracking-wide shadow-sm hover:bg-primary-container transition-colors" href="#signin">
+          Sign In
+        </a>
+</div>
+</aside>
+<!-- TopAppBar (from Shared Components JSON specifications) -->
+<header class="docked full-width top-0 sticky z-40 bg-surface-container-lowest border-b border-surface-container-high shadow-sm">
+<div class="flex justify-between items-center w-full px-4 py-3">
+<div class="flex items-center gap-2">
+<button aria-label="Open menu" class="p-1 -ml-1 text-primary hover:text-secondary active:opacity-80 transition-all rounded-lg" id="openDrawer">
+<span class="material-symbols-outlined text-2xl" data-icon="menu">menu</span>
+</button>
+<!-- Brand Mark: stick figure pose inside subtle rounded square -->
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-surface-container-high flex items-center justify-center border border-outline-variant/60 shadow-xs">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="accessibility_new">accessibility_new</span>
+</div>
+<span class="font-headline text-base font-bold text-primary tracking-tight">AI Physical Therapy</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<!-- Language Toggle Pill -->
+<div class="flex items-center bg-surface-container-low border border-outline-variant/50 rounded-full px-2 py-0.5 text-xs font-semibold text-on-surface-variant shadow-2xs">
+<span class="text-primary font-bold">EN</span>
+<span class="mx-1 text-outline-variant font-light">|</span>
+<span class="text-on-surface-variant hover:text-primary cursor-pointer font-medium" style="font-family: 'IBM Plex Sans Arabic', sans-serif;">ع</span>
+</div>
+<!-- Sign in Trailing Action -->
+<a class="text-xs font-bold text-primary hover:text-secondary transition-colors px-2 py-1" href="#signin">
+            Sign In
+          </a>
+</div>
+</div>
+</header>
+<!-- Main Content Flow -->
+<main class="flex-1 flex flex-col">
+<!-- HERO SECTION -->
+<section class="px-4 pt-6 pb-8 flex flex-col">
+<!-- Eyebrow Badge -->
+<div class="inline-flex items-center self-start gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-xs font-semibold mb-3 border border-secondary/20">
+<span class="material-symbols-outlined text-sm" data-icon="videocam">videocam</span>
+<span>Home rehab, coached by your camera</span>
+</div>
+<!-- Headline -->
+<h1 class="font-headline text-[26px] leading-[1.25] font-extrabold text-primary tracking-tight mb-3">
+          Your phone camera becomes your home exercise coach
+        </h1>
+<!-- Paragraph -->
+<p class="font-body text-[16px] leading-relaxed text-on-surface-variant mb-6">
+          It watches each exercise, counts every repetition, corrects your form out loud in Arabic or English, and sends the numbers to your physiotherapist.
+        </p>
+<!-- CTA Buttons -->
+<div class="flex flex-col gap-2.5 mb-8">
+<a class="h-12 w-full bg-primary hover:bg-primary-container text-on-primary font-bold text-[15px] rounded-xl flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.99]" href="#signin">
+<span>Sign in</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<a class="h-12 w-full bg-surface-container-lowest border border-outline-variant text-primary hover:bg-surface-container-low font-semibold text-[15px] rounded-xl flex items-center justify-center transition-all" href="#how-it-works">
+            How it works
+          </a>
+</div>
+<!-- Phone Mockup Container (Realistic frame with pose estimation simulation) -->
+<div class="relative w-full rounded-[28px] p-2.5 bg-inverse-surface shadow-xl border border-outline/30">
+<!-- Dynamic Island / Speaker Notch Indicator -->
+<div class="w-24 h-4 bg-primary mx-auto rounded-full mb-2 flex items-center justify-center">
+<div class="w-2.5 h-2.5 rounded-full bg-inverse-surface/80 mr-2"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-secondary"></div>
+</div>
+<!-- Screen / Camera Feed (Near-black clinical canvas: #0B111E) -->
+<div class="relative w-full h-[370px] rounded-[20px] bg-[#0B111E] overflow-hidden flex flex-col justify-between p-3.5 border border-white/5">
+<!-- Simulated Camera Grid Lines -->
+<div class="absolute inset-0 pointer-events-none opacity-10 flex flex-col justify-between p-4">
+<div class="w-full border-b border-dashed border-white"></div>
+<div class="w-full border-b border-dashed border-white"></div>
+</div>
+<!-- Top Overlay: Status & Rep Counter -->
+<div class="relative z-10 flex items-center justify-between">
+<!-- Live Camera Status Indicator -->
+<div class="inline-flex items-center gap-1.5 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/10 text-[11px] text-white font-medium"><span class="w-2 h-2 rounded-full bg-[#34C77B] animate-pulse"></span>
+<span>Knee extension</span></div>
+<!-- Rep Counter Badge -->
+<div class="bg-black/70 backdrop-blur-md border border-white/15 px-3 py-1.5 rounded-xl flex flex-col items-center">
+<span class="text-[9px] uppercase tracking-wider text-[#C9D4E3] font-semibold">Repetition</span>
+<span class="text-2xl font-black text-white leading-tight tabular-nums">7 <span class="text-sm font-medium text-white/60">/ 10</span></span>
+</div>
+</div>
+<!-- Pose Estimation Overlay Simulation (Side knee extension) -->
+<div class="relative z-10 w-full flex-1 flex items-center justify-center my-1">
+<svg class="w-full h-full max-h-[220px]" fill="none" viewbox="0 0 240 200" xmlns="http://www.w3.org/2000/svg">
+<!-- Torso & Inactive Reference Bones (Subtle skeleton lines) -->
+<path d="M 85 40 L 95 90 L 100 135" stroke="#C9D4E3" stroke-linecap="round" stroke-opacity="0.35" stroke-width="3"></path>
+<!-- Upper body posture guide -->
+<circle cx="85" cy="30" fill="transparent" r="10" stroke="#C9D4E3" stroke-opacity="0.4" stroke-width="2"></circle>
+<path d="M 85 40 L 60 75" stroke="#C9D4E3" stroke-linecap="round" stroke-opacity="0.25" stroke-width="2.5"></path>
+<!-- Active Knee Extension Skeleton Chain -->
+<!-- Hip to Knee (Femur) -->
+<line stroke="#C9D4E3" stroke-linecap="round" stroke-width="4.5" x1="100" x2="145" y1="135" y2="132"></line>
+<!-- Knee to Ankle (Tibia / Shin in extension) -->
+<line stroke="#C9D4E3" stroke-linecap="round" stroke-width="4.5" x1="145" x2="195" y1="132" y2="92"></line>
+<!-- Foot line -->
+<line stroke="#C9D4E3" stroke-linecap="round" stroke-opacity="0.5" stroke-width="3" x1="195" x2="215" y1="92" y2="90"></line>
+<!-- Knee Angle Measurement Arc (Amber #E9A25A) -->
+<path d="M 125 133 A 20 20 0 0 1 168 113" stroke="#E9A25A" stroke-dasharray="2 3" stroke-linecap="round" stroke-width="3"></path>
+<!-- Target Arc reference -->
+<path d="M 120 133 A 26 26 0 0 1 176 107" opacity="0.6" stroke="#E9A25A" stroke-dasharray="3 3" stroke-width="1.5"></path>
+<!-- Joints with High-Precision Status (Green #34C77B) -->
+<!-- Hip joint -->
+<circle cx="100" cy="135" fill="#34C77B" r="5" stroke="#ffffff" stroke-width="1.5"></circle>
+<!-- Knee joint (focal tracking point) -->
+<circle cx="145" cy="132" fill="#34C77B" r="7" stroke="#ffffff" stroke-width="2"></circle>
+<circle class="animate-ping" cx="145" cy="132" r="13" stroke="#34C77B" stroke-opacity="0.5" stroke-width="1.5"></circle>
+<!-- Ankle joint -->
+<circle cx="195" cy="92" fill="#34C77B" r="5" stroke="#ffffff" stroke-width="1.5"></circle>
+<!-- Angle Value Badge in 2D space -->
+<g transform="translate(136, 150)">
+<rect fill="#1B2B4A" height="20" rx="6" stroke="#E9A25A" stroke-width="1.5" width="46"></rect>
+<text fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="23" y="14">105°</text>
+</g>
+</svg>
+</div>
+<!-- Bottom Audio Feedback Pill Banner -->
+<div class="relative z-10 w-full bg-[#1B2B4A]/90 backdrop-blur-md border border-[#E9A25A]/40 rounded-xl px-3 py-2 flex items-center justify-between shadow-lg">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-[#E9A25A] flex items-center justify-center text-[#1B2B4A] shrink-0">
+<span class="material-symbols-outlined text-[17px]" data-icon="volume_up">volume_up</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] text-[#C9D4E3] uppercase tracking-wider font-semibold">Real-time Form Guide</span>
+<span class="text-xs font-semibold text-white leading-tight">Straighten your knee a little more</span>
+</div>
+</div>
+<span class="text-[11px] font-bold text-[#E9A25A] pl-1 tabular-nums">Target 110°</span>
+</div>
+</div>
+</div>
+</section>
+<!-- HOW IT WORKS SECTION -->
+<section class="px-4 py-8 bg-surface-container-low border-y border-surface-container-high" id="how-it-works">
+<div class="mb-6">
+<div class="inline-flex items-center gap-1 text-secondary text-xs font-bold uppercase tracking-wider mb-1"><span class="material-symbols-outlined text-[15px]" data-icon="psychology">psychology</span>
+<span>HOW IT WORKS</span></div>
+<h2 class="font-headline text-2xl font-bold text-primary tracking-tight">How it works</h2>
+<p class="font-body text-sm text-on-surface-variant mt-1 leading-relaxed">No sensors or straps. It runs in your phone or laptop browser.</p>
+</div>
+<!-- 4 Step Vertical Cards -->
+<div class="flex flex-col gap-3">
+<!-- Step 1 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-surface-container-high shadow-xs flex items-start gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center text-primary shrink-0 font-bold text-sm">
+              1
+            </div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-0.5">
+<h3 class="font-headline font-bold text-base text-primary">Watches</h3>
+<span class="material-symbols-outlined text-secondary text-xl" data-icon="videocam">videocam</span>
+</div>
+<p class="font-body text-sm text-on-surface-variant leading-snug">
+                Detects joint coordinates and anatomical landmarks instantly via your phone or laptop camera.
+              </p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-surface-container-high shadow-xs flex items-start gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center text-primary shrink-0 font-bold text-sm">
+              2
+            </div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-0.5">
+<h3 class="font-headline font-bold text-base text-primary">Counts</h3>
+<span class="material-symbols-outlined text-secondary text-xl" data-icon="check_circle">check_circle</span>
+</div>
+<p class="font-body text-sm text-on-surface-variant leading-snug">Counts every repetition.</p>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-surface-container-high shadow-xs flex items-start gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center text-primary shrink-0 font-bold text-sm">
+              3
+            </div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-0.5">
+<h3 class="font-headline font-bold text-base text-primary">Corrects</h3>
+<span class="material-symbols-outlined text-secondary text-xl" data-icon="volume_up">volume_up</span>
+</div>
+<p class="font-body text-sm text-on-surface-variant leading-snug">
+                Speaks up with spoken audio cues in English or Arabic whenever compensation or postural errors occur.
+              </p>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-surface-container-high shadow-xs flex items-start gap-3.5">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center text-primary shrink-0 font-bold text-sm">
+              4
+            </div>
+<div class="flex-1">
+<div class="flex items-center justify-between mb-0.5">
+<h3 class="font-headline font-bold text-base text-primary">Reports</h3>
+<span class="material-symbols-outlined text-secondary text-xl" data-icon="analytics">analytics</span>
+</div>
+<p class="font-body text-sm text-on-surface-variant leading-snug">Sends the numbers, never the video, to your physiotherapist.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- AUDIENCE CARDS (STACKED FOR MOBILE) -->
+<section class="px-4 py-8 flex flex-col gap-5">
+<div class="text-left">
+<span class="text-xs font-bold uppercase tracking-wider text-secondary">Dual Portals</span>
+<h2 class="font-headline text-2xl font-bold text-primary tracking-tight">Built for recovery partners</h2>
+</div>
+<!-- Card 1: For Patients -->
+<div class="bg-surface-container-lowest border border-surface-container-high rounded-2xl p-5 shadow-xs flex flex-col justify-between" id="for-patients">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed text-xs font-bold">
+                Patient Portal
+              </span>
+<span class="material-symbols-outlined text-secondary text-2xl" data-icon="accessibility_new">accessibility_new</span>
+</div>
+<h3 class="font-headline text-xl font-bold text-primary mb-1">For patients</h3>
+<p class="font-body text-sm text-on-surface-variant mb-4">
+              Calm, straightforward guidance at home with high-contrast text and voice feedback.
+            </p>
+<ul class="space-y-2.5 mb-6 text-sm text-on-surface font-medium">
+<li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[#1F7A4D] text-[19px] shrink-0" data-icon="check_circle">check_circle</span>
+<span>Today’s plan from your physiotherapist</span></li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[#1F7A4D] text-[19px] shrink-0" data-icon="check_circle">check_circle</span>
+<span>Live spoken coaching while exercising</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[#1F7A4D] text-[19px] shrink-0" data-icon="check_circle">check_circle</span>
+<span>Routine pain and discomfort check</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-[#1F7A4D] text-[19px] shrink-0" data-icon="check_circle">check_circle</span>
+<span>Simple range of motion progress charts</span>
+</li>
+</ul>
+</div>
+<a class="h-12 w-full bg-primary hover:bg-primary-container text-on-primary font-bold text-sm rounded-xl flex items-center justify-center gap-2 transition-colors" href="#patient-portal">
+<span>Patient Portal</span>
+<span class="material-symbols-outlined text-[17px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<!-- Card 2: For Physiotherapists -->
+<div class="bg-surface-container-lowest border border-surface-container-high rounded-2xl p-5 shadow-xs flex flex-col justify-between" id="for-therapists">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-primary font-bold text-xs">
+                Clinical Suite
+              </span>
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="clinical_notes">clinical_notes</span>
+</div>
+<h3 class="font-headline text-xl font-bold text-primary mb-1">For physiotherapists</h3>
+<p class="font-body text-sm text-on-surface-variant mb-4">
+              Objective clinical monitoring, adherence metrics, and automatic alert flags.
+            </p>
+<ul class="space-y-2.5 mb-6 text-sm text-on-surface font-medium">
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[19px] shrink-0" data-icon="check_circle">check_circle</span>
+<span>Individualized protocol &amp; plan builder</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[19px] shrink-0" data-icon="check_circle">check_circle</span>
+<span>Remote patient monitoring dashboard</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[19px] shrink-0" data-icon="check_circle">check_circle</span>
+<span>Longitudinal range of motion history</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[19px] shrink-0" data-icon="check_circle">check_circle</span>
+<span>Automated pain escalation alerts</span>
+</li>
+</ul>
+</div>
+<a class="h-12 w-full bg-surface-container-lowest border-2 border-primary text-primary hover:bg-surface-container-low font-bold text-sm rounded-xl flex items-center justify-center gap-2 transition-colors" href="#clinician-portal">
+<span>Clinician Portal</span>
+<span class="material-symbols-outlined text-[17px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</section>
+<!-- PRIVACY BAND (Full-width deep navy #1B2B4A) -->
+<section class="w-full bg-[#1B2B4A] px-5 py-7 text-white flex flex-col items-center text-center" id="privacy">
+<div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-[#E9A25A] mb-3 border border-white/10 shadow-inner">
+<span class="material-symbols-outlined text-2xl" data-icon="verified_user">verified_user</span>
+</div>
+<span class="text-[11px] font-bold tracking-widest uppercase text-[#8393b7] mb-1">PRIVACY</span>
+<h3 class="font-headline text-lg font-bold text-white mb-2 leading-snug">Your video stays with you</h3>
+<p class="font-body text-sm text-[#e2e8f0] leading-relaxed max-w-xs font-normal">
+          Your video never leaves your device. Only numbers are sent: angles, repetitions, mistakes and pain score.
+        </p>
+</section>
+</main>
+<!-- FOOTER (Follows Shared Components JSON verbatim) -->
+<footer class="w-full bg-primary text-on-primary border-t border-primary-container" id="clinical-evidence">
+<div class="flex flex-col gap-4 px-4 py-8 w-full max-w-md mx-auto">
+<!-- Brand & Project Tag -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#E9A25A] text-lg" data-icon="accessibility_new">accessibility_new</span>
+<span class="font-headline text-sm font-bold text-on-primary">AI Physical Therapy</span>
+</div>
+<div class="text-xs font-semibold text-on-primary-container">
+            DEPI graduation project · 2026
+          </div>
+</div>
+<!-- Medical Disclaimer -->
+<div class="p-3 rounded-lg bg-white/5 border border-white/10 text-xs text-on-primary-container leading-relaxed">
+<p class="mb-1 text-on-primary font-semibold">Clinical Note:</p>
+<p>An assistant to your physiotherapist, not a replacement. It does not diagnose.</p>
+</div>
+<!-- Legal Disclaimer verbatim from JSON -->
+<p class="font-body text-xs text-on-primary-container leading-relaxed">© 2026 AI Physical Therapy. DEPI Graduation Project. Your video never leaves your device. Only the numbers are sent to your physiotherapist. This app assists your physiotherapist. It does not diagnose.</p>
+<!-- Navigation Links -->
+<nav class="flex flex-wrap gap-x-4 gap-y-2 pt-2 border-t border-white/10 text-xs text-on-primary-container">
+<a class="hover:text-on-primary transition-colors duration-150" href="#privacy-statement">Privacy Statement</a>
+<a class="hover:text-on-primary transition-colors duration-150" href="#accessibility">Accessibility</a>
+<a class="hover:text-on-primary transition-colors duration-150" href="#patient-guide">Patient Guide</a>
+<a class="hover:text-on-primary transition-colors duration-150" href="#therapist-portal">Therapist Portal</a>
+</nav>
+</div>
+</footer>
+</div>
+<!-- Interactive drawer control script -->
+<script>
+    const openBtn = document.getElementById('openDrawer');
+    const closeBtn = document.getElementById('closeDrawer');
+    const drawer = document.getElementById('navDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+
+    function toggleDrawer(open) {
+      if (open) {
+        backdrop.classList.remove('hidden');
+        setTimeout(() => {
+          backdrop.classList.add('opacity-100');
+          drawer.classList.remove('-translate-x-full');
+        }, 10);
+      } else {
+        drawer.classList.add('-translate-x-full');
+        backdrop.classList.remove('opacity-100');
+        setTimeout(() => {
+          backdrop.classList.add('hidden');
+        }, 200);
+      }
+    }
+
+    if (openBtn && closeBtn && drawer && backdrop) {
+      openBtn.addEventListener('click', () => toggleDrawer(true));
+      closeBtn.addEventListener('click', () => toggleDrawer(false));
+      backdrop.addEventListener('click', () => toggleDrawer(false));
+
+      // Close drawer on internal link click
+      drawer.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => toggleDrawer(false));
+      });
+    }
+  </script>
+</body></html>

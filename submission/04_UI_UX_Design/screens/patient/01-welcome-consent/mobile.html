@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Welcome &amp; Clinical Consent — AI Physical Therapy</title>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface": "#191c1b",
+            "error": "#ba1a1a",
+            "surface-variant": "#e2e3e0",
+            "secondary-fixed-dim": "#a8c8ff",
+            "primary-container": "#1b2b4a",
+            "tertiary": "#261200",
+            "on-tertiary-fixed": "#2d1600",
+            "inverse-primary": "#b7c6ed",
+            "secondary-container": "#8cb7fd",
+            "surface-container": "#edeeeb",
+            "on-secondary-fixed": "#001b3c",
+            "on-secondary-container": "#0f4786",
+            "primary-fixed": "#d8e2ff",
+            "outline": "#75777e",
+            "on-primary": "#ffffff",
+            "tertiary-fixed-dim": "#ffb872",
+            "tertiary-fixed": "#ffdcbe",
+            "on-surface-variant": "#44474e",
+            "error-container": "#ffdad6",
+            "background": "#f9faf7",
+            "on-error": "#ffffff",
+            "surface": "#f9faf7",
+            "on-error-container": "#93000a",
+            "primary-fixed-dim": "#b7c6ed",
+            "outline-variant": "#c5c6cf",
+            "surface-dim": "#d9dad7",
+            "on-primary-container": "#8393b7",
+            "surface-container-highest": "#e2e3e0",
+            "on-secondary-fixed-variant": "#0e4785",
+            "on-background": "#191c1b",
+            "secondary-fixed": "#d5e3ff",
+            "tertiary-container": "#432400",
+            "surface-container-high": "#e7e8e6",
+            "on-primary-fixed-variant": "#374667",
+            "surface-tint": "#4f5e80",
+            "on-tertiary": "#ffffff",
+            "secondary": "#305f9f",
+            "on-tertiary-container": "#c6843f",
+            "on-tertiary-fixed-variant": "#6a3c00",
+            "on-secondary": "#ffffff",
+            "inverse-surface": "#2e312f",
+            "surface-container-lowest": "#ffffff",
+            "surface-bright": "#f9faf7",
+            "primary": "#041634",
+            "inverse-on-surface": "#f0f1ee",
+            "surface-container-low": "#f3f4f1",
+            "on-primary-fixed": "#091b39"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "fontFamily": {
+            "headline": ["Plus Jakarta Sans", "sans-serif"],
+            "display": ["Plus Jakarta Sans", "sans-serif"],
+            "body": ["Plus Jakarta Sans", "sans-serif"],
+            "label": ["Plus Jakarta Sans", "sans-serif"],
+            "arabic": ["IBM Plex Sans Arabic", "sans-serif"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-[#F6F7F4] text-on-surface antialiased font-body min-h-screen flex flex-col items-center">
+<!-- TOP APP BAR (Shared Component Anchor) -->
+<header class="bg-surface-container-lowest dark:bg-primary-container docked full-width top-0 shadow-sm dark:shadow-none fixed top-0 left-0 right-0 z-50 h-16 flex items-center justify-between px-4 w-full max-w-lg mx-auto">
+<div class="flex items-center space-x-2.5">
+<div class="w-9 h-9 rounded-lg bg-[#E8EDF5] flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[22px]" data-icon="accessibility_new">accessibility_new</span>
+</div>
+<span class="font-headline font-bold text-base text-primary dark:text-surface-container-lowest tracking-tight">AI Physical Therapy</span>
+</div>
+<div>
+<button class="inline-flex items-center px-3 py-1.5 rounded-full border border-outline-variant bg-surface-container-lowest text-xs font-semibold text-primary shadow-xs hover:bg-surface-container-high transition-colors focus:outline-none focus:ring-2 focus:ring-secondary" type="button">
+        EN | ع
+      </button>
+</div>
+</header>
+<!-- MAIN SCROLLABLE CONTAINER (Mobile Optimized Viewport) -->
+<main class="w-full max-w-lg px-4 pt-20 pb-12 flex-1 flex flex-col">
+<!-- STEP PROGRESSION TRACKER -->
+<div class="mt-2 mb-6">
+<div class="flex items-center justify-between mb-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#E8EDF5] text-primary-container">
+          Step 1 of 2
+        </span>
+<span class="text-xs font-medium text-on-surface-variant">Setup &amp; Consent</span>
+</div>
+<div class="w-full bg-[#E2E3E0] h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full rounded-full w-1/2 transition-all duration-300"></div>
+</div>
+</div>
+<!-- HERO HEADER -->
+<section class="mb-6">
+<h1 class="font-headline text-2xl sm:text-[28px] font-bold text-primary tracking-tight leading-snug">
+        Welcome, Ahmed
+      </h1>
+<p class="text-base text-on-surface-variant mt-2 leading-relaxed">
+        Dr. Salma Adel has set up your rehab plan. Before you start, here is how the app works.
+      </p>
+</section>
+<!-- EXPLANATORY CLINICAL FEATURES CARDS -->
+<section aria-label="How the app operates" class="space-y-3 mb-6">
+<!-- Feature 1: Camera Vision -->
+<div class="bg-surface-container-lowest rounded-xl p-4 border border-[#DCE2EA] shadow-sm flex items-start space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-[#E8EDF5] flex-shrink-0 flex items-center justify-center text-primary-container mt-0.5">
+<span class="material-symbols-outlined text-[22px]" data-icon="videocam">videocam</span>
+</div>
+<div class="flex-1">
+<h2 class="text-sm font-semibold text-primary">Camera repetition tracker</h2>
+<p class="text-sm text-on-surface-variant mt-0.5 leading-normal">
+            Your camera watches your exercise and counts each repetition.
+          </p>
+</div>
+</div>
+<!-- Feature 2: Privacy / Local Processing -->
+<div class="bg-surface-container-lowest rounded-xl p-4 border border-[#DCE2EA] shadow-sm flex items-start space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-[#E6F4EC] flex-shrink-0 flex items-center justify-center text-[#1F7A4D] mt-0.5">
+<span class="material-symbols-outlined text-[22px]" data-icon="lock">lock</span>
+</div>
+<div class="flex-1">
+<h2 class="text-sm font-semibold text-primary">On-device video security</h2>
+<p class="text-sm text-on-surface-variant mt-0.5 leading-normal">
+            Your video never leaves your device. Only the numbers are sent: angles, repetitions, mistakes and your pain score.
+          </p>
+</div>
+</div>
+<!-- Feature 3: Clinical Complement -->
+<div class="bg-surface-container-lowest rounded-xl p-4 border border-[#DCE2EA] shadow-sm flex items-start space-x-3.5">
+<div class="w-10 h-10 rounded-lg bg-[#E8EDF5] flex-shrink-0 flex items-center justify-center text-secondary mt-0.5">
+<span class="material-symbols-outlined text-[22px]" data-icon="stethoscope">stethoscope</span>
+</div>
+<div class="flex-1">
+<h2 class="text-sm font-semibold text-primary">Clinical supervision</h2>
+<p class="text-sm text-on-surface-variant mt-0.5 leading-normal">
+            This app assists your physiotherapist. It does not diagnose, and it never changes your plan.
+          </p>
+</div>
+</div>
+</section>
+<!-- LANGUAGE SELECTION SECTION -->
+<section class="bg-surface-container-lowest rounded-xl p-4 border border-[#DCE2EA] shadow-sm mb-6">
+<h2 class="text-sm font-semibold text-primary mb-3">Language for voice and text</h2>
+<div aria-label="Language selection" class="grid grid-cols-2 gap-3" role="radiogroup">
+<!-- English Option (Selected) -->
+<label class="relative flex items-center justify-between p-3.5 rounded-xl border-2 border-primary-container bg-[#E8EDF5]/40 cursor-pointer min-h-[52px] transition-all">
+<div class="flex items-center space-x-2.5">
+<span class="font-headline font-semibold text-sm text-primary">English</span>
+</div>
+<input checked="" class="text-primary-container focus:ring-secondary h-4 w-4 border-outline" name="language_pref" type="radio" value="en"/>
+</label>
+<!-- Arabic Option -->
+<label class="relative flex items-center justify-between p-3.5 rounded-xl border border-[#DCE2EA] bg-surface-container-lowest hover:bg-[#EEF1F5] cursor-pointer min-h-[52px] transition-all">
+<div class="flex items-center space-x-2.5">
+<span class="font-arabic font-semibold text-sm text-on-surface">العربية</span>
+</div>
+<input class="text-primary-container focus:ring-secondary h-4 w-4 border-outline" name="language_pref" type="radio" value="ar"/>
+</label>
+</div>
+</section>
+<!-- CLINICAL CONSENT SECTION -->
+<section class="bg-surface-container-lowest rounded-xl p-5 border border-[#DCE2EA] shadow-sm mb-6">
+<div class="flex items-center space-x-2 mb-3">
+<span class="material-symbols-outlined text-[20px] text-primary" data-icon="fact_check">fact_check</span>
+<h2 class="text-sm font-bold text-primary tracking-tight">Your consent</h2>
+</div>
+<div class="space-y-4 pt-1">
+<!-- Consent 1 -->
+<label class="flex items-start space-x-3 cursor-pointer">
+<input checked="" class="mt-0.5 h-5 w-5 rounded border-[#C5C6CF] text-primary-container focus:ring-secondary focus:ring-offset-1 transition-colors" type="checkbox"/>
+<span class="text-sm text-on-surface leading-snug select-none">
+            I agree that my exercise numbers are shared with my physiotherapist.
+          </span>
+</label>
+<!-- Consent 2 -->
+<label class="flex items-start space-x-3 cursor-pointer">
+<input checked="" class="mt-0.5 h-5 w-5 rounded border-[#C5C6CF] text-primary-container focus:ring-secondary focus:ring-offset-1 transition-colors" type="checkbox"/>
+<span class="text-sm text-on-surface leading-snug select-none">
+            I have read the <button class="underline text-secondary font-medium hover:text-primary transition-colors focus:outline-none focus:ring-1 focus:ring-secondary" type="button">privacy notice</button>.
+          </span>
+</label>
+</div>
+</section>
+<!-- ACTION CTA -->
+<div class="mt-auto pt-2 space-y-3">
+<button class="w-full min-h-[52px] py-3.5 px-6 rounded-xl bg-primary-container hover:bg-[#24395F] text-white font-headline font-semibold text-base shadow-sm active:scale-[0.99] transition-all flex items-center justify-center space-x-2 focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2" type="button">
+<span>Continue</span>
+<span class="material-symbols-outlined text-[20px]" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<div class="text-center">
+<a class="inline-block text-xs font-medium text-on-surface-variant hover:text-primary underline transition-colors py-1" href="#full-notice">
+          Read the full privacy notice
+        </a>
+</div>
+</div>
+<!-- FOOTER / TRUST BADGE -->
+<footer class="mt-8 pt-4 border-t border-[#DCE2EA] text-center">
+<div class="flex items-center justify-center space-x-1.5 text-xs text-on-surface-variant font-medium"><span class="material-symbols-outlined text-[16px] text-[#1F7A4D]" data-icon="lock">lock</span>
+<span>Your video never leaves your device. Only the numbers are sent to your physiotherapist.</span></div>
+</footer>
+</main>
+</body></html>

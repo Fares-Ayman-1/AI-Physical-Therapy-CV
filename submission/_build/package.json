@@ -1,0 +1,13 @@
+{
+  "name": "aipt-submission-build",
+  "private": true,
+  "description": "Checks the SQL scripts on PostgreSQL (PGlite) and draws the ERDs (Graphviz).",
+  "scripts": {
+    "db-check": "node db_check.js",
+    "erd": "node erd.js"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.5.13",
+    "@hpcc-js/wasm-graphviz": "1.7.0"
+  }
+}

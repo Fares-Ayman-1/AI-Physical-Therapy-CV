@@ -1,0 +1,73 @@
+/* AI Physical Therapy — design tokens ("Clinical Calm").
+   Source of truth for the frontend. Same values as the Stitch design system and design/DESIGN.md. */
+
+:root {
+  /* Brand */
+  --color-primary: #1B2B4A;          /* navy: primary buttons, app bars, selected nav */
+  --color-primary-hover: #24395F;
+  --color-primary-tint: #E8EDF5;     /* selected rows, soft highlights */
+  --color-on-primary: #FFFFFF;
+  --color-secondary: #2F5E9E;        /* links, secondary actions, ROM chart line, info */
+  --color-accent: #E9A25A;           /* target-angle marker, angle arcs, progress to target. Never body text */
+  --color-accent-ink: #8A4808;       /* amber text when needed */
+
+  /* Surfaces and text */
+  --color-bg: #F6F7F4;               /* page background (warm off-white) */
+  --color-surface: #FFFFFF;          /* cards */
+  --color-surface-2: #EEF1F5;        /* subtle panels, table headers */
+  --color-border: #DCE2EA;
+  --color-ink: #16233D;              /* body text */
+  --color-muted: #5A6577;            /* secondary text */
+
+  /* Status (always pair with an icon and a word, never color alone) */
+  --color-good: #1F7A4D;   --color-good-bg: #E6F4EC;     /* correct rep, on track */
+  --color-error: #B3261E;  --color-error-bg: #FBEAE8;    /* mistake, alert, high pain */
+  --color-warn: #8A4808;   --color-warn-bg: #FDF1E3;     /* needs attention */
+  --color-info: #2F5E9E;   --color-info-bg: #E8EDF5;
+
+  /* Live camera stage only */
+  --stage-bg: #0B111E;
+  --stage-bone: #C9D4E3;
+  --stage-joint-ok: #34C77B;
+  --stage-joint-error: #FF5A4E;
+  --stage-target: #E9A25A;
+
+  /* Charts */
+  --chart-rom: #2F5E9E;
+  --chart-target: #E9A25A;           /* dashed */
+  --chart-score: #1B2B4A;
+  --chart-pain: #B3261E;
+  --chart-grid: #E3E8EF;
+
+  /* Typography */
+  --font-latin: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Plus Jakarta Sans", Tahoma, sans-serif;
+  --text-xs: 12px;   --text-sm: 14px;   --text-md: 16px;   --text-lg: 18px;
+  --text-xl: 24px;   --text-2xl: 32px;  --text-3xl: 40px;
+  --text-metric: 48px;               /* metric tiles, score */
+  --text-counter: 96px;              /* live rep counter */
+  --leading-body: 1.5;
+  --leading-tight: 1.15;
+  --weight-regular: 400; --weight-semibold: 600; --weight-bold: 700; --weight-extrabold: 800;
+
+  /* Shape and spacing (8px grid) */
+  --radius-sm: 8px;  --radius-md: 12px;  --radius-lg: 16px;  --radius-pill: 999px;
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px;  --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px;  --space-8: 64px;
+  --tap-min: 48px;                   /* minimum touch target on patient screens */
+  --shadow-card: 0 1px 2px rgba(22, 35, 61, 0.06), 0 2px 8px rgba(22, 35, 61, 0.04);
+  --focus-ring: 0 0 0 2px #FFFFFF, 0 0 0 4px #2F5E9E;
+
+  /* Layout */
+  --sidebar-width: 248px;            /* therapist portal */
+  --content-max: 1200px;
+  --gutter-mobile: 16px;
+}
+
+/* Arabic pages: <html lang="ar" dir="rtl"> */
+:root:lang(ar) { --font-latin: var(--font-arabic); }
+
+/* Breakpoints (use in media queries):
+   mobile  < 768px     one column, bottom tab bar (patient), drawer nav (therapist)
+   tablet  768–1199px  two columns, collapsed icon sidebar (therapist)
+   desktop >= 1200px   full sidebar, multi-column dashboards */

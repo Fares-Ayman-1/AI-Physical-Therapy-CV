@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Physical Therapy — Patient Portal</title>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=IBM+Plex+Sans+Arabic:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-lowest": "#ffffff",
+            "surface-container-highest": "#e2e3e0",
+            "on-tertiary-container": "#c6843f",
+            "tertiary-container": "#432400",
+            "inverse-surface": "#2e312f",
+            "on-tertiary": "#ffffff",
+            "tertiary-fixed": "#ffdcbe",
+            "on-error": "#ffffff",
+            "primary": "#041634",
+            "outline": "#75777e",
+            "error": "#ba1a1a",
+            "on-secondary": "#ffffff",
+            "outline-variant": "#c5c6cf",
+            "on-secondary-container": "#0f4786",
+            "tertiary": "#261200",
+            "surface-tint": "#4f5e80",
+            "on-primary": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-container-high": "#e7e8e6",
+            "surface-bright": "#f9faf7",
+            "secondary": "#305f9f",
+            "background": "#f9faf7",
+            "tertiary-fixed-dim": "#ffb872",
+            "on-tertiary-fixed-variant": "#6a3c00",
+            "on-secondary-fixed-variant": "#0e4785",
+            "surface-dim": "#d9dad7",
+            "primary-fixed": "#d8e2ff",
+            "on-tertiary-fixed": "#2d1600",
+            "error-container": "#ffdad6",
+            "inverse-primary": "#b7c6ed",
+            "surface": "#f9faf7",
+            "on-primary-container": "#8393b7",
+            "surface-variant": "#e2e3e0",
+            "on-primary-fixed-variant": "#374667",
+            "surface-container": "#edeeeb",
+            "on-background": "#191c1b",
+            "secondary-fixed-dim": "#a8c8ff",
+            "on-secondary-fixed": "#001b3c",
+            "surface-container-low": "#f3f4f1",
+            "primary-container": "#1b2b4a",
+            "on-surface-variant": "#44474e",
+            "primary-fixed-dim": "#b7c6ed",
+            "on-surface": "#191c1b",
+            "secondary-container": "#8cb7fd",
+            "inverse-on-surface": "#f0f1ee",
+            "secondary-fixed": "#d5e3ff",
+            "on-primary-fixed": "#091b39"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "2xl": "1rem",
+            "full": "9999px"
+          },
+          fontFamily: {
+            headline: ["Plus Jakarta Sans", "sans-serif"],
+            display: ["Plus Jakarta Sans", "sans-serif"],
+            body: ["Plus Jakarta Sans", "sans-serif"],
+            label: ["Plus Jakarta Sans", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+    body {
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col antialiased selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- TopNavBar (Shared Component Execution) -->
+<header class="sticky top-0 z-50 bg-surface-container-lowest border-b border-outline-variant shadow-sm transition-all duration-150 ease-in-out">
+<div class="flex justify-between items-center w-full px-6 py-3 max-w-7xl mx-auto">
+<!-- Brand Logo & Motion Stick Figure Mark -->
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-primary-container flex items-center justify-center text-surface-container-lowest shadow-sm flex-shrink-0">
+<!-- Stylized Clinical Stick-figure Biomechanics Icon -->
+<svg class="w-5 h-5 text-surface-container-lowest" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<!-- Head joint -->
+<circle cx="12" cy="4.5" fill="currentColor" r="2" stroke="none"></circle>
+<!-- Spine -->
+<path d="M12 6.5v6"></path>
+<!-- Angle arc at hip/knee -->
+<path d="M14 11.5a3 3 0 0 1 3 3" stroke="#e9a25a" stroke-width="2.5"></path>
+<!-- Arm reaching -->
+<path d="M8 8.5l4 2 4-1.5"></path>
+<!-- Legs positioned in rehab angle -->
+<path d="M12 12.5l-2.5 5.5-2.5 2"></path>
+<path d="M12 12.5l3.5 3.5 1.5 4"></path>
+</svg>
+</div>
+<span class="font-headline text-lg font-bold text-primary tracking-tight">AI Physical Therapy</span>
+</div>
+<!-- Center Navigation Links (Exact Shared Component Logic: 'Today' Active) -->
+<nav aria-label="Main Navigation" class="hidden md:flex items-center gap-8 font-headline text-body">
+<!-- 'Today' (Active tab) -->
+<a class="border-b-2 border-primary text-primary font-semibold pb-1 transition-all duration-150 ease-in-out" href="#today">
+          Today
+        </a>
+<!-- 'Progress' (Inactive) -->
+<a class="text-on-surface-variant hover:text-primary font-medium transition-colors pb-1" href="#progress">
+          Progress
+        </a>
+<!-- 'Settings' (Inactive) -->
+<a class="text-on-surface-variant hover:text-primary font-medium transition-colors pb-1" href="#settings">
+          Settings
+        </a>
+</nav>
+<!-- Right Trailing Controls -->
+<div class="flex items-center gap-4">
+<!-- Language Switch Pill -->
+<button aria-label="Toggle language between English and Arabic" class="px-3.5 py-1.5 text-xs font-semibold rounded-full border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors duration-150 tracking-wide" type="button">
+          EN | ع
+        </button>
+<!-- Divider -->
+<div class="h-6 w-px bg-outline-variant hidden sm:block"></div>
+<!-- Profile Avatar Badge 'AM' -->
+<div class="flex items-center gap-2.5 pl-1" title="Patient AM profile avatar badge">
+<div aria-label="Patient AM profile avatar badge" class="w-9 h-9 rounded-full bg-primary-container text-surface-container-lowest font-headline font-semibold text-sm flex items-center justify-center ring-2 ring-surface-container-high">
+            AM
+          </div>
+<div class="hidden lg:flex flex-col text-left">
+<span class="text-xs font-bold text-primary leading-tight">Ahmed M.</span>
+<span class="text-[11px] text-outline leading-tight">Patient Portal</span>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Patient Portal Body -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10">
+<!-- Greeting & Plan Context Header Block -->
+<section class="mb-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="text-3xl sm:text-4xl font-extrabold text-primary tracking-tight font-headline">
+            Good morning, Ahmed
+          </h1>
+<p class="mt-2 text-base text-on-surface-variant flex flex-wrap items-center gap-2">
+<span class="font-medium text-primary">Week 4 of 8</span>
+<span class="text-outline-variant">•</span>
+<span>Right knee, after ACL surgery</span>
+<span class="text-outline-variant">•</span>
+<span class="text-outline">Plan by Dr. Salma Adel</span>
+</p>
+</div>
+<!-- Quick Status Pill -->
+<div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-surface-container-lowest border border-outline-variant text-xs text-on-surface-variant self-start md:self-auto shadow-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse"></span>
+<span>Prescription updated yesterday</span>
+</div>
+</div>
+</section>
+<!-- 2-Column Responsive Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- LEFT COLUMN: Exercise Program & Guidance (~65% / 8 cols) -->
+<section class="lg:col-span-8 flex flex-col gap-6">
+<!-- Section Header with Progress Counter -->
+<div class="flex items-center justify-between">
+<div class="flex items-baseline gap-3">
+<h2 class="text-xl sm:text-2xl font-bold text-primary font-headline tracking-tight">Today's exercises</h2>
+<span class="text-sm font-semibold text-outline">1 completed · 2 remaining</span>
+</div>
+<span class="text-xs font-semibold px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant">
+            Estimated 18 min
+          </span>
+</div>
+<!-- EXERCISE LIST -->
+<div class="space-y-4">
+<!-- Card 1: Knee Extension (Done) -->
+<article class="bg-surface-container-lowest rounded-xl p-5 sm:p-6 border border-outline-variant shadow-sm transition-all duration-150 hover:border-outline">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<!-- Exercise Avatar / Biomechanics Preview -->
+<div class="flex items-start gap-4 sm:gap-5">
+<div class="w-14 h-14 rounded-xl bg-surface-container-low border border-outline-variant flex items-center justify-center flex-shrink-0 text-secondary">
+<!-- Biomechanics Line Vector: Knee Extension -->
+<svg class="w-9 h-9" fill="none" viewbox="0 0 36 36">
+<circle cx="9" cy="11" fill="#305f9f" r="2.5"></circle>
+<line stroke="#305f9f" stroke-linecap="round" stroke-width="2.5" x1="9" x2="14" y1="13.5" y2="23"></line>
+<line stroke="#305f9f" stroke-linecap="round" stroke-width="2.5" x1="14" x2="22" y1="23" y2="23"></line>
+<!-- Leg extending up -->
+<line stroke="#10b981" stroke-linecap="round" stroke-width="2.5" x1="22" x2="29" y1="23" y2="18"></line>
+<circle cx="22" cy="23" fill="#041634" r="2"></circle>
+<path d="M25 23a3 3 0 0 0-2-2" stroke="#e9a25a" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<div class="flex flex-wrap items-center gap-2">
+<h3 class="text-lg font-bold text-primary font-headline">Knee extension</h3>
+</div>
+<p class="text-sm text-on-surface-variant mt-0.5">
+                    2 sets × 10 reps · Target 110°
+                  </p>
+<!-- Chips row -->
+<div class="flex flex-wrap items-center gap-2 mt-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-surface-container-low text-on-surface-variant border border-outline-variant">
+<span class="material-symbols-outlined text-[15px]" data-icon="videocam">videocam</span>
+                      Side camera
+                    </span>
+<span class="text-xs text-outline">• Last logged 8:30 AM</span>
+</div>
+</div>
+</div>
+<!-- Status Action Component: Completed badge -->
+<div class="flex sm:flex-col items-center sm:items-end justify-between pt-2 sm:pt-0 border-t sm:border-0 border-surface-container-low">
+<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-[#E6F4EC] text-[#1F7A4D] border border-[#1F7A4D]/20">
+<span class="material-symbols-outlined text-[16px]" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                  Done · 89%
+                </span>
+<span class="text-[11px] text-outline mt-1.5 hidden sm:block">17 of 20 reps correct</span>
+</div>
+</div>
+</article>
+<!-- Card 2: Mini Squat (Next Up - Active Focal Card) -->
+<article class="bg-surface-container-lowest rounded-xl p-5 sm:p-6 border-2 border-primary shadow-md relative overflow-hidden transition-all duration-150">
+<!-- Subtle accent top strip -->
+<div class="absolute top-0 left-0 right-0 h-1 bg-primary"></div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+<!-- Exercise Avatar / Biomechanics Preview -->
+<div class="flex items-start gap-4 sm:gap-5">
+<div class="w-14 h-14 rounded-xl bg-surface-container-low border border-outline-variant flex items-center justify-center flex-shrink-0 text-primary">
+<!-- Biomechanics Line Vector: Mini Squat -->
+<svg class="w-9 h-9" fill="none" viewbox="0 0 36 36">
+<circle cx="18" cy="8" fill="#041634" r="2.5"></circle>
+<!-- Torso leaning forward slightly -->
+<line stroke="#041634" stroke-linecap="round" stroke-width="2.5" x1="18" x2="16" y1="10.5" y2="19"></line>
+<!-- Thigh squatting angle -->
+<line stroke="#041634" stroke-linecap="round" stroke-width="2.5" x1="16" x2="22" y1="19" y2="23"></line>
+<!-- Lower leg -->
+<line stroke="#041634" stroke-linecap="round" stroke-width="2.5" x1="22" x2="20" y1="23" y2="29"></line>
+<!-- Knee joint marker -->
+<circle cx="22" cy="23" fill="#e9a25a" r="2.5"></circle>
+<!-- Angle Arc -->
+<path d="M23 20a4 4 0 0 1-2 5" stroke="#e9a25a" stroke-dasharray="2 2" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+</div>
+<div>
+<div class="flex flex-wrap items-center gap-2.5">
+<h3 class="text-xl font-bold text-primary font-headline">Mini squat</h3>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#E8EDF5] text-primary border border-primary/20">
+                      Next up
+                    </span>
+</div>
+<p class="text-sm font-medium text-on-surface-variant mt-1">
+                    2 sets × 10 reps · Target knee 100°
+                  </p>
+<!-- Chips row -->
+<div class="flex flex-wrap items-center gap-2 mt-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-surface-container-low text-on-surface-variant border border-outline-variant">
+<span class="material-symbols-outlined text-[15px]" data-icon="videocam">videocam</span>
+                      Side camera
+                    </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-[#FDF1E3] text-[#8A4808]">
+<span class="material-symbols-outlined text-[14px]" data-icon="timer">timer</span>
+                      ~6 mins
+                    </span>
+</div>
+</div>
+</div>
+<!-- Action: Primary Start CTA (Navy filled button) -->
+<div class="flex items-center sm:self-center">
+<button class="w-full sm:w-auto px-7 py-3 rounded-full bg-primary-container hover:bg-[#24395F] text-surface-container-lowest font-headline font-bold text-base shadow-sm transition-all duration-150 flex items-center justify-center gap-2.5 group" type="button">
+<span class="material-symbols-outlined text-[18px] group-hover:scale-110 transition-transform" data-icon="play_arrow" data-weight="fill" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                  Start
+                </button>
+</div>
+</div>
+</article>
+<!-- Card 3: Sit-to-stand (Not started) -->
+<article class="bg-surface-container-lowest rounded-xl p-5 sm:p-6 border border-outline-variant shadow-sm transition-all duration-150 hover:border-outline">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<!-- Exercise Avatar / Biomechanics Preview -->
+<div class="flex items-start gap-4 sm:gap-5">
+<div class="w-14 h-14 rounded-xl bg-surface-container-low border border-outline-variant flex items-center justify-center flex-shrink-0 text-outline">
+<!-- Biomechanics Line Vector: Sit-to-stand -->
+<svg class="w-9 h-9" fill="none" viewbox="0 0 36 36">
+<circle cx="18" cy="8" fill="#75777e" r="2.5"></circle>
+<line stroke="#75777e" stroke-linecap="round" stroke-width="2.5" x1="18" x2="18" y1="10.5" y2="20"></line>
+<!-- Legs upright posture -->
+<line stroke="#75777e" stroke-linecap="round" stroke-width="2.5" x1="18" x2="16" y1="20" y2="28"></line>
+<line stroke="#75777e" stroke-linecap="round" stroke-width="2.5" x1="18" x2="20" y1="20" y2="28"></line>
+<!-- Chair ghost outline -->
+<path d="M11 22h7v6" stroke="#c5c6cf" stroke-linecap="round" stroke-width="1.5"></path>
+</svg>
+</div>
+<div>
+<div class="flex flex-wrap items-center gap-2">
+<h3 class="text-lg font-bold text-primary font-headline">Sit-to-stand</h3>
+</div>
+<p class="text-sm text-on-surface-variant mt-0.5">
+                    2 sets × 8 reps
+                  </p>
+<!-- Chips row -->
+<div class="flex flex-wrap items-center gap-2 mt-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-surface-container-low text-on-surface-variant border border-outline-variant">
+<span class="material-symbols-outlined text-[15px]" data-icon="smartphone">smartphone</span>
+                      Front camera
+                    </span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-surface-container-high text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                      Not started
+                    </span>
+</div>
+</div>
+</div>
+<!-- Pending indicator / action button secondary -->
+<div class="flex items-center sm:self-center">
+<button class="w-full sm:w-auto px-5 py-2.5 rounded-full border border-outline text-primary hover:bg-surface-container-low text-sm font-semibold transition-colors duration-150" type="button">
+                  Preview movement
+                </button>
+</div>
+</div>
+</article>
+</div>
+<!-- Clinical Guidance Notice Block -->
+<div class="p-4 rounded-xl bg-surface-container-low border border-outline-variant flex items-start gap-3 mt-2">
+<span class="material-symbols-outlined text-secondary text-xl flex-shrink-0 mt-0.5" data-icon="info">info</span>
+<div class="text-xs text-on-surface-variant leading-relaxed"><strong class="text-primary font-semibold">Technique reminder:</strong> Keep your chest lifted during the mini squat. Stop the repetition if you feel sharp pain above 3/10. The camera measures your joint angles.</div>
+</div>
+</section>
+<!-- RIGHT COLUMN: Adherence, History & Safety (~35% / 4 cols) -->
+<aside class="lg:col-span-4 flex flex-col gap-6">
+<!-- Card 1: 'This week' Adherence Card -->
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-base font-bold text-primary font-headline">This week</h3>
+<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant">
+              Goal: 5 days
+            </span>
+</div>
+<!-- 7-Day Adherence Circles (Sat -> Fri) -->
+<div class="grid grid-cols-7 gap-1.5 text-center my-5">
+<!-- Sat: Completed -->
+<div class="flex flex-col items-center gap-1.5">
+<span class="text-[11px] font-medium text-outline">Sat</span>
+<div class="w-8 h-8 rounded-full bg-[#E6F4EC] text-[#1F7A4D] flex items-center justify-center" title="Completed">
+<span class="material-symbols-outlined text-[16px]" data-icon="check" style="font-weight: 700;">check</span>
+</div>
+</div>
+<!-- Sun: Completed -->
+<div class="flex flex-col items-center gap-1.5">
+<span class="text-[11px] font-medium text-outline">Sun</span>
+<div class="w-8 h-8 rounded-full bg-[#E6F4EC] text-[#1F7A4D] flex items-center justify-center" title="Completed">
+<span class="material-symbols-outlined text-[16px]" data-icon="check" style="font-weight: 700;">check</span>
+</div>
+</div>
+<!-- Mon: Completed -->
+<div class="flex flex-col items-center gap-1.5">
+<span class="text-[11px] font-medium text-outline">Mon</span>
+<div class="w-8 h-8 rounded-full bg-[#E6F4EC] text-[#1F7A4D] flex items-center justify-center" title="Completed">
+<span class="material-symbols-outlined text-[16px]" data-icon="check" style="font-weight: 700;">check</span>
+</div>
+</div>
+<!-- Tue: Today (Bold Navy outline ring) -->
+<div class="flex flex-col items-center gap-1.5">
+<span class="text-[11px] font-bold text-primary">Tue</span>
+<div class="w-8 h-8 rounded-full border-2 border-primary bg-surface-container-lowest text-primary font-bold text-xs flex items-center justify-center ring-2 ring-primary/20" title="Today">
+                18
+              </div>
+<span class="text-[9px] font-bold tracking-tight text-primary uppercase">Today</span>
+</div>
+<!-- Wed: Empty -->
+<div class="flex flex-col items-center gap-1.5">
+<span class="text-[11px] font-medium text-outline">Wed</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center" title="Pending">
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+</div>
+</div>
+<!-- Thu: Empty -->
+<div class="flex flex-col items-center gap-1.5">
+<span class="text-[11px] font-medium text-outline">Thu</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center" title="Pending">
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+</div>
+</div>
+<!-- Fri: Empty -->
+<div class="flex flex-col items-center gap-1.5">
+<span class="text-[11px] font-medium text-outline">Fri</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center" title="Pending">
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+</div>
+</div>
+</div>
+<!-- Adherence Progress Bar -->
+<div class="pt-3 border-t border-surface-container-high">
+<div class="flex justify-between items-center text-xs font-semibold text-primary mb-2">
+<span>3 of 5 planned days done</span>
+<span>60%</span>
+</div>
+<div class="w-full bg-surface-container-high rounded-full h-2 overflow-hidden">
+<div class="bg-primary-container h-2 rounded-full transition-all duration-300" style="width: 60%"></div>
+</div>
+<p class="text-[12px] text-outline mt-2.5">
+              You are on pace to fulfill your rehabilitation target for this week.
+            </p>
+</div>
+</div>
+<!-- Card 2: 'Last session' Summary Card -->
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant shadow-sm hover:border-outline transition-colors">
+<div class="flex items-center gap-2 mb-2">
+<div class="w-6 h-6 rounded-md bg-[#E8EDF5] text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[15px]" data-icon="history">history</span>
+</div>
+<span class="text-[11px] font-bold tracking-wider text-outline uppercase font-label">LAST SESSION · TODAY, 08:42</span>
+</div>
+<div class="mt-2">
+<h4 class="text-sm font-semibold text-primary">Knee extension</h4>
+<p class="text-sm text-on-surface-variant mt-1 leading-snug">
+              17 of 20 reps correct · pain 3/10
+            </p>
+</div>
+<div class="mt-4 pt-3 border-t border-surface-container-low flex items-center justify-between">
+<a class="inline-flex items-center gap-1 text-sm font-bold text-secondary hover:text-primary transition-colors group" href="#session-summary">
+<span>See summary</span>
+<span class="material-symbols-outlined text-base group-hover:translate-x-0.5 transition-transform" data-icon="chevron_right">chevron_right</span>
+</a>
+<span class="text-xs text-outline font-medium">Logged 18:42</span>
+</div>
+</div>
+<!-- Card 3: Privacy & Security Clinical Trust Callout -->
+<div class="bg-surface-container-low rounded-xl p-5 border border-outline-variant flex flex-col gap-3">
+<div class="flex items-start gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container-lowest border border-outline-variant text-primary flex items-center justify-center flex-shrink-0 shadow-xs">
+<span class="material-symbols-outlined text-[18px] text-primary" data-icon="lock" data-weight="fill" style="font-variation-settings: 'FILL' 1;">lock</span>
+</div>
+<div>
+<p class="text-xs font-semibold text-primary leading-relaxed">
+                Your video never leaves your device. Only the numbers are sent to your physiotherapist.
+              </p>
+</div>
+</div>
+<div class="pt-2.5 border-t border-outline-variant/60 flex items-center gap-2 text-[11px] text-outline">
+<span class="material-symbols-outlined text-[14px]" data-icon="verified_user">verified_user</span>
+<span>This app assists your physiotherapist. It does not diagnose.</span>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footnote Clinical Signoff -->
+<footer class="mt-auto border-t border-outline-variant/50 py-6 text-center text-xs text-outline">
+<div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-3">
+<p>© 2026 AI Physical Therapy · DEPI graduation project</p>
+<div class="flex items-center gap-4 text-xs font-medium">
+<a class="hover:text-primary transition-colors" href="#help">Help center</a>
+<span>·</span>
+<a class="hover:text-primary transition-colors" href="#contact">Contact Dr. Salma Adel</a>
+<span>·</span>
+<a class="hover:text-primary transition-colors" href="#privacy">Privacy policy</a>
+</div>
+</div>
+</footer>
+</body></html>
