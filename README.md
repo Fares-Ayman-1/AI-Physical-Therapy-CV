@@ -74,7 +74,7 @@ prototype/        the live exercise coach: rules only, no machine learning yet
 data/             one folder per dataset: a README and download links (the data itself is not in git)
 data_pipeline/    turns the raw datasets into one training set, in 7 phases
 docs/             every line of code explained, in English and Arabic
-presentation/     the sources of our 15-slide presentation
+presentation/     the sources of our 17-slide presentation
 ```
 
 Each folder has its own README with the details:
@@ -316,7 +316,7 @@ Our 20-step plan ([pipline.jpeg](pipline.jpeg)) and where each step stands:
     ```bash
     python docs/code_explained_src/build_docs.py
     ```
-- **Presentation:** the 15-slide deck sources are in [presentation/](presentation/README.md). The animated
+- **Presentation:** the 17-slide deck sources are in [presentation/](presentation/README.md). The animated
   website version (English and Arabic) lives in its own repository:
   [AI-Physical-Therapy-Presentation](https://github.com/Fares-Ayman-1/AI-Physical-Therapy-Presentation).
 
