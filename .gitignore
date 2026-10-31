@@ -16,3 +16,7 @@ prototype/reports/
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# not part of the project code
+docs/
+presentation/
