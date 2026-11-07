@@ -194,7 +194,7 @@ and paginated lists (`limit`, `offset`, `total`). OpenAPI docs are at `/api/v1/d
 | Area | Endpoints | Screens |
 |-----------|------------------------------------------------------------------|-----------|
 | Auth | `POST /auth/therapist-signup` (public) · `POST /auth/verify-email` (public) · `POST /auth/login` (public) · `POST /auth/refresh` (cookie) · `POST /auth/logout` · `POST /auth/forgot-password` (public) · `POST /auth/reset-password` (public) · `GET /auth/invitations/{token}` (public) · `POST /auth/accept-invitation` (public) · `GET /me` | S2–S6 |
-| Patient: self | `GET /me/today` · `GET /me/plan` · `GET /me/progress` · `GET /me/sessions` · `PATCH /me/settings` · `POST /me/consents` | P1, P2, P8, P9 |
+| Patient: self | `GET /me/today` · `GET /me/plan` · `GET /me/progress` · `GET /me/sessions` · `GET /me/settings` · `PATCH /me/settings` · `POST /me/consents` | P1, P2, P8, P9 |
 | Exercises | `GET /exercises` · `GET /exercises/{id}` (texts, rules, mistakes, in the user's language) | P3, P4, P5, T6 |
 | Sessions | `POST /sessions` (session + reps + mistakes in one transaction) · `POST /sessions/{id}/pain` · `GET /sessions/{id}` (report and summary) | P5–P7, T5 |
 | Patients | `GET /patients` · `POST /patients` (creates the patient and sends the invitation) · `GET /patients/{id}` · `PATCH /patients/{id}` · `POST /patients/{id}/invitation` (send again) · `GET /patients/{id}/progress` · `GET /patients/{id}/sessions` | T2–T5 |

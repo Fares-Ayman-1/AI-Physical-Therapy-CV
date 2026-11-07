@@ -1,11 +1,16 @@
 """One error format for the whole API:  {"error": {"code": ..., "message": ..., "details": ...}}"""
+import logging
+
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from slowapi.errors import RateLimitExceeded
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+log = logging.getLogger("app.errors")
+
 CODES = {400: "bad_request", 401: "unauthorized", 403: "forbidden", 404: "not_found", 405: "method_not_allowed",
-         409: "conflict", 422: "validation_error", 429: "rate_limited", 503: "unavailable"}
+         409: "conflict", 413: "payload_too_large", 422: "validation_error", 429: "rate_limited", 503: "unavailable"}
 
 
 def error_body(code: str, message: str, details=None) -> dict:
@@ -16,7 +21,13 @@ class AppError(Exception):
     """A domain error raised by services; mapped to an HTTP status in one place."""
 
     def __init__(self, status: int, code: str, message: str, details=None):
+        super().__init__(message)
         self.status, self.code, self.message, self.details = status, code, message, details
+
+
+def not_found(what: str = "This item") -> AppError:
+    """Used for missing rows AND for rows that belong to someone else, so nothing leaks about their existence."""
+    return AppError(404, "not_found", f"{what} was not found.")
 
 
 def install(app: FastAPI) -> None:
@@ -35,6 +46,13 @@ def install(app: FastAPI) -> None:
         details = [{"field": ".".join(str(p) for p in e["loc"][1:]), "message": e["msg"]} for e in exc.errors()]
         return JSONResponse(error_body("validation_error", "Some fields are not valid.", details), status_code=422)
 
+    @app.exception_handler(RateLimitExceeded)
+    async def rate_limited(_: Request, exc: RateLimitExceeded):
+        retry = str(int(exc.limit.limit.get_expiry()))
+        return JSONResponse(error_body("rate_limited", "Too many requests. Please wait and try again."),
+                            status_code=429, headers={"Retry-After": retry})
+
     @app.exception_handler(Exception)
     async def unexpected(_: Request, exc: Exception):  # never leak stack traces or SQL to the client
+        log.exception("unhandled error", exc_info=exc)
         return JSONResponse(error_body("internal_error", "Something went wrong. Please try again."), status_code=500)

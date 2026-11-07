@@ -18,6 +18,7 @@ class _TestEnv(BaseSettings):
 
 # Environment variables win over backend/.env, so everything below connects to the test database.
 os.environ["DATABASE_URL"] = _TestEnv().test_database_url
+os.environ["ENABLE_SCHEDULER"] = "false"
 
 
 def alembic_config():
@@ -60,10 +61,23 @@ def db():
 
 
 @pytest.fixture(scope="session")
-def client():
+def app():
+    from app.core.ratelimit import limiter
     from app.main import create_app
-    with TestClient(create_app()) as c:
+    limiter.enabled = False  # tests/test_auth.py turns it on for the rate-limit test
+    return create_app()
+
+
+@pytest.fixture
+def client(app, db):
+    """An API client whose requests use the test's rolled-back session, so API tests never leak rows."""
+    from app.core.database import get_db
+    from app.integrations.email_client import get_email_client
+    app.dependency_overrides[get_db] = lambda: db
+    get_email_client().sent.clear()
+    with TestClient(app) as c:
         yield c
+    app.dependency_overrides.clear()
 
 
 def pytest_report_header():
