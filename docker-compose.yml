@@ -1,0 +1,22 @@
+# Local development database. Start it with:  docker compose up -d db
+# The values below are for local development only; production gets its own secrets.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: physio
+      POSTGRES_PASSWORD: physio_dev_only
+      POSTGRES_DB: physio
+    ports:
+      - "5433:5432"   # 5433 on this computer, so it never clashes with another local PostgreSQL
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./backend/scripts/create_test_db.sql:/docker-entrypoint-initdb.d/create_test_db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U physio -d physio"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  db-data:

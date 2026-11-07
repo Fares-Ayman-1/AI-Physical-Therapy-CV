@@ -23,3 +23,10 @@ presentation/
 submission/
 AI_Physical_Therapy_*.pdf
 pipline.jpeg
+
+# web app
+.env
+backend/.venv/
+node_modules/
+frontend/dist/
+*.tsbuildinfo
