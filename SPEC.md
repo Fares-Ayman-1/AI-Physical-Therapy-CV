@@ -157,6 +157,7 @@ kept, with these changes:
 | `users.email_verified_at` | physiotherapist e-mail confirmation |
 | `auth_tokens.purpose` gains `email_verification` | the same one-time-link table serves sign-up confirmation |
 | new table **`refresh_tokens`** (`user_id`, `token_hash`, `family_id`, `expires_at`, `revoked_at`, `replaced_by_id`) | refresh-token rotation and stolen-token detection |
+| `sessions.client_id` (unique, made by the browser) | a session sent again after a network drop is saved only once |
 
 Unchanged:
 - every CHECK rule (angles 0–180, pain 0–10, scores 0–100, …);

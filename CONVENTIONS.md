@@ -31,11 +31,19 @@ design/     the UI designs; every page is built to match its PNG
 docker compose up -d db                                   # PostgreSQL 16 on port 5433
 cd backend && python -m venv .venv && .venv/Scripts/pip install -r requirements-dev.txt
 cp .env.example .env                                      # local values only
+.venv/Scripts/alembic upgrade head                        # build the tables (migrations in alembic/versions)
+.venv/Scripts/python scripts/seed_dev.py                  # exercise library + fictional sample people
 .venv/Scripts/uvicorn app.main:app --reload --port 8000   # API: http://localhost:8000/api/v1/docs
 cd frontend && npm install && npm run dev                 # app: http://localhost:5173
 ```
 
-Tests: `cd backend && .venv/Scripts/pytest`, then `cd frontend && npm test`.
+Tests: `cd backend && .venv/Scripts/pytest` (rebuilds the test database from the migrations), then
+`cd frontend && npm test`.
+
+The sample accounts (all fictional, development only) use the password `DEV_PASSWORD` in
+`backend/app/seed/dev.py`: physiotherapists `salma.adel@example.com` and `karim.nabil@example.com`, patients such
+as `ahmed.mahmoud@example.com`. In production only `scripts/seed_reference.py` runs (exercise library and alert
+rules).
 
 ## Rules
 
