@@ -1,0 +1,57 @@
+/* Small page-level styles shared by simple pages (404, stand-ins). */
+
+.simple-page {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100vh;
+}
+
+.simple-page__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--gutter-mobile);
+}
+
+.simple-page__center {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding: var(--space-5) var(--gutter-mobile);
+}
+
+.simple-page__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  inline-size: 100%;
+  max-inline-size: 460px;
+  padding: var(--space-6) var(--space-5);
+}
+
+.simple-page__card h1 {
+  color: var(--color-primary);
+  font-size: var(--text-2xl);
+}
+
+.simple-page__card p {
+  color: var(--color-muted);
+}
+
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.placeholder h1 {
+  color: var(--color-primary);
+  font-size: var(--text-2xl);
+}
+
+.placeholder p {
+  color: var(--color-muted);
+}

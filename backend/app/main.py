@@ -1,8 +1,8 @@
 """The FastAPI application: the API under /api/v1 and, in production, the built frontend on the same domain."""
 from contextlib import asynccontextmanager
 
-from fastapi import APIRouter, Depends, FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from slowapi.middleware import SlowAPIMiddleware
 
@@ -65,14 +65,43 @@ def create_app() -> FastAPI:
     return app
 
 
+LANGS = ("en", "ar")
+HTML_TAG = '<html lang="en" dir="ltr">'
+
+
+def pick_language(cookie: str | None, accept_language: str | None) -> str:
+    """Language for a visitor who opens "/": the saved choice, then the browser's languages in order, then English."""
+    if cookie in LANGS:
+        return cookie
+    choices = []
+    for i, part in enumerate((accept_language or "").split(",")):
+        tag, _, params = part.strip().partition(";")
+        try:
+            q = float(params.strip()[2:]) if params.strip().startswith("q=") else 1.0
+        except ValueError:
+            q = 0.0
+        choices.append((-q, i, tag.strip().lower().split("-")[0]))
+    return next((lang for _, _, lang in sorted(choices) if lang in LANGS), "en")
+
+
 def _serve_frontend(app: FastAPI) -> None:
-    """Serve frontend/dist when it has been built: files as they are, every other page path gets index.html."""
+    """Serve frontend/dist when it has been built. Files are sent as they are; every page path gets index.html,
+    with lang="ar" dir="rtl" already set for /ar pages so Arabic never flashes left to right."""
     dist = settings.frontend_dist
     index = dist / "index.html"
     if not index.exists():
         return
     if (dist / "assets").is_dir():
         app.mount("/assets", StaticFiles(directory=dist / "assets"), name="assets")
+    html_en = index.read_text(encoding="utf-8")
+    html_ar = html_en.replace(HTML_TAG, '<html lang="ar" dir="rtl">', 1)
+    page_headers = {"Cache-Control": "no-cache"}
+
+    @app.get("/", include_in_schema=False)
+    def root(request: Request):
+        lang = pick_language(request.cookies.get("lang"), request.headers.get("accept-language"))
+        return RedirectResponse(f"/{lang}", status_code=302,
+                                headers={"Vary": "Cookie, Accept-Language", "Cache-Control": "no-store"})
 
     @app.get("/{path:path}", include_in_schema=False)
     def spa(path: str):
@@ -81,7 +110,8 @@ def _serve_frontend(app: FastAPI) -> None:
         file = (dist / path).resolve()
         if path and file.is_file() and dist.resolve() in file.parents:
             return FileResponse(file)
-        return FileResponse(index)
+        arabic = path == "ar" or path.startswith("ar/")
+        return HTMLResponse(html_ar if arabic else html_en, headers=page_headers)
 
 
 app = create_app()

@@ -1,0 +1,92 @@
+{
+  "app": {
+    "name": "AI Physical Therapy",
+    "clinicalPortal": "Clinical portal",
+    "patientPortal": "Patient portal",
+    "loading": "Loading…",
+    "disclaimer": "This app assists your physiotherapist. It does not diagnose.",
+    "copyright": "© {{year}} AI Physical Therapy · DEPI graduation project",
+    "skipToContent": "Skip to content"
+  },
+  "lang": {
+    "label": "Language",
+    "en": "English",
+    "ar": "العربية",
+    "switchTo": "Show this page in {{language}}"
+  },
+  "nav": {
+    "main": "Main",
+    "today": "Today",
+    "progress": "Progress",
+    "settings": "Settings",
+    "dashboard": "Dashboard",
+    "patients": "Patients",
+    "alerts": "Alerts",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "signOut": "Sign out",
+    "openAlerts_zero": "No open alerts",
+    "openAlerts_one": "{{count}} open alert",
+    "openAlerts_other": "{{count}} open alerts"
+  },
+  "search": {
+    "patients": "Search patients",
+    "placeholder": "Search patients by name or condition"
+  },
+  "signIn": {
+    "pageTitle": "Sign in",
+    "welcome": "Welcome back",
+    "intro": "Sign in to continue your rehab plan.",
+    "role": "Who is signing in",
+    "rolePatient": "I'm a patient",
+    "roleTherapist": "I'm a physiotherapist",
+    "email": "Email",
+    "password": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "forgot": "Forgot password?",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "newPatientTitle": "New patient?",
+    "newPatientBody": "Your physiotherapist sends you an invitation link to create your account.",
+    "newTherapistTitle": "New physiotherapist?",
+    "newTherapistLink": "Create an account",
+    "heroPill": "DEPI graduation project · 2026",
+    "heroTitle": "A camera that coaches home rehab exercises",
+    "heroBody": "It follows your joints, measures the angle and counts your repetitions, using the plan from your physiotherapist.",
+    "heroTarget": "Target: {{angle}}"
+  },
+  "privacy": {
+    "short": "Your video never leaves your device.",
+    "long": "Your video never leaves your device. Only the numbers are sent to your physiotherapist."
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "network_error": "We cannot reach the server. Check your connection and try again.",
+    "invalid_credentials": "The e-mail or the password is not correct.",
+    "email_not_verified": "Please confirm your e-mail address first. We sent you a link.",
+    "rate_limited": "Too many attempts. Please wait a minute and try again.",
+    "required": "Please fill in this field.",
+    "invalidEmail": "Please enter a valid e-mail address, like name@example.com.",
+    "sessionEnded": "Your session has ended. Please sign in again."
+  },
+  "notFound": {
+    "pageTitle": "Page not found",
+    "title": "We cannot find this page",
+    "body": "The link may be old or mistyped.",
+    "home": "Go to the start page"
+  },
+  "units": {
+    "degrees": "{{value}}°"
+  },
+  "pages": {
+    "today": "Today",
+    "welcome": "Welcome",
+    "progress": "My progress",
+    "settings": "Settings",
+    "dashboard": "Dashboard",
+    "patients": "Patients",
+    "alerts": "Alerts",
+    "comingNext": "This page is built in the next step."
+  }
+}
