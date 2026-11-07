@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>Accept Invitation - AI Physical Therapy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#041634",
+            "background": "#f9faf7",
+            "secondary": "#305f9f",
+            "surface": "#f9faf7",
+            "primary-container": "#1b2b4a",
+            "on-primary-container": "#8393b7",
+            "surface-tint": "#4f5e80",
+            "on-primary": "#ffffff",
+            "outline": "#75777e",
+            "surface-variant": "#e2e3e0",
+            "on-surface": "#191c1b",
+            "surface-container-highest": "#e2e3e0",
+            "surface-container-lowest": "#ffffff",
+            "surface-container": "#edeeeb",
+            "outline-variant": "#c5c6cf",
+            "surface-container-low": "#f3f4f1",
+            "surface-container-high": "#e7e8e6",
+            "on-surface-variant": "#44474e",
+            "primary-fixed": "#d8e2ff",
+            "tertiary": "#c6843f"
+          },
+          fontFamily: {
+            headline: ["Plus Jakarta Sans", "sans-serif"],
+            body: ["Plus Jakarta Sans", "sans-serif"]
+          },
+          borderRadius: {
+            xl: "0.75rem",
+            "2xl": "1rem"
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      line-height: 1;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .pb-safe {
+      padding-bottom: env(safe-area-inset-bottom, 20px);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex justify-center antialiased">
+  <!-- 390px Native Mobile Screen Container -->
+  <div class="w-full max-w-[390px] min-h-screen bg-background flex flex-col justify-between relative shadow-sm">
+    
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-40 bg-surface-container-lowest/90 backdrop-blur border-b border-outline-variant/50 px-4 h-16 flex items-center justify-between">
+      <!-- Brand mark: line stick figure with joint dots and amber angle arc + wordmark -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center shadow-xs shrink-0">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Brand Mark">
+            <!-- Head -->
+            <circle cx="16" cy="6" r="2.5" stroke="#ffffff" stroke-width="1.8" fill="none"/>
+            <!-- Torso -->
+            <line x1="16" y1="8.5" x2="16" y2="17" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- Arms -->
+            <path d="M10 13L16 11.5L22 13" stroke="#93c5fd" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Hip Joint Dot -->
+            <circle cx="16" cy="17" r="1.3" fill="#60a5fa"/>
+            <!-- Left Leg (Straight/Stance) -->
+            <line x1="16" y1="17" x2="13.5" y2="27" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round"/>
+            <!-- Right Leg (Bent Knee with angle arc) -->
+            <path d="M16 17L19.5 22L17.5 27" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Knee Joint Highlight Dot -->
+            <circle cx="19.5" cy="22" r="1.6" fill="#f59e0b"/>
+            <!-- Amber angle arc -->
+            <path d="M18 20C19.8 20.8 20.6 22.2 20 23.5" stroke="#f59e0b" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="1.5 1"/>
+          </svg>
+        </div>
+        <span class="font-headline font-bold text-base text-primary tracking-tight">AI Physical Therapy</span>
+      </div>
+
+      <!-- Language Pill -->
+      <button type="button" aria-label="Switch Language" class="px-3 py-1.5 rounded-full border border-outline-variant bg-surface text-xs font-semibold text-primary hover:bg-surface-container-high transition-colors active:scale-95">
+        EN | ع
+      </button>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 px-4 pt-5 pb-6 flex flex-col justify-start">
+      
+      <!-- Soft Blue Info Card: Invitation context -->
+      <section class="bg-secondary/10 border border-secondary/20 rounded-2xl p-3.5 mb-5 flex items-start gap-3">
+        <div class="w-8 h-8 rounded-xl bg-secondary/15 flex items-center justify-center shrink-0 mt-0.5">
+          <span class="material-symbols-outlined text-secondary text-[20px]" data-icon="stethoscope">stethoscope</span>
+        </div>
+        <div>
+          <p class="text-xs text-primary font-medium leading-relaxed">
+            <strong class="font-bold text-primary">Dr. Salma Adel</strong> invited you to follow your rehab plan here.
+          </p>
+        </div>
+      </section>
+
+      <!-- Headline -->
+      <section class="mb-5">
+        <h1 class="text-2xl font-bold font-headline text-primary tracking-tight">Create your password</h1>
+        <p class="text-xs text-on-surface-variant font-medium mt-1">Set up your account credentials to access your daily prescribed exercises.</p>
+      </section>
+
+      <!-- Form -->
+      <form class="flex flex-col gap-4" onsubmit="event.preventDefault();">
+        <!-- Read-only E-mail Field -->
+        <div>
+          <label class="block text-xs font-bold text-primary uppercase tracking-wider mb-1.5" for="email">
+            E-mail
+          </label>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none" data-icon="mail">mail</span>
+            <input 
+              id="email" 
+              type="email" 
+              value="ahmed.mahmoud@example.com" 
+              readonly 
+              class="w-full bg-surface-container-high/60 border border-outline-variant/80 rounded-xl pl-11 pr-10 py-3.5 text-sm font-medium text-on-surface cursor-not-allowed select-all focus:ring-0 focus:border-outline-variant"
+            />
+            <span class="material-symbols-outlined absolute right-3.5 text-on-surface-variant/80 text-[19px] pointer-events-none" data-icon="lock" title="E-mail locked to invitation">lock</span>
+          </div>
+        </div>
+
+        <!-- New Password Field -->
+        <div>
+          <label class="block text-xs font-bold text-primary uppercase tracking-wider mb-1.5" for="new-password">
+            New password
+          </label>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none" data-icon="key">key</span>
+            <input 
+              id="new-password" 
+              type="password" 
+              placeholder="Enter new password" 
+              autocomplete="new-password"
+              class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl pl-11 pr-11 py-3.5 text-sm font-medium text-primary placeholder:text-on-surface-variant/60 focus:border-secondary focus:ring-1 focus:ring-secondary transition-colors"
+            />
+            <button 
+              type="button" 
+              aria-label="Toggle password visibility" 
+              onclick="const input = document.getElementById('new-password'); const isPass = input.type === 'password'; input.type = isPass ? 'text' : 'password'; this.querySelector('span').innerText = isPass ? 'visibility_off' : 'visibility';"
+              class="absolute right-3.5 text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center p-1"
+            >
+              <span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span>
+            </button>
+          </div>
+          <p class="text-[11px] text-on-surface-variant font-medium mt-1.5 flex items-center gap-1">
+            <span class="w-1 h-1 rounded-full bg-outline"></span>
+            At least 8 characters
+          </p>
+        </div>
+
+        <!-- Repeat Password Field -->
+        <div>
+          <label class="block text-xs font-bold text-primary uppercase tracking-wider mb-1.5" for="repeat-password">
+            Repeat password
+          </label>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none" data-icon="lock_reset">lock_reset</span>
+            <input 
+              id="repeat-password" 
+              type="password" 
+              placeholder="Repeat your password" 
+              autocomplete="new-password"
+              class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl pl-11 pr-11 py-3.5 text-sm font-medium text-primary placeholder:text-on-surface-variant/60 focus:border-secondary focus:ring-1 focus:ring-secondary transition-colors"
+            />
+            <button 
+              type="button" 
+              aria-label="Toggle repeat password visibility" 
+              onclick="const input = document.getElementById('repeat-password'); const isPass = input.type === 'password'; input.type = isPass ? 'text' : 'password'; this.querySelector('span').innerText = isPass ? 'visibility_off' : 'visibility';"
+              class="absolute right-3.5 text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center p-1"
+            >
+              <span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- CTA Button (56px tall navy) -->
+        <div class="mt-2">
+          <button 
+            type="submit" 
+            class="w-full h-14 bg-primary text-on-primary font-headline font-bold text-sm rounded-xl flex items-center justify-center gap-2 hover:bg-primary-container active:scale-[0.99] transition-all shadow-sm"
+          >
+            <span>Create password and continue</span>
+            <span class="material-symbols-outlined text-[20px]" data-icon="arrow_forward">arrow_forward</span>
+          </button>
+        </div>
+
+        <!-- Muted Link Expiry Note -->
+        <p class="text-center text-xs text-on-surface-variant font-medium mt-0.5">
+          This link works once and expires in 7 days.
+        </p>
+      </form>
+
+    </main>
+
+    <!-- Bottom Privacy Section -->
+    <footer class="px-4 pb-safe pt-2 mb-3">
+      <div class="p-3 bg-surface-container-low rounded-xl border border-outline-variant/60 flex items-start gap-2.5">
+        <span class="material-symbols-outlined text-secondary text-base mt-0.5 shrink-0" data-icon="lock">lock</span>
+        <p class="text-[11px] leading-relaxed text-on-surface-variant font-medium">
+          Your video never leaves your device. Only the numbers are sent to your physiotherapist.
+        </p>
+      </div>
+      <p class="text-[10px] text-center text-on-surface-variant/70 font-medium mt-2.5">
+        This app assists your physiotherapist. It does not diagnose.
+      </p>
+    </footer>
+
+  </div>
+</body>
+</html>

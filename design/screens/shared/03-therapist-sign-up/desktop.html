@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Physiotherapist Sign Up | AI Physical Therapy</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface": "#191c1b",
+            "on-tertiary-container": "#c6843f",
+            "surface-container-lowest": "#ffffff",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#374667",
+            "tertiary-container": "#432400",
+            "surface-dim": "#d9dad7",
+            "outline-variant": "#c5c6cf",
+            "inverse-surface": "#2e312f",
+            "secondary-container": "#8cb7fd",
+            "primary-fixed": "#d8e2ff",
+            "surface": "#f9faf7",
+            "error-container": "#ffdad6",
+            "inverse-primary": "#b7c6ed",
+            "on-tertiary": "#ffffff",
+            "primary": "#041634",
+            "on-primary-container": "#8393b7",
+            "surface-variant": "#e2e3e0",
+            "surface-container-highest": "#e2e3e0",
+            "surface-bright": "#f9faf7",
+            "surface-tint": "#4f5e80",
+            "primary-fixed-dim": "#b7c6ed",
+            "on-tertiary-fixed": "#2d1600",
+            "tertiary-fixed-dim": "#ffb872",
+            "on-primary": "#ffffff",
+            "tertiary-fixed": "#ffdcbe",
+            "secondary-fixed": "#d5e3ff",
+            "surface-container-low": "#f3f4f1",
+            "surface-container": "#edeeeb",
+            "primary-container": "#1b2b4a",
+            "inverse-on-surface": "#f0f1ee",
+            "secondary-fixed-dim": "#a8c8ff",
+            "on-secondary-container": "#0f4786",
+            "on-tertiary-fixed-variant": "#6a3c00",
+            "tertiary": "#261200",
+            "secondary": "#305f9f",
+            "on-primary-fixed": "#091b39",
+            "on-error-container": "#93000a",
+            "outline": "#75777e",
+            "surface-container-high": "#e7e8e6",
+            "on-surface-variant": "#44474e",
+            "on-error": "#ffffff",
+            "on-secondary-fixed": "#001b3c",
+            "on-background": "#191c1b",
+            "background": "#f9faf7",
+            "on-secondary-fixed-variant": "#0e4785",
+            "on-secondary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "2rem",
+            "margin": "1rem",
+            "gutter": "1rem",
+            "gutter-desktop": "1.5rem",
+            "space-sm": "1rem",
+            "space-md": "1.5rem",
+            "space-xs": "0.5rem",
+            "space-xl": "3rem",
+            "margin-desktop": "2rem"
+          },
+          "fontFamily": {
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-lg": ["Plus Jakarta Sans"],
+            "label-md": ["Plus Jakarta Sans"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "display-number": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-default": ["Plus Jakarta Sans"],
+            "body-patient": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "display-number": ["64px", { "lineHeight": "72px", "fontWeight": "800" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+            "body-default": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-patient": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface antialiased font-body-default min-h-screen flex flex-col selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- Desktop Global Navigation Anchor (Consistent with Shared Components JSON) -->
+<header class="w-full flex items-center justify-between px-8 py-4 bg-surface-container-lowest border-b border-outline-variant z-20">
+<div class="flex items-center gap-3 select-none">
+<!-- Anatomical stick figure brand mark with amber angle arc -->
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center p-1 relative flex-shrink-0">
+<svg class="w-full h-full text-surface-container-lowest stroke-current" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24">
+<!-- Head -->
+<circle cx="12" cy="4" r="2.2" stroke-width="1.6"></circle>
+<!-- Spine & Torso -->
+<line x1="12" x2="12" y1="6.2" y2="13"></line>
+<!-- Upper Arms & Joints -->
+<line x1="12" x2="8" y1="8" y2="10.5"></line>
+<line x1="8" x2="6" y1="10.5" y2="7.5"></line>
+<circle class="fill-surface-container-lowest" cx="8" cy="10.5" r="0.8"></circle>
+<line x1="12" x2="16" y1="8" y2="10"></line>
+<line x1="16" x2="18.5" y1="10" y2="13"></line>
+<!-- Pelvis to Knees -->
+<line x1="12" x2="9" y1="13" y2="17.5"></line>
+<line x1="9" x2="8.5" y1="17.5" y2="22"></line>
+<line x1="12" x2="15.5" y1="13" y2="16.5"></line>
+<line x1="15.5" x2="18" y1="16.5" y2="21"></line>
+<!-- Knee joint landmark -->
+<circle class="fill-tertiary-fixed-dim stroke-tertiary-fixed-dim" cx="15.5" cy="16.5" r="1.1"></circle>
+<!-- Accent Amber angle arc -->
+<path d="M 14 15.5 A 3 3 0 0 0 16.5 18" fill="none" stroke="#ffb872" stroke-width="2"></path>
+</svg>
+</div>
+<span class="font-headline-sm text-headline-sm font-bold text-primary tracking-tight">AI Physical Therapy</span>
+</div>
+<!-- Bilingual language pill button -->
+<div class="flex items-center gap-3">
+<button aria-label="Toggle language between English and Arabic" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors duration-150 font-label-md text-label-md" type="button">
+<span class="font-semibold text-primary">EN</span>
+<span class="text-outline">|</span>
+<span class="font-semibold text-on-surface-variant">ع</span>
+</button>
+</div>
+</header>
+<!-- Main Viewport: Split Layout (Desktop 1440px target) -->
+<main class="flex-1 w-full grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100vh-65px)]">
+<!-- Left Half: Deep Navy Brand & Clinical Concept Panel -->
+<section class="lg:col-span-5 bg-primary text-surface-container-lowest p-8 lg:p-14 flex flex-col justify-between relative overflow-hidden">
+<!-- Subtle geometric background accent strictly using Tailwind theme colors -->
+<div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-primary-container opacity-40 blur-3xl pointer-events-none"></div>
+<div class="absolute -left-20 bottom-10 w-80 h-80 rounded-full bg-primary-container opacity-30 blur-2xl pointer-events-none"></div>
+<div class="relative z-10 space-y-8">
+<!-- Top branding row inside panel -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-md bg-surface-container-lowest/10 flex items-center justify-center p-1">
+<svg class="w-full h-full text-surface-container-lowest stroke-current" fill="none" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24">
+<circle cx="12" cy="4" r="2.2"></circle>
+<line x1="12" x2="12" y1="6.2" y2="13"></line>
+<line x1="12" x2="8" y1="8" y2="10"></line>
+<line x1="12" x2="16" y1="8" y2="10"></line>
+<line x1="12" x2="9.5" y1="13" y2="17.5"></line>
+<line x1="12" x2="15.5" y1="13" y2="16.5"></line>
+<line x1="15.5" x2="18" y1="16.5" y2="21"></line>
+<circle class="fill-tertiary-fixed-dim" cx="15.5" cy="16.5" r="1.2"></circle>
+<path d="M 14 15.5 A 3 3 0 0 0 16.5 18" stroke="#ffb872" stroke-width="2"></path>
+</svg>
+</div>
+<span class="font-headline-sm text-headline-sm font-bold text-surface-container-lowest tracking-tight">AI Physical Therapy</span>
+</div>
+<span class="inline-flex items-center px-3 py-1 rounded-full text-label-sm font-label-sm bg-primary-container text-primary-fixed border border-outline-variant/30">
+            DEPI graduation project · 2026
+          </span>
+</div>
+<!-- Main Narrative Header -->
+<div class="space-y-4 pt-4">
+<h1 class="font-headline-lg text-headline-lg text-surface-container-lowest font-bold leading-tight">
+            A camera that coaches home rehab exercises
+          </h1>
+<p class="font-body-default text-body-default text-on-primary-container max-w-lg leading-relaxed">
+            Real-time joint tracking and angle measurement guided by your prescribed recovery plan. Completely private and on-device.
+          </p>
+</div>
+<!-- Skeleton Clinical Demonstration Card -->
+<div class="bg-primary-container rounded-xl border border-outline-variant/25 p-6 shadow-sm relative overflow-hidden">
+<div class="flex items-center justify-between pb-4 border-b border-outline-variant/20 mb-4">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-fixed"></span>
+<span class="font-label-sm text-label-sm text-surface-container-lowest">Right Knee Extension Analysis</span>
+</div>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-container text-tertiary-fixed border border-on-tertiary-container/30">
+              Target: 110°
+            </span>
+</div>
+<!-- Anatomical Diagram Visual -->
+<div class="relative w-full h-44 flex items-center justify-center bg-primary/60 rounded-lg p-2">
+<svg class="w-full h-full max-h-40" fill="none" viewbox="0 0 280 160">
+<!-- Coordinate reference grid lines (low opacity) -->
+<line opacity="0.25" stroke="#8393b7" stroke-dasharray="3 3" stroke-width="0.75" x1="20" x2="260" y1="80" y2="80"></line>
+<line opacity="0.25" stroke="#8393b7" stroke-dasharray="3 3" stroke-width="0.75" x1="140" x2="140" y1="15" y2="145"></line>
+<!-- Skeleton Bones -->
+<!-- Hip to Knee Femur -->
+<line stroke="#d8e2ff" stroke-linecap="round" stroke-width="3" x1="90" x2="145" y1="45" y2="85"></line>
+<!-- Knee to Ankle Tibia -->
+<line stroke="#d8e2ff" stroke-linecap="round" stroke-width="3" x1="145" x2="215" y1="85" y2="60"></line>
+<!-- Joint Landmark Points -->
+<circle cx="90" cy="45" fill="#8cb7fd" r="4.5" stroke="#041634" stroke-width="2"></circle>
+<text fill="#8393b7" font-family="Plus Jakarta Sans" font-size="10" font-weight="600" x="75" y="38">HIP</text>
+<circle cx="215" cy="60" fill="#8cb7fd" r="4.5" stroke="#041634" stroke-width="2"></circle>
+<text fill="#8393b7" font-family="Plus Jakarta Sans" font-size="10" font-weight="600" x="218" y="55">ANKLE</text>
+<!-- Knee Joint (Vertex) -->
+<circle cx="145" cy="85" fill="#ffb872" r="6" stroke="#041634" stroke-width="2"></circle>
+<!-- Real-time angle arc -->
+<path d="M 125 70 A 26 26 0 0 1 175 75" fill="none" stroke="#ffb872" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Floating Angle Readout Badge -->
+<g transform="translate(130, 48)">
+<rect fill="#ffb872" height="20" rx="4" width="38" x="0" y="0"></rect>
+<text fill="#261200" font-family="Plus Jakarta Sans" font-size="12" font-weight="700" text-anchor="middle" x="19" y="14">110°</text>
+</g>
+</svg>
+</div>
+<div class="mt-4 pt-3 flex items-center justify-between text-label-sm font-label-sm border-t border-outline-variant/15 text-on-primary-container">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-secondary-fixed">sensors</span>
+              Joint angle detected
+            </span>
+<span class="text-surface-container-lowest font-medium">Dr. Salma Adel, PT caseload setup</span>
+</div>
+</div>
+</div>
+<!-- Bottom Privacy Guarantee -->
+<div class="pt-8 border-t border-outline-variant/20 mt-8 relative z-10 flex items-start gap-3">
+<span class="material-symbols-outlined text-[20px] text-tertiary-fixed-dim mt-0.5 flex-shrink-0" data-icon="lock">lock</span>
+<p class="font-body-default text-body-default text-on-primary-container text-sm leading-snug">
+          Your video is processed strictly on-device. Raw video feeds never leave your computer.
+        </p>
+</div>
+</section>
+<!-- Right Half: Clean Clinical Card Form -->
+<section class="lg:col-span-7 bg-surface p-6 sm:p-10 lg:p-12 flex flex-col justify-between items-center overflow-y-auto">
+<div class="w-full max-w-xl my-auto py-6">
+<!-- Sign-Up Card Container -->
+<div class="bg-surface-container-lowest rounded-2xl border border-outline-variant p-8 sm:p-10 shadow-sm">
+<!-- Card Header -->
+<div class="mb-8">
+<h2 class="font-headline-md text-headline-md text-primary tracking-tight">
+              Create your physiotherapist account
+            </h2>
+<p class="font-body-default text-body-default text-on-surface-variant text-sm mt-1.5">
+              Patients cannot sign up here: their physiotherapist invites them.
+            </p>
+</div>
+<!-- Registration Form -->
+<form class="space-y-5" onsubmit="event.preventDefault();">
+<!-- Field 1: Full Name -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="full-name">
+                Full name
+              </label>
+<div class="relative">
+<input class="w-full h-12 px-4 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface font-body-default focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors" id="full-name" name="full-name" placeholder="Dr. Salma Adel" required="" type="text" value="Dr. Salma Adel, PT"/>
+</div>
+</div>
+<!-- Field 2: Work Email -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1.5" for="work-email">
+                Work e-mail
+              </label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-outline">
+<span class="material-symbols-outlined text-[20px]" data-icon="mail">mail</span>
+</span>
+<input class="w-full h-12 pl-11 pr-4 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface font-body-default focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors" id="work-email" name="work-email" placeholder="salma.adel@example.com" required="" type="email" value="salma.adel@example.com"/>
+</div>
+</div>
+<!-- Field 3: Password -->
+<div>
+<div class="flex items-center justify-between mb-1.5">
+<label class="block font-label-md text-label-md text-on-surface" for="password">
+                  Password
+                </label>
+</div>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-outline">
+<span class="material-symbols-outlined text-[20px]" data-icon="lock">lock</span>
+</span>
+<input class="w-full h-12 pl-11 pr-11 rounded-xl border border-outline-variant bg-surface-container-lowest text-on-surface font-body-default focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors" id="password" name="password" placeholder="Enter strong password" required="" type="password" value="clinicalRehab2026"/>
+<button aria-label="Toggle password visibility" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-outline hover:text-on-surface transition-colors" onclick="const input = document.getElementById('password'); const icon = this.querySelector('.material-symbols-outlined'); if (input.type === 'password') { input.type = 'text'; icon.textContent = 'visibility_off'; } else { input.type = 'password'; icon.textContent = 'visibility'; }" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span>
+</button>
+</div>
+<p class="mt-1.5 font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-outline">info</span>
+                At least 8 characters
+              </p>
+</div>
+<!-- Field 4: Preferred Language Segmented Control -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-2">
+                Preferred language
+              </label>
+<div class="grid grid-cols-2 gap-1.5 p-1 bg-surface-container rounded-xl border border-outline-variant/60" role="radiogroup">
+<label class="flex items-center justify-center py-2 px-3 rounded-lg text-center cursor-pointer transition-all bg-surface-container-lowest shadow-sm text-primary font-label-md text-label-md">
+<input checked="" class="sr-only" name="preferred_lang" type="radio" value="en"/>
+<span>English</span>
+</label>
+<label class="flex items-center justify-center py-2 px-3 rounded-lg text-center cursor-pointer transition-all text-on-surface-variant hover:text-primary font-label-md text-label-md">
+<input class="sr-only" name="preferred_lang" type="radio" value="ar"/>
+<span class="font-medium">العربية</span>
+</label>
+</div>
+</div>
+<!-- Checkbox: Agreement -->
+<div class="pt-1">
+<label class="flex items-start gap-3 cursor-pointer select-none">
+<input checked="" class="mt-1 w-4 h-4 rounded text-primary focus:ring-primary border-outline-variant bg-surface-container-lowest" name="agreed" required="" type="checkbox"/>
+<span class="font-body-default text-sm text-on-surface-variant leading-relaxed">
+                  I agree to the <a class="text-secondary underline hover:text-primary transition-colors" href="#">terms</a> and the <a class="text-secondary underline hover:text-primary transition-colors" href="#">privacy notice</a>
+</span>
+</label>
+</div>
+<!-- Submit Button (Navy, 56px tall, rounded-xl) -->
+<button class="w-full h-14 rounded-xl bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors duration-150 flex items-center justify-center gap-2 shadow-sm mt-4" type="submit">
+<span>Create account</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<!-- Already have an account link -->
+<div class="text-center pt-2">
+<p class="font-body-default text-sm text-on-surface-variant">
+                Already have an account? 
+                <a class="font-label-md text-label-md text-secondary hover:text-primary hover:underline transition-colors ml-1" href="#">
+                  Sign in
+                </a>
+</p>
+</div>
+<!-- Confirmation Info Note Box -->
+<div class="mt-6 p-4 rounded-xl bg-surface-container-low border border-outline-variant flex items-start gap-3">
+<span class="material-symbols-outlined text-secondary text-[22px] flex-shrink-0 mt-0.5" data-icon="mail">mail</span>
+<p class="font-body-default text-body-default text-sm text-on-surface leading-normal">
+                We will send you an e-mail to confirm your address.
+              </p>
+</div>
+</form>
+</div>
+</div>
+<!-- Footer Clinical Safety Statement -->
+<footer class="w-full text-center py-4 border-t border-outline-variant/40 mt-auto">
+<p class="font-body-default text-xs text-on-surface-variant tracking-normal">
+          This app assists physiotherapists. It does not diagnose.
+        </p>
+</footer>
+</section>
+</main>
+<script>
+    // Lightweight radio visual toggle for language segmented control
+    document.querySelectorAll('input[name="preferred_lang"]').forEach((input) => {
+      input.addEventListener('change', (e) => {
+        document.querySelectorAll('input[name="preferred_lang"]').forEach((other) => {
+          const parent = other.closest('label');
+          if (other.checked) {
+            parent.className = "flex items-center justify-center py-2 px-3 rounded-lg text-center cursor-pointer transition-all bg-surface-container-lowest shadow-sm text-primary font-label-md text-label-md";
+          } else {
+            parent.className = "flex items-center justify-center py-2 px-3 rounded-lg text-center cursor-pointer transition-all text-on-surface-variant hover:text-primary font-label-md text-label-md";
+          }
+        });
+      });
+    });
+  </script>
+</body></html>

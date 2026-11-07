@@ -230,3 +230,27 @@ Right panel "Alert rules" listing the 5 rules with thresholds and a note "Exampl
 
 ### therapist/07-alerts — mobile
 Same alerts page on a phone: top app bar with back/menu, tabs "Open (4)" / "Resolved", filter chips scrolling horizontally, stacked alert cards with severity bar and two buttons each.
+
+---
+
+## Added for the web build (November 2026)
+
+Four pages the first round left out, generated with the same design system before building the frontend.
+Every prompt ended with the content rules below (now part of the design system too).
+
+> Content rules: this is a university graduation project; no compliance badges, no accuracy or speed claims, no version numbers, no testimonials. Brand mark = line stick figure with joint dots and a small amber angle arc + wordmark "AI Physical Therapy". Language pill "EN | ع" in the top bar. All people are fictional.
+
+### shared/03-therapist-sign-up — desktop
+Physiotherapist sign-up page (desktop 1440px, English) for the AI Physical Therapy web app. Same split layout as the desktop sign-in: left half navy panel with the brand mark, the line "A camera that coaches home rehab exercises" and a simple light skeleton illustration with an amber angle arc; right half a centred white card. Card title "Create your physiotherapist account", subline "Patients cannot sign up here: their physiotherapist invites them." Fields: "Full name" (Dr. Salma Adel), "Work e-mail" (salma.adel@example.com), "Password" with show/hide icon and a helper line "At least 8 characters", "Preferred language" segmented control English / العربية. Checkbox "I agree to the terms and the privacy notice" (link). Navy full-width button "Create account" (56px). Below: "Already have an account? Sign in". Info note with envelope icon: "We will send you an e-mail to confirm your address." Footer note: "This app assists physiotherapists. It does not diagnose."
+
+### shared/04-accept-invitation — mobile
+Accept-invitation screen (mobile 390px, English): a patient opens the e-mail link from their physiotherapist and creates a password. Top bar: brand mark + "AI Physical Therapy", language pill. A soft blue info card with a stethoscope icon: "Dr. Salma Adel invited you to follow your rehab plan here." Headline "Create your password". Read-only field "E-mail" showing ahmed.mahmoud@example.com with a lock icon. Fields "New password" and "Repeat password" with show/hide icons; helper "At least 8 characters". Navy full-width button "Create password and continue" (56px). Small muted line: "This link works once and expires in 7 days." Privacy note with lock icon at the bottom: "Your video never leaves your device. Only the numbers are sent to your physiotherapist."
+
+### shared/05-forgot-password — mobile
+Forgot-password screen (mobile 390px, English). Top bar: back arrow, brand mark + "AI Physical Therapy", language pill. Headline "Forgot your password?" Subline "Enter your e-mail and we will send you a link to choose a new one." Field "E-mail" (ahmed.mahmoud@example.com). Navy full-width button "Send reset link" (56px). Below, a green-tinted confirmation card with a check icon showing the state after sending: "If an account exists for this e-mail, we have sent a link. It works once and expires in 1 hour." Text link "Back to sign in".
+
+### shared/06-reset-password — mobile
+Reset-password screen (mobile 390px, English), opened from the e-mail link. Top bar: brand mark + "AI Physical Therapy", language pill. Headline "Choose a new password". Fields "New password" and "Repeat password" with show/hide icons; helper "At least 8 characters". A small red-tinted inline error example under the second field: "The passwords do not match." Navy full-width button "Save new password" (56px). Muted note: "For your safety you will be signed out on your other devices." Text link "Back to sign in".
+
+### patient/05-live-session — mobile, rest between sets
+Rest-between-sets state of the live exercise session (mobile 390px portrait, English), shown after set 1 of 2 of "Mini squat". Almost full-screen dark camera stage #0B111E with the camera view dimmed and the light skeleton faded. Top overlay: pill "Set 1 of 2 done", exercise name "Mini squat", voice toggle (on) and close (X). Centre: a large circular countdown ring in amber #E9A25A with "45" seconds in huge white digits and the label "Rest" below; text "Next: set 2 of 2 · 10 reps". A compact summary card of set 1 on the dark stage: "9 of 10 reps correct", "Best knee angle 101° · target 100°", rep strip of 10 small squares (9 green, rep 6 red). Bottom bar: white outlined button "Skip rest" and navy-on-white primary button "Start set 2 now"; small muted line "Set 2 starts automatically when the timer ends." High contrast, readable from 2-3 metres.

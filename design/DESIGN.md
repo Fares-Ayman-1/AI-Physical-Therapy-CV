@@ -41,13 +41,17 @@ design/
 └── screens/
     ├── shared/
     │   ├── 01-landing/        desktop.png/.html, mobile.png/.html
-    │   └── 02-sign-in/        mobile, desktop
+    │   ├── 02-sign-in/        mobile, desktop
+    │   ├── 03-therapist-sign-up/  desktop
+    │   ├── 04-accept-invitation/  mobile
+    │   ├── 05-forgot-password/    mobile
+    │   └── 06-reset-password/     mobile
     ├── patient/
     │   ├── 01-welcome-consent/   mobile
     │   ├── 02-today/             mobile, desktop, mobile-ar (Arabic, right-to-left)
     │   ├── 03-exercise-guide/    mobile
     │   ├── 04-camera-setup/      mobile
-    │   ├── 05-live-session/      mobile, desktop, mobile-ar
+    │   ├── 05-live-session/      mobile, desktop, mobile-ar, mobile-rest (rest between sets)
     │   ├── 06-pain-check/        mobile
     │   ├── 07-session-summary/   mobile
     │   ├── 08-progress/          mobile, desktop
@@ -159,17 +163,22 @@ turned off and its speed changed.
 
 ## 4. Screens
 
-18 screens, 29 files (each as PNG + HTML). Codes are used in the flows below.
+22 screens, 34 files (each as PNG + HTML). Codes are used in the flows below. S3–S6 and the rest state of P5
+were added in November 2026 for the web build (prompts at the end of [stitch/prompts.md](stitch/prompts.md)).
 
 | # | Screen | What it shows | Versions (PNG · HTML) |
 |---|---|---|---|
 | S1 | Landing page | what the app does, how it works, for whom, privacy, sign in | [desktop](screens/shared/01-landing/desktop.png) · [mobile](screens/shared/01-landing/mobile.png) |
 | S2 | Sign in | one form, role switch patient / physiotherapist, invitation note | [desktop](screens/shared/02-sign-in/desktop.png) · [mobile](screens/shared/02-sign-in/mobile.png) |
+| S3 | Physiotherapist sign-up | name, work e-mail, password, language, terms; e-mail confirmation note | [desktop](screens/shared/03-therapist-sign-up/desktop.png) |
+| S4 | Accept invitation | invited patient creates a password; one-time, 7-day link | [mobile](screens/shared/04-accept-invitation/mobile.png) |
+| S5 | Forgot password | e-mail field, neutral "if an account exists" confirmation | [mobile](screens/shared/05-forgot-password/mobile.png) |
+| S6 | Reset password | new password twice, mismatch error, signs out other devices | [mobile](screens/shared/06-reset-password/mobile.png) |
 | P1 | Welcome and consent | first use: how it works, privacy, language, consent | [mobile](screens/patient/01-welcome-consent/mobile.png) |
 | P2 | Today | week adherence, today's exercises from the plan, last session | [desktop](screens/patient/02-today/desktop.png) · [mobile](screens/patient/02-today/mobile.png) · [mobile (Arabic)](screens/patient/02-today/mobile-ar.png) |
 | P3 | Exercise guide | demo video, why, muscles, steps, common mistakes | [mobile](screens/patient/03-exercise-guide/mobile.png) |
 | P4 | Camera setup check | phone placement, joints-visible checklist | [mobile](screens/patient/04-camera-setup/mobile.png) |
-| P5 | Live session | skeleton, live angle, rep counter, progress to target, feedback | [desktop](screens/patient/05-live-session/desktop.png) · [mobile](screens/patient/05-live-session/mobile.png) · [mobile (Arabic)](screens/patient/05-live-session/mobile-ar.png) |
+| P5 | Live session | skeleton, live angle, rep counter, progress to target, feedback; rest countdown between sets | [desktop](screens/patient/05-live-session/desktop.png) · [mobile](screens/patient/05-live-session/mobile.png) · [mobile (Arabic)](screens/patient/05-live-session/mobile-ar.png) · [rest between sets](screens/patient/05-live-session/mobile-rest.png) |
 | P6 | Pain check | 0–10 scale after the exercise, high-pain safety message | [mobile](screens/patient/06-pain-check/mobile.png) |
 | P7 | Session summary | accuracy, reps, best angle vs target, mistakes, written summary | [mobile](screens/patient/07-session-summary/mobile.png) |
 | P8 | My progress | sessions, best angle over weeks vs target, accuracy, pain | [desktop](screens/patient/08-progress/desktop.png) · [mobile](screens/patient/08-progress/mobile.png) |
@@ -333,10 +342,9 @@ please confirm or change before the frontend is built.
 
 1. **Review and approve** the screens and the open questions above (Q1–Q15) with the team, and with a
    physiotherapist for the clinical wording (messages, pain scale, alert rules).
-2. **Write `SPEC.md`** (pages, roles, data entities, API list) from this file and the guide's chapter 26, and
-   get it approved — the frontend must be built against the real API, not the sample data.
-3. Screens still to draw once Q1, Q7, Q11 are answered: forgot / reset password, invitation acceptance
-   (create password), rest-between-sets state, and the error states listed below.
+2. ~~Write `SPEC.md`~~: done, see [../SPEC.md](../SPEC.md) (November 2026).
+3. ~~Draw forgot / reset password, invitation acceptance, therapist sign-up and the rest-between-sets
+   state~~: done (S3–S6, P5 `mobile-rest`).
 4. **States not drawn** in the static screens (the frontend must still build them): loading skeletons, empty
    states (no plan yet, no sessions yet, no alerts), errors (camera permission denied, no camera, network
    lost during upload, weak device / low FPS warning), and the 404 page.

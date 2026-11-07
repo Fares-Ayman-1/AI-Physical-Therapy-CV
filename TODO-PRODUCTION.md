@@ -1,0 +1,16 @@
+# Before going live
+
+Shortcuts and placeholders taken during the build. Every line must be done, or accepted by the team,
+before launch (Phase 8).
+
+| # | Item | Why it is open | Phase |
+|----|------------------------------------------------|------------------------------------------|-------|
+| 1 | Choose an e-mail provider and send real invitation, reset and confirmation e-mails | in development, e-mails are printed in the server log | 7 |
+| 2 | A physiotherapist reviews every threshold, feedback message, the pain rule and the five alert rules | all of them are examples today | before any real patient |
+| 3 | Write the consent and privacy notice text (Egypt Law 151/2020) and have it checked | placeholder wording on P1 and P9 | 6 |
+| 4 | Real logo and final product name | placeholder brand mark | 5 |
+| 5 | Demo videos and exercise illustrations | placeholders in the exercise guide | 5 |
+| 6 | Check the Arabic text with native speakers | first-draft Arabic | 5 |
+| 7 | Move the daily missed-sessions job to a Redis worker if more than one server runs | in-process scheduler for now | 7 |
+| 8 | Hosting: choose Railway or Azure; HTTPS, domain, backups | decided in Phase 7 | 7 |
+| 9 | Reminders, PDF reports, language-model summaries | out of this version | later |
