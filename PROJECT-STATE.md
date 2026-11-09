@@ -1,6 +1,7 @@
 # Project state — web app
 
-- **Current phase:** 5 (frontend), in progress. Phases 0 to 4 approved on 2026-11-07.
+- **Current phase:** 6 (production hardening), next. Phases 0 to 4 approved on 2026-11-07, phase 5 on
+  2026-11-09.
 - **Completed:**
   - UI/UX design of 18 screens (`design/`);
   - database design (DEPI submission, Part 3);
@@ -22,18 +23,23 @@
 - **Decision (Fares, 2026-11-09):** knee extension keeps the seated exercise and uses the real inner
   hip-knee-ankle angle: rest 90°, target 170°, a rep counts from 160° (rules version 2). Sample data,
   tests and the landing demo moved to this scale (105 of 110 became 165 of 170).
-- **Last session:** Phase 5, step 4 (patient pages):
-  - the prototype engine ported to TypeScript (`frontend/src/live/engine`: angles, One-Euro filter, rep
-    counter, mistake rules, feedback, score, tracker) with the prototype's 6 tests plus a knee test;
-  - MediaPipe pose tracking in the browser (runtime served by the app, model from Google's storage),
-    camera, voice (Web Speech), skeleton overlay;
-  - P1 welcome and consent (required before any patient page), P2 Today, P3 guide, P4 camera check,
-    P5 live session with rest between sets, P6 pain check (stop message at 7+), P7 summary (both
-    languages), P8 progress charts, P9 settings (language, voice, speed, text size);
-  - finished sessions wait on the device until the server has them (sent once, by `client_id`);
-  - development-only `?simulate` person for trying the live screens without a camera;
+- **Phase 5, step 4 (patient pages, committed 2026-11-09):** the prototype engine in TypeScript with its
+  tests, MediaPipe in the browser, P1–P9 with the live session, sessions kept on the device until saved,
+  development-only `?simulate` person.
+- **Phase 5, step 5 (physiotherapist pages, committed 2026-11-09):**
+  - T1 dashboard (numbers, alerts needing attention, recent sessions, most mistakes, adherence);
+  - T2 patients (status filter, sort, search, pages; phones get cards) and T3 add patient (invitation,
+    then the plan builder);
+  - T4 patient profile (overview with range-of-motion, accuracy and pain charts, sessions, plan, private
+    notes, resend invitation) and T5 session report (peak angle per rep, mistakes, the patient's summary,
+    a note about the session);
+  - T6 plan builder (weeks, library, sets/reps/target/days/rest/progression, copy to later weeks, locked
+    weeks, draft and publish, or save an active plan);
+  - T7 alerts (open/resolved, rule filters, resolve with a note, the rules with their example thresholds);
+  - charts shared by both portals, loaded only with the pages that need them;
   - 64 backend tests, 35 frontend tests.
-- **Next step:** Phase 5, step 5: the therapist pages T1–T7.
+- **Next step:** Phase 6, production hardening: the production checklist, a fresh security review, and
+  every item in `TODO-PRODUCTION.md` done or accepted.
 
 ## Phases
 
@@ -44,7 +50,7 @@
 | 2 | Project setup | approved 2026-11-07 |
 | 3 | Models and migrations | approved 2026-11-07 |
 | 4 | API and auth | approved 2026-11-07 |
-| 5 | Frontend | in progress (steps 1–4 of 5: app shell, account pages, landing page, patient pages) |
-| 6 | Production hardening | |
+| 5 | Frontend | approved 2026-11-09 |
+| 6 | Production hardening | next |
 | 7 | Deployment | |
 | 8 | Launch checks | |

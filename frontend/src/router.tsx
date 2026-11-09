@@ -6,7 +6,7 @@ import { LangLayout, RootRedirect } from './layouts/LangLayout'
 import { PatientLayout } from './layouts/PatientLayout'
 import { TherapistLayout } from './layouts/TherapistLayout'
 import { Landing } from './pages/landing/Landing'
-import { LazyExerciseSession, LazyProgress } from './pages/lazyPages'
+import { LazyExerciseSession, LazyPatientProfile, LazyPlanBuilder, LazyProgress, LazySessionReport } from './pages/lazyPages'
 import { ExerciseGuide } from './pages/patient/ExerciseGuide'
 import { PainCheck } from './pages/patient/PainCheck'
 import { PatientArea } from './pages/patient/PatientArea'
@@ -14,7 +14,6 @@ import { SessionSummary } from './pages/patient/SessionSummary'
 import { Settings } from './pages/patient/Settings'
 import { Today } from './pages/patient/Today'
 import { Welcome } from './pages/patient/Welcome'
-import { Placeholder } from './pages/Placeholder'
 import { AcceptInvitation } from './pages/shared/AcceptInvitation'
 import { ForgotPassword } from './pages/shared/ForgotPassword'
 import { NotFound } from './pages/shared/NotFound'
@@ -22,6 +21,9 @@ import { ResetPassword } from './pages/shared/ResetPassword'
 import { SignIn } from './pages/shared/SignIn'
 import { SignUp } from './pages/shared/SignUp'
 import { VerifyEmail } from './pages/shared/VerifyEmail'
+import { Alerts } from './pages/therapist/Alerts'
+import { Dashboard } from './pages/therapist/Dashboard'
+import { Patients } from './pages/therapist/Patients'
 
 export const router = createBrowserRouter([
   { path: '/', element: <RootRedirect /> },
@@ -71,9 +73,12 @@ export const router = createBrowserRouter([
             element: <TherapistLayout />,
             children: [
               { index: true, element: <Navigate to="dashboard" replace /> },
-              { path: 'dashboard', element: <Placeholder titleKey="pages.dashboard" /> },
-              { path: 'patients', element: <Placeholder titleKey="pages.patients" /> },
-              { path: 'alerts', element: <Placeholder titleKey="pages.alerts" /> },
+              { path: 'dashboard', element: <Dashboard /> },
+              { path: 'patients', element: <Patients /> },
+              { path: 'patients/:id', element: <LazyPatientProfile /> },
+              { path: 'patients/:id/plan', element: <LazyPlanBuilder /> },
+              { path: 'sessions/:id', element: <LazySessionReport /> },
+              { path: 'alerts', element: <Alerts /> },
             ],
           },
         ],

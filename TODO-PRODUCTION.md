@@ -20,3 +20,4 @@ before launch (Phase 8).
 | 13 | Rate limits are counted in memory; move the counters to Redis when more than one server runs | one server for now | 7 |
 | 14 | Serve the pose model file from our own domain (set `VITE_POSE_MODEL_URL`) | the WebAssembly runtime is already ours; the 5 MB model still comes from Google's model storage | 6 |
 | 15 | Try the live session with real patients on a few phones (lighting, distance, older Android) and tune the camera check | checked with the engine tests and a simulated person; the browser pane used for checks has no camera | 6 |
+| 16 | Alert rules and their thresholds are read-only in the app (changed in `backend/app/seed/library.py`); add a settings screen if physiotherapists must tune them | read-only list on the Alerts page (T7) | later |

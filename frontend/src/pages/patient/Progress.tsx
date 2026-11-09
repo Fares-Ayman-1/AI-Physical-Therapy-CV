@@ -4,9 +4,10 @@ import { ChevronRight, Dumbbell } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { Bar, BarChart, CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 
 import type { Progress as ProgressData, SessionItem } from '../../api/patient'
+import { chartColors } from '../../components/chartColors'
+import { AngleChart, SmallBars, TrendLine } from '../../components/charts'
 import { useMySessions, useProgress } from '../../api/patient'
 import { Icon } from '../../components/Icon'
 import { PrivacyNote } from '../../components/Notice'
@@ -21,19 +22,6 @@ import { painBand, useAngle } from './helpers'
 import './patient.css'
 
 type Range = 'recent' | 'all'
-
-function chartColors() {
-  const css = getComputedStyle(document.documentElement)
-  const read = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback
-  return {
-    rom: read('--chart-rom', '#2F5E9E'),
-    target: read('--chart-target', '#E9A25A'),
-    score: read('--chart-score', '#1B2B4A'),
-    pain: read('--chart-pain', '#B3261E'),
-    grid: read('--chart-grid', '#E3E8EF'),
-    muted: read('--color-muted', '#5A6577'),
-  }
-}
 
 export default function Progress() {
   const { t } = useTranslation()
@@ -152,18 +140,14 @@ function ProgressView({ data }: { data: ProgressData }) {
           ) : null}
           {/* The chart is a picture for sighted users; the table below carries the same numbers for everyone. */}
           <div className="pt-chart__plot" aria-hidden="true">
-            <ResponsiveContainer width="100%" height={220}>
-              <LineChart data={shown} margin={{ top: 12, bottom: 0, right: rtl ? 0 : 16, left: rtl ? 16 : 0 }}>
-                <CartesianGrid stroke={colors.grid} vertical={false} />
-                <XAxis dataKey="week_no" tickFormatter={weekLabel} reversed={rtl} tick={{ fill: colors.muted, fontSize: 12 }} axisLine={false} tickLine={false} />
-                <YAxis orientation={rtl ? 'right' : 'left'} domain={['dataMin - 10', 'dataMax + 10']} tickFormatter={(v: number) => angle(v)} tick={{ fill: colors.muted, fontSize: 12 }} axisLine={false} tickLine={false} width={48} />
-                <Tooltip formatter={(v) => angle(Number(v))} labelFormatter={(n) => weekLabel(Number(n))} />
-                {exercise.target_angle !== null ? (
-                  <ReferenceLine y={exercise.target_angle} stroke={colors.target} strokeDasharray="6 6" strokeWidth={2} ifOverflow="extendDomain" />
-                ) : null}
-                <Line type="monotone" dataKey="best_angle" stroke={colors.rom} strokeWidth={3} dot={{ r: 4, fill: colors.rom }} connectNulls isAnimationActive={false} />
-              </LineChart>
-            </ResponsiveContainer>
+            <AngleChart
+              points={shown.map((w) => ({ x: w.week_no, y: w.best_angle }))}
+              target={exercise.target_angle}
+              rtl={rtl}
+              colors={colors}
+              xLabel={weekLabel}
+              yLabel={(v) => angle(v)}
+            />
           </div>
           <table className="sr-only">
             <caption>{t('patient.progress.angleTitle', { exercise: exercise.name })}</caption>
@@ -184,13 +168,7 @@ function ProgressView({ data }: { data: ProgressData }) {
           <h2 id="acc-title">{t('patient.progress.accuracy')}</h2>
           <p className="pt-chart__big">{scorePoints.length ? formatPercent(scorePoints.at(-1)!.avg_score!, lang) : '–'}</p>
           <div className="pt-chart__plot" aria-hidden="true">
-            <ResponsiveContainer width="100%" height={90}>
-              <LineChart data={scorePoints} margin={{ top: 6, right: 8, bottom: 0, left: 8 }}>
-                <XAxis dataKey="week_no" hide reversed={rtl} />
-                <YAxis hide domain={[0, 100]} />
-                <Line type="monotone" dataKey="avg_score" stroke={colors.score} strokeWidth={2.5} dot={false} isAnimationActive={false} />
-              </LineChart>
-            </ResponsiveContainer>
+            <TrendLine points={scorePoints.map((w) => ({ x: w.week_no, y: w.avg_score }))} domain={[0, 100]} color={colors.score} rtl={rtl} />
           </div>
         </section>
         <section className="pt-chart card" aria-labelledby="pain-title">
@@ -199,13 +177,7 @@ function ProgressView({ data }: { data: ProgressData }) {
             {painPoints.length ? formatNumber(painPoints.at(-1)!.avg_pain!, lang, { maximumFractionDigits: 1 }) : '–'}
           </p>
           <div className="pt-chart__plot" aria-hidden="true">
-            <ResponsiveContainer width="100%" height={90}>
-              <BarChart data={painPoints} margin={{ top: 6, right: 8, bottom: 0, left: 8 }}>
-                <XAxis dataKey="week_no" hide reversed={rtl} />
-                <YAxis hide domain={[0, 10]} />
-                <Bar dataKey="avg_pain" fill={colors.pain} radius={[4, 4, 0, 0]} isAnimationActive={false} />
-              </BarChart>
-            </ResponsiveContainer>
+            <SmallBars points={painPoints.map((w) => ({ x: w.week_no, y: w.avg_pain }))} domain={[0, 10]} color={colors.pain} rtl={rtl} />
           </div>
           <p className="pt-muted pt-chart__note">{t('patient.progress.painScale')}</p>
         </section>

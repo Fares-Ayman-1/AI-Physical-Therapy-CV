@@ -128,6 +128,8 @@ export type SessionIn = {
 
 export type SessionReport = {
   id: string
+  patient_id: string
+  patient_name: string
   exercise_id: string
   exercise_code: string
   exercise_name: string
