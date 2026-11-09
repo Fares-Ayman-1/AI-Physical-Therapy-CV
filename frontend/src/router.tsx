@@ -5,6 +5,7 @@ import { RequireRole } from './auth/RequireRole'
 import { LangLayout, RootRedirect } from './layouts/LangLayout'
 import { PatientLayout } from './layouts/PatientLayout'
 import { TherapistLayout } from './layouts/TherapistLayout'
+import { Landing } from './pages/landing/Landing'
 import { Placeholder, SignOutButton } from './pages/Placeholder'
 import { AcceptInvitation } from './pages/shared/AcceptInvitation'
 import { ForgotPassword } from './pages/shared/ForgotPassword'
@@ -20,8 +21,7 @@ export const router = createBrowserRouter([
     path: '/:lang',
     element: <LangLayout />,
     children: [
-      // S1 landing page comes in a later step; until then the start page is sign-in.
-      { index: true, element: <Navigate to="sign-in" replace /> },
+      { index: true, element: <Landing /> },
       { path: 'sign-in', element: <SignIn /> },
       { path: 'sign-up', element: <SignUp /> },
       // the paths below are the links in the e-mails (backend/app/services/auth_service.py, link_url)

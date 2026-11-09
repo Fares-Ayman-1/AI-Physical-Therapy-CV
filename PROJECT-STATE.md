@@ -14,16 +14,21 @@
   right-to-left, per-language messages with Arabic plurals, login handling (token in memory, restored
   from the refresh cookie, renewed once on 401), shared components, S2 sign-in, the patient and
   physiotherapist frames.
-- **Last session:** Phase 5, step 2 (account pages):
-  - S3 physiotherapist sign-up and the e-mail confirmation page (`/verify-email`);
-  - S4 accept invitation (the patient is signed in and sent to the welcome page);
-  - S5 forgot password and S6 reset password (signs this browser out, ends at sign-in);
-  - e-mail link tokens leave the address bar at once and are kept in the page's history state;
-  - backend fix: a correct sign-in by an unconfirmed physiotherapist sends a fresh confirmation link
-    (at most one every 5 minutes), so an expired link is no longer a dead end;
-  - 64 backend tests, 23 frontend tests.
-- **Next step:** Phase 5, step 3: S1 landing page with the 3D hero, then the patient pages P1–P9 with the
-  live session, then the therapist pages T1–T7.
+- **Phase 5, step 2 (account pages, committed 2026-11-09):** S3 sign-up and e-mail confirmation, S4 accept
+  invitation, S5/S6 forgot and reset password; a correct sign-in by an unconfirmed physiotherapist sends a
+  fresh confirmation link.
+- **Last session:** Phase 5, step 3 (S1 landing page, the start page at `/en` and `/ar`):
+  - hero with a demo session on a phone screen: a still picture first, then, on capable devices, an
+    interactive 3D skeleton doing a seated knee extension (drag to turn it; it leans toward the mouse);
+  - the 3D scene is plain three.js in its own file (135 KB gzipped), loaded after the first paint and
+    drawn only while on screen; reduced motion, no WebGL or data saver keep the still picture; phones and
+    low-end devices get a lighter version;
+  - the numbers and the coaching message are HTML over the scene; the demo follows the real knee rules
+    (target 110°, two short repetitions get "Straighten your knee fully");
+  - how it works, the two portals, privacy, footer; English and Arabic, phones down to 292px;
+  - 64 backend tests, 28 frontend tests.
+- **Next step:** Phase 5, step 4: the patient pages P1–P9 with the live session (MediaPipe in the
+  browser), then step 5: the therapist pages T1–T7.
 
 ## Phases
 
@@ -34,7 +39,7 @@
 | 2 | Project setup | approved 2026-11-07 |
 | 3 | Models and migrations | approved 2026-11-07 |
 | 4 | API and auth | approved 2026-11-07 |
-| 5 | Frontend | in progress (steps 1–2 of 5: app shell, account pages) |
+| 5 | Frontend | in progress (steps 1–3 of 5: app shell, account pages, landing page) |
 | 6 | Production hardening | |
 | 7 | Deployment | |
 | 8 | Launch checks | |

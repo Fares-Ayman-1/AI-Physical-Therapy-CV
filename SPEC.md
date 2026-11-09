@@ -237,7 +237,7 @@ and paginated lists (`limit`, `offset`, `total`). OpenAPI docs are at `/api/v1/d
 |-------------|------------------------------------------------------------|
 | Backend | Python 3.13, FastAPI, SQLAlchemy 2.0, Alembic, pydantic-settings, argon2-cffi, PyJWT, slowapi, APScheduler |
 | Database | PostgreSQL 16 (local through Docker Compose) |
-| Frontend | React + Vite + TypeScript, React Router, TanStack Query, i18next (English / Arabic, RTL), Recharts, `@mediapipe/tasks-vision`, Web Speech API |
+| Frontend | React + Vite + TypeScript, React Router, TanStack Query, i18next (English / Arabic, RTL), Recharts, `@mediapipe/tasks-vision`, Web Speech API, three.js (landing-page hero only, loaded on its own), lucide-react icons |
 | Styling | CSS variables from `design/tokens/tokens.css`; the fonts Plus Jakarta Sans and IBM Plex Sans Arabic |
 | Tests | pytest with a real PostgreSQL test database; vitest for the frontend and the ported live-session engine |
 | Serving | FastAPI serves the built frontend (`frontend/dist`) and the API from one domain |

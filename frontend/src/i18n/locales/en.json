@@ -163,5 +163,115 @@
     "invalidTitle": "This reset link does not work",
     "invalidBody": "It may be used already, or more than 1 hour old. Ask for a new link.",
     "requestNew": "Send me a new link"
+  },
+  "landing": {
+    "pageTitle": "Home rehab, coached by your camera",
+    "nav": {
+      "how": "How it works",
+      "patients": "For patients",
+      "therapists": "For physiotherapists",
+      "privacy": "Privacy"
+    },
+    "signIn": "Sign in",
+    "openApp": "Open the app",
+    "hero": {
+      "pill": "Home rehab, coached by your camera",
+      "title": "Your phone camera becomes your home exercise coach",
+      "lead": "It watches each exercise, counts every repetition, corrects your form out loud in Arabic or English, and sends the numbers to your physiotherapist.",
+      "how": "How it works",
+      "note": "Runs in the browser of your phone or laptop. No sensors or straps needed."
+    },
+    "demo": {
+      "label": "Demo of an exercise session: a seated knee extension, with the knee angle, the repetition count and one coaching message at a time.",
+      "exercise": "Knee extension",
+      "voice": "Voice on",
+      "reps": "Repetitions",
+      "angle": "Knee",
+      "target": "Target {{angle}}",
+      "fix": "Straighten your knee fully.",
+      "good": "Good repetition",
+      "privacy": "The video stays on this phone."
+    },
+    "how": {
+      "pill": "Step by step",
+      "title": "How it works",
+      "intro": "No sensors, no straps, no special equipment. It runs in the browser of your phone or laptop.",
+      "watches": {
+        "title": "Watches",
+        "body": "Finds your joints in the camera picture, on your own device."
+      },
+      "counts": {
+        "title": "Counts",
+        "body": "Counts every repetition and checks it reaches the angle your physiotherapist set."
+      },
+      "corrects": {
+        "title": "Corrects",
+        "body": "Speaks up when your form slips, one clear tip at a time, in Arabic or English."
+      },
+      "reports": {
+        "title": "Reports",
+        "body": "Sends the numbers, never the video, to your physiotherapist."
+      }
+    },
+    "portals": {
+      "pill": "Two portals",
+      "title": "Built for patients at home and their physiotherapists",
+      "intro": "Support between clinic visits, when nobody else is watching.",
+      "patients": {
+        "chip": "Phone first",
+        "title": "For patients",
+        "intro": "A calm companion for your daily exercises at home, with large text and spoken feedback.",
+        "plan": {
+          "label": "Today's plan:",
+          "text": "the exercises your physiotherapist set for this week."
+        },
+        "coaching": {
+          "label": "Live coaching:",
+          "text": "your angle, your repetitions and one clear tip at a time."
+        },
+        "pain": {
+          "label": "Pain check:",
+          "text": "a score from 0 to 10 after each exercise."
+        },
+        "progress": {
+          "label": "Your progress:",
+          "text": "your best angle, accuracy and pain over the weeks."
+        },
+        "foot": "You join with an invitation link from your physiotherapist."
+      },
+      "therapists": {
+        "chip": "Clinical portal",
+        "title": "For physiotherapists",
+        "intro": "See how each patient is doing between visits, with the numbers behind every session.",
+        "builder": {
+          "label": "Plan builder:",
+          "text": "exercises, sets, repetitions and target angle per week."
+        },
+        "dashboard": {
+          "label": "Monitoring dashboard:",
+          "text": "adherence, recent and missed sessions."
+        },
+        "history": {
+          "label": "Patient history:",
+          "text": "range of motion, accuracy and pain over the weeks."
+        },
+        "alerts": {
+          "label": "Alerts:",
+          "text": "high pain, missed sessions, a sudden drop or a patient getting worse."
+        },
+        "foot": "Create a physiotherapist account"
+      }
+    },
+    "privacy": {
+      "pill": "Privacy",
+      "quote": "Your video never leaves your device. Only numbers are sent: angles, repetitions, mistakes and the pain score.",
+      "noVideo": "No video is stored",
+      "onDevice": "It runs on your device",
+      "numbersOnly": "Only numbers are shared"
+    },
+    "footer": {
+      "tagline": "An assistant to your physiotherapist, not a replacement. It does not diagnose.",
+      "project": "DEPI graduation project · 2026"
+    }
   }
 }
