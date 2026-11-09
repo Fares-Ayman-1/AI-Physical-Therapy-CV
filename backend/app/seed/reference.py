@@ -22,7 +22,8 @@ def seed_reference(db: Session) -> dict:
         _upsert(db, Exercise, [{"code": ex["code"], "camera_view": ex["camera_view"],
                                 "measured_joint": ex["measured_joint"],
                                 "default_target_angle": ex["default_target_angle"], "rules": rules,
-                                "is_active": ex["is_active"]}], ["code"])
+                                "rules_version": ex.get("rules_version", 1), "is_active": ex["is_active"]}],
+                ["code"])
         exercise_id = db.scalar(select(Exercise.id).where(Exercise.code == ex["code"]))
         _upsert(db, ExerciseTranslation, [{"exercise_id": exercise_id, "lang": lang, **texts}
                                           for lang, texts in ex["texts"].items()], ["exercise_id", "lang"])

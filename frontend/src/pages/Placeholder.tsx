@@ -2,12 +2,7 @@
 // Removed when the last page is built.
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router-dom'
 
-import { useAuth } from '../auth/context'
-import { Button } from '../components/Button'
-import { localeHref } from '../i18n/href'
-import { useLang } from '../i18n/useLang'
 import { usePageTitle } from '../usePageTitle'
 
 export function Placeholder({ titleKey, children }: { titleKey: string; children?: ReactNode }) {
@@ -19,24 +14,5 @@ export function Placeholder({ titleKey, children }: { titleKey: string; children
       <p>{t('pages.comingNext')}</p>
       {children}
     </section>
-  )
-}
-
-/** Patients sign out from Settings (P9); until P9 is built, the stand-in page carries the button. */
-export function SignOutButton() {
-  const { t } = useTranslation()
-  const { signOut } = useAuth()
-  const navigate = useNavigate()
-  const lang = useLang()
-  return (
-    <Button
-      variant="secondary"
-      onClick={async () => {
-        await signOut()
-        navigate(localeHref('/sign-in', lang), { replace: true })
-      }}
-    >
-      {t('nav.signOut')}
-    </Button>
   )
 }

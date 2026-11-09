@@ -6,7 +6,15 @@ import { LangLayout, RootRedirect } from './layouts/LangLayout'
 import { PatientLayout } from './layouts/PatientLayout'
 import { TherapistLayout } from './layouts/TherapistLayout'
 import { Landing } from './pages/landing/Landing'
-import { Placeholder, SignOutButton } from './pages/Placeholder'
+import { LazyExerciseSession, LazyProgress } from './pages/lazyPages'
+import { ExerciseGuide } from './pages/patient/ExerciseGuide'
+import { PainCheck } from './pages/patient/PainCheck'
+import { PatientArea } from './pages/patient/PatientArea'
+import { SessionSummary } from './pages/patient/SessionSummary'
+import { Settings } from './pages/patient/Settings'
+import { Today } from './pages/patient/Today'
+import { Welcome } from './pages/patient/Welcome'
+import { Placeholder } from './pages/Placeholder'
 import { AcceptInvitation } from './pages/shared/AcceptInvitation'
 import { ForgotPassword } from './pages/shared/ForgotPassword'
 import { NotFound } from './pages/shared/NotFound'
@@ -33,20 +41,23 @@ export const router = createBrowserRouter([
         path: 'patient',
         element: <RequireRole role="patient" />,
         children: [
-          { path: 'welcome', element: <Placeholder titleKey="pages.welcome" /> },
           {
-            element: <PatientLayout />,
+            element: <PatientArea />,
             children: [
-              { index: true, element: <Navigate to="today" replace /> },
-              { path: 'today', element: <Placeholder titleKey="pages.today" /> },
-              { path: 'progress', element: <Placeholder titleKey="pages.progress" /> },
+              { path: 'welcome', element: <Welcome /> },
+              // the exercise flow has its own top bars, without the tabs
+              { path: 'exercise/:rowId', element: <ExerciseGuide /> },
+              { path: 'exercise/:rowId/session', element: <LazyExerciseSession /> },
+              { path: 'session/:sessionId/pain', element: <PainCheck /> },
+              { path: 'session/:sessionId', element: <SessionSummary /> },
               {
-                path: 'settings',
-                element: (
-                  <Placeholder titleKey="pages.settings">
-                    <SignOutButton />
-                  </Placeholder>
-                ),
+                element: <PatientLayout />,
+                children: [
+                  { index: true, element: <Navigate to="today" replace /> },
+                  { path: 'today', element: <Today /> },
+                  { path: 'progress', element: <LazyProgress /> },
+                  { path: 'settings', element: <Settings /> },
+                ],
               },
             ],
           },

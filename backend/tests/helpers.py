@@ -59,7 +59,7 @@ def active_plan(client, db, t: dict, p: dict, codes=("knee_extension",), weeks: 
     """A published plan for patient p with the given exercises in every week."""
     start = start or dt.date.today()
     rows = [{"week_no": w, "exercise_id": exercise_id(db, c), "side": "right", "sets": 2, "reps": 10,
-             "target_angle": 110 if c == "knee_extension" else None, "days_per_week": 5, "sort_order": i + 1}
+             "target_angle": 170 if c == "knee_extension" else None, "days_per_week": 5, "sort_order": i + 1}
             for w in range(1, weeks + 1) for i, c in enumerate(codes)]
     r = client.post(f"/api/v1/patients/{p['id']}/plans", headers=t["headers"],
                     json={"start_date": start.isoformat(), "weeks": weeks, "rows": rows})
@@ -72,9 +72,10 @@ def active_plan(client, db, t: dict, p: dict, codes=("knee_extension",), weeks: 
 def session_body(plan: dict, week: int = 1, code: str = "knee_extension", peaks=None, wrong=(), score: float = 85,
                  started: dt.datetime | None = None, mistake: str = "incomplete_rom") -> dict:
     row = next(r for r in plan["rows"] if r["week_no"] == week and r["exercise_code"] == code)
-    peaks = peaks or [100 + i % 5 for i in range(20)]
+    peaks = peaks or [160 + i % 5 for i in range(20)]
     started = started or dt.datetime.now(dt.UTC) - dt.timedelta(minutes=12)
-    reps = [{"set_no": i // 10 + 1, "rep_no": i % 10 + 1, "start_angle": 2, "peak_angle": peak, "duration_ms": 2400,
+    rest = 90 if code == "knee_extension" else 2  # the inner knee angle with the lower leg hanging
+    reps = [{"set_no": i // 10 + 1, "rep_no": i % 10 + 1, "start_angle": rest, "peak_angle": peak, "duration_ms": 2400,
              "is_correct": i not in wrong, "mistakes": [mistake] if i in wrong else []}
             for i, peak in enumerate(peaks)]
     return {"client_id": str(uuid.uuid4()), "plan_exercise_id": row["id"], "started_at": started.isoformat(),

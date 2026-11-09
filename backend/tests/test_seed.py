@@ -51,10 +51,10 @@ def test_dev_sample_data_matches_the_designs(db):
     q = lambda sql: db.execute(text(sql)).all()  # noqa: E731
     assert q("select count(*) from rep_results")[0][0] == 400
     assert q("select count(*) from rep_errors")[0][0] == 91
-    # the proposal's example session: 20 reps, 17 correct, best 105° of 110°, 89%, pain 3
+    # the proposal's example session: 20 reps, 17 correct, best 165° of 170°, 89%, pain 3
     report = q("select reps_total, reps_correct, best_angle, target_angle, score, pain from v_sessions "
                "where exercise_code = 'knee_extension' and started_at::date = '2026-10-28'")
-    assert report == [(20, 17, Decimal("105.0"), Decimal("110.0"), Decimal("89.00"), 3)]
+    assert report == [(20, 17, Decimal("165.0"), Decimal("170.0"), Decimal("89.00"), 3)]
     alerts = q("select patient_name, rule_code from v_open_alerts order by patient_name")
     assert alerts == [("Laila Mostafa", "missed_sessions"), ("Mariam Fathy", "performance_drop"),
                       ("Omar Said", "high_pain"), ("Youssef Kamal", "getting_worse")]

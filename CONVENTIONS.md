@@ -40,6 +40,11 @@ cd frontend && npm install && npm run dev                 # app: http://localhos
 Tests: `cd backend && .venv/Scripts/pytest` (rebuilds the test database from the migrations), then
 `cd frontend && npm test`.
 
+Without a camera: in development, add `?simulate` to a session page
+(`/en/patient/exercise/<plan row id>/session?simulate`). A made-up person then does the exercise through the
+real engine, so the live screens, the rest between sets, saving, the pain check and the summary can be tried.
+It is not part of the production build.
+
 The sample accounts (all fictional, development only) use the password `DEV_PASSWORD` in
 `backend/app/seed/dev.py`: physiotherapists `salma.adel@example.com` and `karim.nabil@example.com`, patients such
 as `ahmed.mahmoud@example.com`. In production only `scripts/seed_reference.py` runs (exercise library and alert

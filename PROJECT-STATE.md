@@ -17,18 +17,23 @@
 - **Phase 5, step 2 (account pages, committed 2026-11-09):** S3 sign-up and e-mail confirmation, S4 accept
   invitation, S5/S6 forgot and reset password; a correct sign-in by an unconfirmed physiotherapist sends a
   fresh confirmation link.
-- **Last session:** Phase 5, step 3 (S1 landing page, the start page at `/en` and `/ar`):
-  - hero with a demo session on a phone screen: a still picture first, then, on capable devices, an
-    interactive 3D skeleton doing a seated knee extension (drag to turn it; it leans toward the mouse);
-  - the 3D scene is plain three.js in its own file (135 KB gzipped), loaded after the first paint and
-    drawn only while on screen; reduced motion, no WebGL or data saver keep the still picture; phones and
-    low-end devices get a lighter version;
-  - the numbers and the coaching message are HTML over the scene; the demo follows the real knee rules
-    (target 110°, two short repetitions get "Straighten your knee fully");
-  - how it works, the two portals, privacy, footer; English and Arabic, phones down to 292px;
-  - 64 backend tests, 28 frontend tests.
-- **Next step:** Phase 5, step 4: the patient pages P1–P9 with the live session (MediaPipe in the
-  browser), then step 5: the therapist pages T1–T7.
+- **Phase 5, step 3 (landing page, committed 2026-11-09):** S1 with the interactive 3D demo in the hero
+  (plain three.js, own file, still-picture fallback).
+- **Decision (Fares, 2026-11-09):** knee extension keeps the seated exercise and uses the real inner
+  hip-knee-ankle angle: rest 90°, target 170°, a rep counts from 160° (rules version 2). Sample data,
+  tests and the landing demo moved to this scale (105 of 110 became 165 of 170).
+- **Last session:** Phase 5, step 4 (patient pages):
+  - the prototype engine ported to TypeScript (`frontend/src/live/engine`: angles, One-Euro filter, rep
+    counter, mistake rules, feedback, score, tracker) with the prototype's 6 tests plus a knee test;
+  - MediaPipe pose tracking in the browser (runtime served by the app, model from Google's storage),
+    camera, voice (Web Speech), skeleton overlay;
+  - P1 welcome and consent (required before any patient page), P2 Today, P3 guide, P4 camera check,
+    P5 live session with rest between sets, P6 pain check (stop message at 7+), P7 summary (both
+    languages), P8 progress charts, P9 settings (language, voice, speed, text size);
+  - finished sessions wait on the device until the server has them (sent once, by `client_id`);
+  - development-only `?simulate` person for trying the live screens without a camera;
+  - 64 backend tests, 35 frontend tests.
+- **Next step:** Phase 5, step 5: the therapist pages T1–T7.
 
 ## Phases
 
@@ -39,7 +44,7 @@
 | 2 | Project setup | approved 2026-11-07 |
 | 3 | Models and migrations | approved 2026-11-07 |
 | 4 | API and auth | approved 2026-11-07 |
-| 5 | Frontend | in progress (steps 1–3 of 5: app shell, account pages, landing page) |
+| 5 | Frontend | in progress (steps 1–4 of 5: app shell, account pages, landing page, patient pages) |
 | 6 | Production hardening | |
 | 7 | Deployment | |
 | 8 | Launch checks | |

@@ -17,10 +17,12 @@ TOO_FAST_TEXTS = (("Moving too fast", "Move more slowly."), ("حركة سريع�
 
 EXERCISES = [
     {
-        "code": "knee_extension", "camera_view": "side", "measured_joint": "knee", "default_target_angle": 110,
-        "is_active": True,
+        # The angle is the inner hip-knee-ankle angle the camera measures: about 90° with the lower leg hanging,
+        # 180° with the knee straight. Version 2: version 1 used 0° -> 110°, which a camera can never produce.
+        "code": "knee_extension", "camera_view": "side", "measured_joint": "knee", "default_target_angle": 170,
+        "is_active": True, "rules_version": 2,
         "rules": {"angle": {"points": ["hip", "knee", "ankle"], "label": "Knee"}, "direction": "increase",
-                  "rest_angle": 0, "enter_angle": 30, "exit_angle": 15, "target_angle": 110, "rom_tolerance": 10,
+                  "rest_angle": 90, "enter_angle": 115, "exit_angle": 100, "target_angle": 170, "rom_tolerance": 10,
                   "min_rep_seconds": 0.8, "required": ["hip", "knee", "ankle"]},
         "errors": [
             _err("incomplete_rom", "completeness", 10, {"type": "rom"},

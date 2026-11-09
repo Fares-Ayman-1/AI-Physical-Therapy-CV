@@ -50,12 +50,12 @@ PLANS = {"ahmed": (dt.date(2026, 10, 7), 8), "mariam": (dt.date(2026, 10, 20), 6
 PROGRESSION = "Raise target by 5° when accuracy ≥ 85% for 3 sessions"
 # (patient, exercise, side, sets, reps, target, days/week, rest, first week, last week, order)
 PLAN_ROWS = [
-    ("ahmed", "knee_extension", "right", 2, 10, 110, 5, 60, 1, 8, 1),
+    ("ahmed", "knee_extension", "right", 2, 10, 170, 5, 60, 1, 8, 1),
     ("ahmed", "squat", "right", 2, 10, 100, 5, 60, 3, 8, 2),
     ("ahmed", "sit_to_stand", "both", 2, 8, None, 3, 60, 3, 8, 3),
     ("mariam", "shoulder_abduction", "left", 2, 10, 150, 5, 60, 1, 6, 1),
     ("omar", "sit_to_stand", "both", 2, 8, None, 5, 90, 1, 10, 1),
-    ("omar", "knee_extension", "right", 2, 10, 100, 5, 60, 1, 10, 2),
+    ("omar", "knee_extension", "right", 2, 10, 160, 5, 60, 1, 10, 2),
     ("youssef", "elbow_flexion", "right", 2, 10, 50, 5, 60, 1, 8, 1),
     ("laila", "shoulder_abduction", "right", 2, 8, 120, 4, 60, 1, 8, 1),
     ("hana", "sit_to_stand", "both", 2, 8, None, 3, 60, 1, 6, 1),
@@ -63,14 +63,15 @@ PLAN_ROWS = [
 ]
 # (key, patient, exercise, started in design time, minutes, reps, correct, best angle, score, pain)
 SESSIONS = [
-    # Ahmed, knee extension: best angle 87° in week 1 -> 105° in week 4 (target 110°)
-    ("a1", "ahmed", "knee_extension", "2026-10-08 18:05", 9, 20, 13, 87, 72, 4),
-    ("a2", "ahmed", "knee_extension", "2026-10-11 18:10", 9, 20, 14, 86, 74, 4),
-    ("a3", "ahmed", "knee_extension", "2026-10-15 08:30", 10, 20, 15, 93, 78, 3),
-    ("a4", "ahmed", "knee_extension", "2026-10-18 08:35", 10, 20, 15, 96, 80, 3),
-    ("a5", "ahmed", "knee_extension", "2026-10-22 08:40", 10, 20, 16, 99, 83, 3),
-    ("a6", "ahmed", "knee_extension", "2026-10-26 08:45", 10, 20, 16, 103, 86, 2),
-    ("report", "ahmed", "knee_extension", "2026-10-28 08:42", 10, 20, 17, 105, 89, 3),  # the proposal's report
+    # Ahmed, knee extension (inner knee angle, 90° hanging, 180° straight): best 147° in week 1 -> 165° in
+    # week 4 (target 170°)
+    ("a1", "ahmed", "knee_extension", "2026-10-08 18:05", 9, 20, 13, 147, 72, 4),
+    ("a2", "ahmed", "knee_extension", "2026-10-11 18:10", 9, 20, 14, 146, 74, 4),
+    ("a3", "ahmed", "knee_extension", "2026-10-15 08:30", 10, 20, 15, 153, 78, 3),
+    ("a4", "ahmed", "knee_extension", "2026-10-18 08:35", 10, 20, 15, 156, 80, 3),
+    ("a5", "ahmed", "knee_extension", "2026-10-22 08:40", 10, 20, 16, 159, 83, 3),
+    ("a6", "ahmed", "knee_extension", "2026-10-26 08:45", 10, 20, 16, 163, 86, 2),
+    ("report", "ahmed", "knee_extension", "2026-10-28 08:42", 10, 20, 17, 165, 89, 3),  # the proposal's report
     ("a8", "ahmed", "squat", "2026-10-27 08:50", 9, 20, 16, 104, 84, 3),
     ("a9", "ahmed", "sit_to_stand", "2026-10-24 09:00", 6, 16, 15, None, 90, 2),
     ("h1", "hana", "sit_to_stand", "2026-10-28 08:10", 6, 16, 15, None, 93, 1),
@@ -91,14 +92,15 @@ SESSIONS = [
     # Nour Hassan (Dr. Karim Nabil's patient)
     ("n1", "nour", "shoulder_abduction", "2026-10-27 18:00", 8, 20, 18, 145, 90, 1),
 ]
-# The proposal's example session in full: reps 7 and 12 miss the target, rep 15 is too fast; best 105°.
-REPORT_PEAKS = [101, 102, 103, 104, 103, 104, 96, 105, 103, 104, 102, 98, 104, 103, 104, 103, 105, 104, 102, 103]
+# The proposal's example session in full: reps 7 and 12 miss the target (below 160°), rep 15 is too fast;
+# best 165°.
+REPORT_PEAKS = [161, 162, 163, 164, 163, 164, 156, 165, 163, 164, 162, 158, 164, 163, 164, 163, 165, 164, 162, 163]
 SUMMARY = {
-    "en": "Great work today! You completed all 20 reps and 17 were correct. Your knee reached 105°, very close to "
-          "your 110° target. Next time, straighten your knee fully at the top and move a bit more slowly. If your "
+    "en": "Great work today! You completed all 20 reps and 17 were correct. Your knee reached 165°, very close to "
+          "your 170° target. Next time, straighten your knee fully at the top and move a bit more slowly. If your "
           "pain goes up, tell your physiotherapist.",
-    "ar": "عمل رائع اليوم! أكملت التكرارات العشرين وكان 17 منها صحيحًا. وصلت ركبتك إلى 105°، قريبًا جدًا من هدفك "
-          "110°. في المرة القادمة افرد ركبتك بالكامل في الأعلى وتحرّك أبطأ قليلًا. إذا زاد الألم فأخبر أخصائي العلاج "
+    "ar": "عمل رائع اليوم! أكملت التكرارات العشرين وكان 17 منها صحيحًا. وصلت ركبتك إلى 165°، قريبًا جدًا من هدفك "
+          "170°. في المرة القادمة افرد ركبتك بالكامل في الأعلى وتحرّك أبطأ قليلًا. إذا زاد الألم فأخبر أخصائي العلاج "
           "الطبيعي.",
 }
 # (patient, rule, session key or None, message, created in design time, resolved in design time or None)
@@ -183,7 +185,8 @@ def seed_dev(db: Session, today: dt.date | None = None, reset: bool = False) -> 
         row = plan_rows[(patient, code, week)]
         s = ExerciseSession(client_id=uuid.uuid4(), plan_exercise_id=row.id, started_at=start,
                             ended_at=start + dt.timedelta(minutes=minutes), reps_total=reps, reps_correct=correct,
-                            best_angle=best, score=score, avg_fps=24 + len(sessions) % 5, rules_version=1,
+                            best_angle=best, score=score, avg_fps=24 + len(sessions) % 5,
+                            rules_version=exercises[code].rules_version,
                             received_at=start + dt.timedelta(minutes=minutes, seconds=5))
         s.pain_log = PainLog(pain=pain, note="Knee hurts when standing up." if pain >= 7 else None,
                              logged_at=start + dt.timedelta(minutes=minutes + 1))
@@ -204,7 +207,7 @@ def seed_dev(db: Session, today: dt.date | None = None, reset: bool = False) -> 
                      resolved_by=users["salma"].id if resolved else None,
                      resolution_note="Patient was travelling; plan continues." if resolved else None))
     db.add(TherapistNote(patient_id=users["ahmed"].id, author_id=users["salma"].id, session_id=report.id,
-                         body="Good progress. Watch for full extension at the top; keep the target at 110° this week.",
+                         body="Good progress. Watch for full extension at the top; keep the target at 170° this week.",
                          created_at=moment("2026-10-28 11:00")))
     db.commit()
     return {"users": len(users), "plans": len(plans), "plan_rows": len(plan_rows), "sessions": len(sessions)}
@@ -223,7 +226,7 @@ def _add_reps(session: ExerciseSession, ex: Exercise, reps_per_set: int, errors:
         if is_report:
             peak, wrong = REPORT_PEAKS[k - 1], k in (7, 12, 15)
             too_fast, duration = k == 15, 900 if k == 15 else 2300 + (k % 5) * 100
-            start = 2 + k % 3
+            start = rest + k % 3
         else:
             wrong_no = (k * 7) % total + 1      # 7 and the rep counts used here share no factor: a permutation
             wrong = (k * 7) % total < wrong_total

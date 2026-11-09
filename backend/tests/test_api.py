@@ -133,13 +133,13 @@ def test_saving_a_session_and_sending_it_again(client, db):
     t = therapist(db, client)
     p = patient(client, t)
     plan = active_plan(client, db, t, p)
-    peaks = [101, 102, 103, 104, 103, 104, 96, 105, 103, 104, 102, 98, 104, 103, 104, 103, 105, 104, 102, 103]
+    peaks = [161, 162, 163, 164, 163, 164, 156, 165, 163, 164, 162, 158, 164, 163, 164, 163, 165, 164, 162, 163]
     body = session_body(plan, peaks=peaks, wrong=(6, 11), score=89)
     r = client.post(f"{API}/sessions", headers=p["headers"], json=body)
     assert r.status_code == 201, r.json()
     s = r.json()
-    assert (s["reps_total"], s["reps_correct"], s["best_angle"], s["target_angle"]) == (20, 18, 105.0, 110.0)
-    assert s["reps"][6]["mistakes"] == ["Incomplete extension"] and s["reps"][0]["rom"] == 99.0
+    assert (s["reps_total"], s["reps_correct"], s["best_angle"], s["target_angle"]) == (20, 18, 165.0, 170.0)
+    assert s["reps"][6]["mistakes"] == ["Incomplete extension"] and s["reps"][0]["rom"] == 71.0
     assert s["mistakes"] == [{"code": "incomplete_rom", "label": "Incomplete extension",
                               "dimension": "completeness", "count": 2}]
     assert "18 correct" in s["summary"]["body"] and "Straighten your knee fully." in s["summary"]["body"]
@@ -229,7 +229,7 @@ def test_dashboard_progress_and_notes(client, db):
     mine = client.get(f"{API}/me/progress", headers=p["headers"]).json()
     theirs = client.get(f"{API}/patients/{p['id']}/progress", headers=t["headers"]).json()
     assert mine == theirs and mine["sessions_done"] == 1
-    assert mine["exercises"][0]["weeks"][0]["best_angle"] == 104.0
+    assert mine["exercises"][0]["weeks"][0]["best_angle"] == 164.0  # the default helper peaks go up to 164°
     listed = client.get(f"{API}/patients", headers=t["headers"]).json()["data"][0]
     assert (listed["status"], listed["recent_accuracy"], listed["recent_pain"]) == ("on_track", 89.0, 3.0)
     note = client.post(f"{API}/patients/{p['id']}/notes", headers=t["headers"],

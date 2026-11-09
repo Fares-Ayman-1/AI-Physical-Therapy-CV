@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest'
 
-import { demoAt, LOOP_SECONDS, REPS, START_SECONDS, STILL, TARGET, TOLERANCE } from './kneeDemo'
+import { demoAt, LOOP_SECONDS, REPS, REST_ANGLE, START_SECONDS, STILL, TARGET, TOLERANCE } from './kneeDemo'
 
 const frames = Array.from({ length: Math.ceil(LOOP_SECONDS * 60) }, (_, i) => demoAt(i / 60))
 
 describe('landing demo session', () => {
-  it('keeps the knee between rest and a little above the target', () => {
+  it('keeps the knee between hanging and straight, never past 180 degrees', () => {
     for (const f of frames) {
-      expect(f.angle).toBeGreaterThanOrEqual(0)
-      expect(f.angle).toBeLessThanOrEqual(TARGET + 5)
+      expect(f.angle).toBeGreaterThanOrEqual(REST_ANGLE)
+      expect(f.angle).toBeLessThanOrEqual(Math.min(180, TARGET + 5))
     }
   })
 

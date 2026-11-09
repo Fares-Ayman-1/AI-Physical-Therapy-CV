@@ -288,6 +288,7 @@ current plan, sessions → **Session report** (T5) with every repetition → **D
 | Physiotherapist | Dr. Salma Adel, PT — 12 active patients, 4 open alerts |
 | Main patient | Ahmed Mahmoud, 34 — right knee, ACL reconstruction, week 4 of 8. Plan: knee extension 2×10 target 110° (5 days/week), mini squat 2×10 knee 100°, sit-to-stand 2×8 (3 days/week) |
 | Session report | the proposal's example: knee extension, 10 min, 20 reps (17 correct), best 105° of 110°, accuracy 89%, incomplete extension ×2, too fast ×1, pain 3/10 |
+| Note (web build) | the mockups' knee numbers (105° of 110°) follow an angle scale a camera cannot produce. The app measures the inner hip-knee-ankle angle (90° with the lower leg hanging, 180° straight): the same session reads **165° of 170°**. Everything else on the mockups stays |
 | Other patients | Mariam Fathy (left frozen shoulder, week 2, performance drop) · Omar Said (knee replacement, week 8, high pain 7 and 8) · Youssef Kamal (right elbow after fracture, week 6, getting worse) · Laila Mostafa (rotator cuff repair, week 3, missed sessions) · Hana Ibrahim (right ankle sprain, week 5, on track) |
 | Exercises | the prototype's squat, shoulder abduction and elbow flexion, the two planned ones (forward arm raise, sit-to-stand) and the proposal's knee extension |
 | Live messages | from `prototype/exercises/*.json`, e.g. "Go a little deeper." / "انزل أعمق قليلًا." |

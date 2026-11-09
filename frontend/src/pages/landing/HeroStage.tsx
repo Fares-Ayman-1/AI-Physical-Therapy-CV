@@ -10,7 +10,10 @@ import { formatNumber } from '../../i18n/format'
 import { useLang } from '../../i18n/useLang'
 import type { Tier } from './Hero3D'
 import type { DemoFrame, Feedback } from './kneeDemo'
-import { REPS, shinTurn, STILL, TARGET } from './kneeDemo'
+import { REPS, REST_ANGLE, shinTurn, STILL, TARGET } from './kneeDemo'
+
+/** Share of the way from hanging (90°) to straight (180°). */
+const along = (angle: number) => Math.max(0, Math.min(1, (angle - REST_ANGLE) / (180 - REST_ANGLE)))
 
 const Hero3D = lazy(() => import('./Hero3D'))
 
@@ -69,7 +72,7 @@ export function HeroStage() {
   const writeAngle = useCallback(
     (angle: number) => {
       if (angleText.current) angleText.current.textContent = t('units.degrees', { value: formatNumber(Math.round(angle), lang) })
-      if (angleBar.current) angleBar.current.style.transform = `scaleX(${Math.min(1, angle / (TARGET + 10))})`
+      if (angleBar.current) angleBar.current.style.transform = `scaleX(${along(angle)})`
     },
     [t, lang],
   )
@@ -161,7 +164,7 @@ export function HeroStage() {
             </span>
             <span className="hero-angle__track">
               <span className="hero-angle__fill" ref={angleBar} />
-              <span className="hero-angle__mark" style={{ insetInlineStart: `${(TARGET / (TARGET + 10)) * 100}%` }} />
+              <span className="hero-angle__mark" style={{ insetInlineStart: `${along(TARGET) * 100}%` }} />
             </span>
           </div>
           <p className={`hero-feedback hero-feedback--${feedback ?? 'none'}`}>

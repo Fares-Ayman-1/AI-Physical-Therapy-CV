@@ -18,3 +18,5 @@ before launch (Phase 8).
 | 11 | Patient list: about 6 database queries per patient; fold them into a few grouped queries | fine for a dozen patients, slow for hundreds | 6 |
 | 12 | Content-Security-Policy header (allow MediaPipe's model and WebAssembly files, Google Fonts) | other security headers are on; CSP needs the final frontend | 6 |
 | 13 | Rate limits are counted in memory; move the counters to Redis when more than one server runs | one server for now | 7 |
+| 14 | Serve the pose model file from our own domain (set `VITE_POSE_MODEL_URL`) | the WebAssembly runtime is already ours; the 5 MB model still comes from Google's model storage | 6 |
+| 15 | Try the live session with real patients on a few phones (lighting, distance, older Android) and tune the camera check | checked with the engine tests and a simulated person; the browser pane used for checks has no camera | 6 |
