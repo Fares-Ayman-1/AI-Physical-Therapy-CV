@@ -7,7 +7,7 @@ before launch (Phase 8).
 |----|------------------------------------------------|------------------------------------------|-------|
 | 1 | Choose an e-mail provider and send real invitation, reset and confirmation e-mails | in development, e-mails are printed in the server log | 7 |
 | 2 | A physiotherapist reviews every threshold, feedback message, the pain rule and the five alert rules | all of them are examples today | before any real patient |
-| 3 | Write the consent and privacy notice text (Egypt Law 151/2020) and have it checked | placeholder wording on P1 and P9 | 6 |
+| 3 | Write the consent, terms and privacy notice text (Egypt Law 151/2020), have it checked, and publish it on a page that sign-up (S3) links to | placeholder wording on P1 and P9; S3's "I agree to the terms and the privacy notice" has no link yet | 6 |
 | 4 | Real logo and final product name | placeholder brand mark | 5 |
 | 5 | Demo videos and exercise illustrations | placeholders in the exercise guide | 5 |
 | 6 | Check the Arabic text with native speakers | first-draft Arabic | 5 |

@@ -54,7 +54,9 @@
     "heroPill": "DEPI graduation project · 2026",
     "heroTitle": "A camera that coaches home rehab exercises",
     "heroBody": "It follows your joints, measures the angle and counts your repetitions, using the plan from your physiotherapist.",
-    "heroTarget": "Target: {{angle}}"
+    "heroTarget": "Target: {{angle}}",
+    "passwordChanged": "Your password is changed. Please sign in.",
+    "emailConfirmed": "Your e-mail is confirmed. You can sign in now."
   },
   "privacy": {
     "short": "Your video never leaves your device.",
@@ -64,11 +66,18 @@
     "generic": "Something went wrong. Please try again.",
     "network_error": "We cannot reach the server. Check your connection and try again.",
     "invalid_credentials": "The e-mail or the password is not correct.",
-    "email_not_verified": "Please confirm your e-mail address first. We sent you a link.",
+    "email_not_verified": "Please confirm your e-mail address first. We have sent you a link: check your inbox.",
     "rate_limited": "Too many attempts. Please wait a minute and try again.",
     "required": "Please fill in this field.",
     "invalidEmail": "Please enter a valid e-mail address, like name@example.com.",
-    "sessionEnded": "Your session has ended. Please sign in again."
+    "sessionEnded": "Your session has ended. Please sign in again.",
+    "passwordTooShort": "The password must have at least 8 characters.",
+    "passwordTooLong": "The password must have at most 128 characters.",
+    "passwordsDiffer": "The passwords do not match.",
+    "weak_password": "This password is too common. Please choose another one.",
+    "terms_not_accepted": "Please accept the terms and the privacy notice.",
+    "invalid_link": "This link is not valid or has expired. Please ask for a new one.",
+    "validation_error": "Please check the form and try again."
   },
   "notFound": {
     "pageTitle": "Page not found",
@@ -88,5 +97,71 @@
     "patients": "Patients",
     "alerts": "Alerts",
     "comingNext": "This page is built in the next step."
+  },
+  "common": {
+    "backToSignIn": "Back to sign in",
+    "passwordHint": "At least 8 characters"
+  },
+  "signUp": {
+    "pageTitle": "Create an account",
+    "title": "Create your physiotherapist account",
+    "intro": "Patients cannot sign up here: their physiotherapist invites them.",
+    "fullName": "Full name",
+    "email": "Work e-mail",
+    "password": "Password",
+    "language": "Preferred language",
+    "terms": "I agree to the terms and the privacy notice",
+    "submit": "Create account",
+    "submitting": "Creating your account…",
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in",
+    "emailNote": "We will send you an e-mail to confirm your address.",
+    "sentTitle": "Check your e-mail",
+    "sentBody": "We sent a message to <email>{{email}}</email>. Open the link in it to confirm your address. It works once and expires in 24 hours.",
+    "sentHelp": "Nothing arrived? Look in the spam folder. Signing in with your e-mail and password also sends a new link."
+  },
+  "verifyEmail": {
+    "pageTitle": "Confirm your e-mail",
+    "checking": "Confirming your e-mail…",
+    "doneTitle": "Your e-mail is confirmed",
+    "doneBody": "You can sign in now and start adding your patients.",
+    "failedTitle": "This link does not work",
+    "failedBody": "It may be used already, or more than 24 hours old. Sign in with your e-mail and password and we will send you a new link.",
+    "signIn": "Go to sign in"
+  },
+  "invite": {
+    "pageTitle": "Create your password",
+    "checking": "Opening your invitation…",
+    "invitedBy": "<name>{{name}}</name> invited you to follow your rehab plan here.",
+    "title": "Create your password",
+    "intro": "You will use it to open your daily exercises.",
+    "email": "E-mail",
+    "newPassword": "New password",
+    "repeatPassword": "Repeat password",
+    "submit": "Create password and continue",
+    "submitting": "Creating your account…",
+    "expires": "This link works once. It expires on {{date}}.",
+    "invalidTitle": "This invitation link does not work",
+    "invalidBody": "It may be used already or expired. Ask your physiotherapist to send you a new invitation. If you already created a password, sign in."
+  },
+  "forgot": {
+    "pageTitle": "Forgot password",
+    "title": "Forgot your password?",
+    "intro": "Enter your e-mail and we will send you a link to choose a new one.",
+    "email": "E-mail",
+    "submit": "Send reset link",
+    "sent": "If an account exists for this e-mail, we have sent a link. It works once and expires in 1 hour."
+  },
+  "reset": {
+    "pageTitle": "Choose a new password",
+    "title": "Choose a new password",
+    "intro": "Choose one you do not use for other accounts.",
+    "newPassword": "New password",
+    "repeatPassword": "Repeat password",
+    "submit": "Save new password",
+    "signOutNote": "For your safety you will be signed out on your other devices.",
+    "invalidTitle": "This reset link does not work",
+    "invalidBody": "It may be used already, or more than 1 hour old. Ask for a new link.",
+    "requestNew": "Send me a new link"
   }
 }

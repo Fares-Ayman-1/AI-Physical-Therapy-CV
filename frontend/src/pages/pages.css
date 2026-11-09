@@ -14,6 +14,20 @@
   padding: var(--space-4) var(--gutter-mobile);
 }
 
+.simple-page__top .brand,
+.simple-page__top .brand__name {
+  min-inline-size: 0;
+}
+
+.simple-page__top .brand__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.simple-page__top .lang-switch {
+  flex-shrink: 0;
+}
+
 .simple-page__center {
   display: grid;
   flex: 1;

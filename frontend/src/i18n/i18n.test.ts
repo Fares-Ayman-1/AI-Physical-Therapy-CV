@@ -36,7 +36,10 @@ describe('message files', () => {
     const missing: string[] = []
     const literals: string[] = []
     for (const [file, code] of Object.entries(files)) {
-      for (const m of code.matchAll(/\bt\(\s*'([\w.]+)'/g)) if (!all.has(m[1])) missing.push(`${file}: ${m[1]}`)
+      for (const m of code.matchAll(/\bt\(\s*'([\w.]+)'|i18nKey="([\w.]+)"|Key: '([\w.]+)'/g)) {
+        const key = m[1] ?? m[2] ?? m[3]
+        if (!all.has(key)) missing.push(`${file}: ${key}`)
+      }
       // text between JSX tags, or a literal in a text attribute
       for (const m of code.matchAll(/>\s*([A-Za-z\u0600-\u06FF][^<>{}\n]*?)\s*<\/|\b(?:aria-label|placeholder|title|alt)="([^"]+)"/g))
         literals.push(`${file}: ${m[1] ?? m[2]}`)

@@ -14,16 +14,18 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
   loading?: boolean
   /** Render as a link to this path (already including the language prefix). */
   to?: string
+  /** History state for the linked page (with `to`). */
+  state?: unknown
   children: ReactNode
 }
 
-export function Button({ variant = 'primary', size = 'md', block = false, loading = false, to, className = '', children, ...rest }: Props) {
+export function Button({ variant = 'primary', size = 'md', block = false, loading = false, to, state, className = '', children, ...rest }: Props) {
   const classes = ['btn', `btn--${variant}`, size === 'lg' ? 'btn--lg' : '', block ? 'btn--block' : '', className]
     .filter(Boolean)
     .join(' ')
   if (to) {
     return (
-      <Link to={to} className={classes}>
+      <Link to={to} state={state} className={classes}>
         {children}
       </Link>
     )

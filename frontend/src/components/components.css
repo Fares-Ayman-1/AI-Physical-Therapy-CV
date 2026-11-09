@@ -314,6 +314,31 @@
   color: var(--color-muted);
 }
 
+/* Checkbox */
+.check {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.check__row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-block-size: var(--tap-min);
+  padding-block: var(--space-3);
+  cursor: pointer;
+}
+
+.check__input {
+  flex-shrink: 0;
+  inline-size: 20px;
+  block-size: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
 /* Segmented control (radio group) */
 .segmented {
   display: grid;
@@ -495,6 +520,19 @@
 .notice--error .notice__icon,
 .notice--error .notice__body {
   color: var(--color-error);
+}
+
+.notice--success {
+  border: 1px solid color-mix(in srgb, var(--color-good) 25%, transparent);
+  background: var(--color-good-bg);
+}
+
+.notice--success .notice__icon {
+  color: var(--color-good);
+}
+
+.notice--success .notice__body {
+  color: var(--color-ink);
 }
 
 .privacy {

@@ -97,10 +97,27 @@ def signup_therapist(db: Session, full_name: str, email: str, password: str, lan
     db.flush()
     raw = create_link(db, user, "email_verification", dt.timedelta(hours=settings.email_verification_hours))
     db.commit()
-    send_email(email, "AI Physical Therapy: confirm your e-mail",
-               f"Hello {full_name},\nconfirm your e-mail address to start using AI Physical Therapy:\n"
-               f"{link_url('verify-email', raw, language)}\nThe link works once and expires in "
+    _send_verification(user, raw)
+
+
+def _send_verification(user: User, raw: str) -> None:
+    send_email(user.email, "AI Physical Therapy: confirm your e-mail",
+               f"Hello {user.full_name},\nconfirm your e-mail address to start using AI Physical Therapy:\n"
+               f"{link_url('verify-email', raw, user.preferred_language)}\nThe link works once and expires in "
                f"{settings.email_verification_hours} hours.")
+
+
+def _resend_verification(db: Session, user: User) -> None:
+    """A correct password from an unconfirmed physiotherapist sends a fresh link, so an expired link is never a
+    dead end. At most one new link every 5 minutes."""
+    recent = db.scalar(select(AuthToken.id).where(
+        AuthToken.user_id == user.id, AuthToken.purpose == "email_verification", AuthToken.used_at.is_(None),
+        AuthToken.created_at > now() - dt.timedelta(minutes=5)).limit(1))
+    if recent is not None:
+        return
+    raw = create_link(db, user, "email_verification", dt.timedelta(hours=settings.email_verification_hours))
+    db.commit()
+    _send_verification(user, raw)
 
 
 def verify_email(db: Session, raw: str) -> None:
@@ -134,6 +151,7 @@ def login(db: Session, email: str, password: str, role: str | None) -> Login:
     if role and role != user.role:
         raise _bad_login()
     if user.role == "therapist" and user.email_verified_at is None:
+        _resend_verification(db, user)
         raise AppError(403, "email_not_verified", "Please confirm your e-mail address first. We sent you a link.")
     user.last_login_at = now()
     result, _ = _login(db, user)

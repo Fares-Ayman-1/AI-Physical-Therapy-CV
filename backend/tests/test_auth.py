@@ -1,7 +1,11 @@
 """Sign-up, e-mail check, login, refresh rotation, logout, password reset, invitations and access rules."""
+import datetime as dt
 import uuid
 
+from sqlalchemy import select, update
+
 from app.integrations.email_client import get_email_client
+from app.models import AuthToken, User
 from tests.helpers import PASSWORD, last_token, login, patient, therapist
 
 API = "/api/v1"
@@ -19,6 +23,32 @@ def test_therapist_signup_verify_and_login(client):
     headers = login(client, email.upper())  # e-mails are not case-sensitive
     me = client.get(f"{API}/me", headers=headers).json()
     assert (me["role"], me["preferred_language"], me["needs_consent"]) == ("therapist", "ar", False)
+
+
+def test_expired_confirmation_link_is_not_a_dead_end(client, db):
+    """Signing in with the right password sends a new link (at most one every 5 minutes)."""
+    email = f"{uuid.uuid4().hex[:8]}@clinic.example.com"
+    client.post(f"{API}/auth/therapist-signup", json={
+        "full_name": "Dr. Late", "email": email, "password": PASSWORD, "accept_terms": True})
+    old = last_token(email)
+    sent = len(get_email_client().sent)
+    client.post(f"{API}/auth/login", json={"email": email, "password": PASSWORD})
+    assert len(get_email_client().sent) == sent  # the first link is still fresh: nothing new
+
+    past = dt.datetime.now(dt.UTC) - dt.timedelta(days=2)
+    user_id = db.scalar(select(User.id).where(User.email == email))
+    db.execute(update(AuthToken).where(AuthToken.user_id == user_id)
+               .values(created_at=past - dt.timedelta(hours=1), expires_at=past))
+    r = client.post(f"{API}/auth/login", json={"email": email, "password": PASSWORD})
+    assert r.json()["error"]["code"] == "email_not_verified"
+    new = last_token(email)
+    assert new != old
+    assert client.post(f"{API}/auth/verify-email", json={"token": old}).status_code == 400
+    assert client.post(f"{API}/auth/verify-email", json={"token": new}).status_code == 200
+    # a wrong password never sends anything
+    sent = len(get_email_client().sent)
+    assert client.post(f"{API}/auth/login", json={"email": email, "password": "not-the-password"}).status_code == 401
+    assert len(get_email_client().sent) == sent
 
 
 def test_signup_does_not_reveal_existing_accounts(client, db):

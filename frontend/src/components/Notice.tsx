@@ -1,23 +1,28 @@
 import type { LucideIcon } from 'lucide-react'
-import { CircleAlert, Info, Lock } from 'lucide-react'
+import { CircleAlert, CircleCheck, Info, Lock } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { Icon } from './Icon'
 
+type Tone = 'info' | 'success' | 'error'
+
+const ICONS: Record<Tone, LucideIcon> = { info: Info, success: CircleCheck, error: CircleAlert }
+
 type Props = {
-  tone?: 'info' | 'error'
+  tone?: Tone
   title?: string
   children: ReactNode
   icon?: LucideIcon
-  /** role="alert" for errors that appear after an action. */
+  /** Announce it to screen readers when it appears after an action (errors interrupt, the rest waits). */
   live?: boolean
 }
 
 export function Notice({ tone = 'info', title, children, icon, live = false }: Props) {
+  const role = live ? (tone === 'error' ? 'alert' : 'status') : undefined
   return (
-    <div className={`notice notice--${tone}`} role={live ? 'alert' : undefined}>
-      <Icon icon={icon ?? (tone === 'error' ? CircleAlert : Info)} className="notice__icon" />
+    <div className={`notice notice--${tone}`} role={role}>
+      <Icon icon={icon ?? ICONS[tone]} className="notice__icon" />
       <div>
         {title ? <p className="notice__title">{title}</p> : null}
         <p className="notice__body">{children}</p>
