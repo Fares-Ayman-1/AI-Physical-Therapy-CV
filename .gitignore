@@ -16,6 +16,10 @@ prototype/reports/
 __pycache__/
 *.pyc
 .pytest_cache/
+.ipynb_checkpoints/
+
+# trained models, .onnx files and normalisation files: rebuilt from the notebooks
+models/artifacts/
 
 # not part of the project code
 docs/

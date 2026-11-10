@@ -1,0 +1,25 @@
+# Libraries for the model notebooks (Python 3.13). Install from the project root:
+#   python -m pip install -r models/requirements.txt
+# Versions are the ones the notebooks were set up with on 2026-11-10.
+
+numpy==2.2.6
+pandas==2.3.2
+scipy==1.16.1
+matplotlib==3.10.6
+scikit-learn==1.7.1
+lightgbm==4.7.0
+xgboost==3.4.1
+optuna==5.0.0
+shap==0.54.1
+
+# The default install is the CPU build. For an NVIDIA GPU, use the CUDA install line from the
+# selector on pytorch.org instead.
+torch==2.8.0
+
+onnx==1.19.0
+onnxruntime==1.22.1
+skl2onnx==1.20.0
+onnxmltools==1.16.0
+
+jupyterlab==4.5.5
+ipykernel==6.30.1
