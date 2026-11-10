@@ -3,7 +3,7 @@ A missing ENVIRONMENT means production: secure cookies, HSTS, no API docs, and a
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field, model_validator
+from pydantic import AliasChoices, Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
@@ -13,7 +13,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=BACKEND_DIR / ".env", extra="ignore")
 
     environment: Literal["development", "test", "staging", "production"] = "production"
-    database_url: str
+    database_url: str  # postgres:// and postgresql:// (as hosts give them) are read as psycopg 3 URLs
     app_url: str = "http://localhost:5173"
     # The built frontend (npm run build); served by FastAPI when it exists.
     frontend_dist: Path = BACKEND_DIR.parent / "frontend" / "dist"
@@ -28,8 +28,10 @@ class Settings(BaseSettings):
     password_reset_hours: int = 1
     email_verification_hours: int = 24
 
-    # Rate limits (per client IP), slowapi syntax. Behind a proxy, uvicorn must be started with --proxy-headers
-    # and --forwarded-allow-ips set to the proxy's address, or every visitor shares the proxy's IP.
+    # Rate limits (per client IP), slowapi syntax. Behind the host's proxy the client IP is the address that proxy
+    # adds to X-Forwarded-For: the entry `trusted_proxy_hops` from the right (1 on Railway). Entries further left
+    # are written by the client and can be faked, so they are never used. 0: the connection's own address.
+    trusted_proxy_hops: int = Field(0, ge=0, le=5)
     rate_limit_auth: str = "10/minute"
     rate_limit_default: str = "120/minute"
     rate_limit_new_patients: str = "30/hour"  # per physiotherapist
@@ -40,9 +42,15 @@ class Settings(BaseSettings):
     # first 5 characters of the password's SHA-1 hash leave the server). Off in tests.
     breached_password_check: bool = True
 
-    # E-mail: "console" prints messages to the log (development and tests only); "smtp" sends them.
-    email_backend: Literal["console", "smtp"] = "console"
+    # E-mail: "console" prints messages to the log (development and tests only); "smtp" sends them through an SMTP
+    # server; "gmail" through the Gmail API over HTTPS (hosts that block SMTP, like Railway's Hobby plan).
+    email_backend: Literal["console", "smtp", "gmail"] = "console"
     email_from: str = "AI Physical Therapy <no-reply@localhost>"
+    # Gmail API: an OAuth client of type "Desktop app" and a refresh token for the gmail.send scope
+    # (scripts/gmail_token.py gets one). EMAIL_FROM must be that Gmail address.
+    gmail_client_id: str = ""
+    gmail_client_secret: str = ""
+    gmail_refresh_token: str = ""
     smtp_host: str = ""
     smtp_port: int = 587
     smtp_username: str = ""
@@ -51,13 +59,23 @@ class Settings(BaseSettings):
 
     # Error tracking (Sentry). Empty: off.
     sentry_dsn: str = ""
-    release: str = "dev"
+    # The deployed version (shown by /health, sent to Sentry). Railway sets RAILWAY_GIT_COMMIT_SHA itself.
+    release: str = Field("dev", validation_alias=AliasChoices("RELEASE", "RAILWAY_GIT_COMMIT_SHA"))
 
-    # Content-Security-Policy: extra origins the browser may fetch from (the pose model, until it is served from
-    # our own domain). Space-separated.
-    csp_connect_extra: str = "https://storage.googleapis.com"
+    # Content-Security-Policy: extra origins the pages may fetch from, space-separated. The deployed image serves
+    # the pose model itself, so nothing is needed; a frontend built locally loads it from
+    # https://storage.googleapis.com, which then has to be listed here.
+    csp_connect_extra: str = ""
 
     enable_scheduler: bool = True
+
+    @field_validator("database_url")
+    @classmethod
+    def psycopg_driver(cls, url: str) -> str:
+        for prefix in ("postgres://", "postgresql://"):
+            if url.startswith(prefix):
+                return "postgresql+psycopg://" + url[len(prefix):]
+        return url
 
     @property
     def is_local(self) -> bool:
@@ -78,8 +96,12 @@ class Settings(BaseSettings):
             if self.email_backend == "console":
                 raise ValueError("EMAIL_BACKEND=console only works in development and tests: it writes the "
                                  "e-mail links (one-time login tokens) to the log. Set EMAIL_BACKEND=smtp.")
-            if not (self.smtp_host and self.email_from):
+            if self.email_backend == "smtp" and not self.smtp_host:
                 raise ValueError("EMAIL_BACKEND=smtp needs SMTP_HOST and EMAIL_FROM.")
+            if self.email_backend == "gmail" and not (self.gmail_client_id and self.gmail_client_secret
+                                                      and self.gmail_refresh_token):
+                raise ValueError("EMAIL_BACKEND=gmail needs GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET and "
+                                 "GMAIL_REFRESH_TOKEN (scripts/gmail_token.py).")
             if not self.app_url.startswith("https://"):
                 raise ValueError("APP_URL must start with https:// outside development.")
         return self

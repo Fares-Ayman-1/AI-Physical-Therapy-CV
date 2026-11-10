@@ -251,14 +251,14 @@ and paginated lists (`limit`, `offset`, `total`). OpenAPI docs are at `/api/v1/d
 | Styling | CSS variables from `design/tokens/tokens.css`; the fonts Plus Jakarta Sans and IBM Plex Sans Arabic |
 | Tests | pytest with a real PostgreSQL test database; vitest for the frontend and the ported live-session engine |
 | Serving | FastAPI serves the built frontend (`frontend/dist`) and the API from one domain |
-| Deployment | decided in Phase 7 (Railway by default; Azure possible). Docker and GitHub Actions |
+| Deployment | Railway (one Docker image, production environment only), GitHub Actions CI; settings in `.railway/railway.ts` |
 
 ## 9. Integrations
 
 | Integration | Now | Later |
 |------------------|--------------------------------------------|------------------------------------------|
 | MediaPipe Pose (Google, Apache 2.0) | in the browser, model file served by the app | the lite model on weak phones |
-| E-mail (invitation, reset, confirmation) | printed in the server log | a real provider (to choose before deployment) |
+| E-mail (invitation, reset, confirmation) | printed in the server log | the Gmail API over HTTPS (Railway's Hobby plan blocks SMTP) |
 | Language model (session summaries) | not used; template summaries | optional, after the session only |
 | ML models (rep quality, mistake type) | not used; rules only | ONNX in the browser once trained |
 

@@ -1,6 +1,6 @@
 # Project state — web app
 
-- **Current phase:** 7 (deployment), next. Phases 0 to 4 approved on 2026-11-07, phase 5 on 2026-11-09, phase 6
+- **Current phase:** 7 (deployment), in progress. Phases 0 to 4 approved on 2026-11-07, phase 5 on 2026-11-09, phase 6
   on 2026-11-10.
 - **Completed:**
   - UI/UX design of 18 screens (`design/`);
@@ -55,8 +55,21 @@
   - Sentry added, off until a DSN is set;
   - new passwords checked against Have I Been Pwned (`BREACHED_PASSWORD_CHECK=false` turns it off);
   - the privacy notice and terms drafted for the team, marked as a draft until a lawyer checks it.
-- **Next step:** Phase 7, deployment: hosting choice, e-mail provider, Sentry project, the model file on our
-  domain, proxy settings and backups (`TODO-PRODUCTION.md` items marked 7).
+- **Decisions for Phase 7 (Fares, 2026-11-10):** Railway; e-mail from his Gmail address through the Gmail API
+  (Railway's Hobby plan blocks SMTP); production only, no staging; push `web-app` to GitHub and deploy from it.
+- **Phase 7, so far (committed 2026-11-10, pushed to GitHub):**
+  - one Docker image (frontend build, pose model on our domain, non-root uvicorn), checked locally against an empty
+    database in production mode: migrations from zero, reference data, health, pages, CSP, model loading;
+  - `.railway/railway.ts` (Infrastructure as Code; `railway.json` stops being read on 2026-12-01): Dockerfile build,
+    watch paths, `scripts/release.py` as pre-deploy, health check, one replica, the variable list;
+  - Railway project `ai-physical-therapy` with Postgres and the `web` service, its variables (secrets only in
+    Railway) and the address https://web-production-bafc1422.up.railway.app;
+  - the Gmail API sender and `scripts/gmail_token.py`; the client IP from Railway's proxy entry; `/health` shows the
+    version; CI also builds the image; 83 backend tests.
+- **Work happens in the worktree `.worktrees/web-app`**, because the main folder is on the `models` branch (model
+  building plan session).
+- **Next step:** Fares creates the Gmail OAuth client and runs the token script; then commit, push `web-app`,
+  connect the repository to the service, first deploy, live checks.
 
 ## Phases
 
@@ -69,5 +82,5 @@
 | 4 | API and auth | approved 2026-11-07 |
 | 5 | Frontend | approved 2026-11-09 |
 | 6 | Production hardening | approved 2026-11-10 |
-| 7 | Deployment | next |
+| 7 | Deployment | in progress |
 | 8 | Launch checks | |

@@ -30,3 +30,6 @@ backend/.venv/
 node_modules/
 frontend/dist/
 *.tsbuildinfo
+
+# Railway SDK for .railway/railway.ts
+.railway/node_modules/

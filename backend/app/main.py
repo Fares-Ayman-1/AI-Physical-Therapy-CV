@@ -129,6 +129,9 @@ def create_app() -> FastAPI:
             response.headers.setdefault("Cache-Control", "no-store")  # health data must not sit in caches
         else:
             response.headers.setdefault("Content-Security-Policy", csp)
+            if request.url.path.startswith(("/assets/", "/mediapipe/", "/models/")):
+                # file names carry a content hash (or a model version): safe to keep for a year
+                response.headers.setdefault("Cache-Control", "public, max-age=31536000, immutable")
         return response
 
     api = APIRouter(prefix=API, dependencies=[Depends(forbid_unknown_query)])

@@ -21,9 +21,39 @@ FastAPI + SQLAlchemy 2.0 + Alembic + PostgreSQL. How to run it: `../CONVENTIONS.
 ## Running in production
 
 - **Settings:** every variable in `.env.example`. A missing `ENVIRONMENT` means production, and production refuses to
-  start without a real e-mail provider (`EMAIL_BACKEND=smtp`) and an `https://` `APP_URL`.
-- **Behind the host's proxy:** start uvicorn with `--proxy-headers --forwarded-allow-ips=<the proxy's address>`, so
-  the rate limits see each visitor's address (not the proxy's) and nobody can fake it with `X-Forwarded-For`.
+  start without a real e-mail provider (`EMAIL_BACKEND=gmail` or `smtp`) and an `https://` `APP_URL`.
+- **Behind the host's proxy:** `TRUSTED_PROXY_HOPS=1` on Railway. The rate limits then use the address Railway's
+  proxy added to `X-Forwarded-For`, which a visitor cannot fake (uvicorn's own proxy handling is off).
 - **One server for now:** rate-limit counters and the daily alert job live in the process (`TODO-PRODUCTION.md`).
 - **Logs** go to stdout. They never hold passwords, tokens, e-mail bodies or database row values.
 - **Lint and tests:** `ruff check .` and `pytest` (the same as `.github/workflows/ci.yml`).
+
+## Deployment (Railway)
+
+One project, `ai-physical-therapy`, one environment, `production` (Fares, 2026-11-10: no staging for the
+graduation version). Services: `web` (this app) and `Postgres`.
+
+- **Image:** the `Dockerfile` at the repository root builds the frontend, adds the pose model (served from
+  `/models/`), and runs uvicorn as a non-root user. `.dockerignore` lets in only `backend/`, `frontend/`,
+  `design/tokens/` and `prototype/exercises/`.
+- **Settings of the service:** `.railway/railway.ts` (build, pre-deploy command, health check, replicas, the list of
+  variables). Railway does not read it on deploy: after a change, from the repository root,
+  `railway config plan`, then `railway config apply`. Secrets are marked `preserve()` there and set in Railway only.
+  On Windows with the npm-installed CLI, run it as
+  `$env:_ = "$env:APPDATA\npm\node_modules\@railway\cli\bin\railway.exe"; & $env:_ config plan` (PowerShell).
+- **Each deploy:** a push to `web-app` that touches the app. Railway waits for the CI checks, builds the image, runs
+  `python scripts/release.py` (migrations, then the reference data) and switches traffic only when
+  `GET /api/v1/health` answers 200. A failed pre-deploy or health check leaves the running version serving.
+- **Which version is live:** `curl https://web-production-bafc1422.up.railway.app/api/v1/health` shows the first 12
+  characters of the git commit (`version`).
+- **E-mail:** the Gmail API (`EMAIL_BACKEND=gmail`), as the Gmail account that ran `scripts/gmail_token.py`.
+
+### Rollback
+
+1. Railway, project `ai-physical-therapy`, service `web`, **Deployments**: on the last good deployment, **Redeploy**
+   (CLI: `railway redeploy`). It takes about two minutes.
+2. Check: `/api/v1/health` shows the old commit in `version`.
+3. Do not downgrade the database for a normal rollback: migrations only add, so the previous version runs on the
+   current schema. If a migration itself is the problem, `alembic downgrade -1` is allowed only for a migration whose
+   downgrade loses no data; anything else is fixed forward, with Fares's decision.
+4. Write the bad commit down in an issue; the fix goes through CI like every change.

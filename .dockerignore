@@ -1,0 +1,16 @@
+# Only what the image needs goes in (a whitelist): the backend, the frontend, the design tokens and the exercise
+# files the engine tests read. Data, models, designs, submissions and every .env file stay out.
+*
+!backend/
+!frontend/
+!design/tokens/
+!prototype/exercises/
+**/.env
+**/.env.*
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+backend/.venv
+backend/tests
+frontend/node_modules
+frontend/dist

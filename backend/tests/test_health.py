@@ -1,7 +1,7 @@
 def test_health_reports_the_database(client):
     r = client.get("/api/v1/health")
     assert r.status_code == 200
-    assert r.json() == {"status": "ok", "database": "ok"}
+    assert r.json() == {"status": "ok", "database": "ok", "version": "dev"}
 
 
 def test_unknown_api_path_uses_the_error_format(client):
