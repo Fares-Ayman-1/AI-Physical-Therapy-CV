@@ -177,6 +177,9 @@ export function Landing() {
               {t('app.name')}
             </p>
             <p>{t('landing.footer.tagline')}</p>
+            <Link className="landing__footer-link" to={localeHref('/privacy', lang)}>
+              {t('landing.footer.legal')}
+            </Link>
           </div>
         </div>
         <span className="landing__badge">

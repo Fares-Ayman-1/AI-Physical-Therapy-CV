@@ -7,8 +7,18 @@ import pytest
 from sqlalchemy import select, text
 from sqlalchemy.exc import DBAPIError
 
-from app.models import (Alert, AlertRule, Exercise, ExerciseSession, PainLog, PatientProfile, Plan, PlanExercise,
-                        RepResult, User)
+from app.models import (
+    Alert,
+    AlertRule,
+    Exercise,
+    ExerciseSession,
+    PainLog,
+    PatientProfile,
+    Plan,
+    PlanExercise,
+    RepResult,
+    User,
+)
 
 CHECK, UNIQUE, FOREIGN_KEY, RESTRICT, GENERATED = "23514", "23505", "23503", "23001", "428C9"
 NOW = dt.datetime(2026, 11, 7, 9, 0, tzinfo=dt.UTC)

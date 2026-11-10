@@ -1,6 +1,7 @@
 """Accounts and logins: therapist sign-up and e-mail check, login, refresh-token rotation, logout, password reset
 and invitations. Login errors are uniform, and "forgot password" never reveals whether an e-mail exists."""
 import datetime as dt
+import logging
 import uuid
 from dataclasses import dataclass
 
@@ -9,10 +10,13 @@ from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.core.errors import AppError
-from app.core.security import (hash_password, make_access_token, new_token, password_problem, token_hash,
-                               verify_password)
+from app.core.ratelimit import failed_logins
+from app.core.security import hash_password, make_access_token, new_token, password_problem, token_hash, verify_password
 from app.integrations.email_client import send_email
 from app.models import AuthToken, Consent, PatientProfile, RefreshToken, User
+
+log = logging.getLogger("app.auth")
+
 
 def _bad_login() -> AppError:
     return AppError(401, "invalid_credentials", "The e-mail or the password is not correct.")
@@ -71,7 +75,8 @@ def _open_link(db: Session, raw: str, purpose: str) -> AuthToken:
 
 
 def link_url(path: str, raw: str, lang: str) -> str:
-    return f"{settings.app_url}/{lang}/{path}?token={raw}"
+    """The token goes after "#": browsers never send that part to the server, so it stays out of access logs."""
+    return f"{settings.app_url}/{lang}/{path}#token={raw}"
 
 
 # ---- therapist sign-up -------------------------------------------------------------------------------------------
@@ -85,13 +90,14 @@ def signup_therapist(db: Session, full_name: str, email: str, password: str, lan
                        [{"field": "accept_terms", "message": "Must be accepted."}])
     check_password(password)
     email = email.lower()
+    password_hash = hash_password(password)  # on both paths, so the answer takes as long either way
     existing = db.scalar(select(User).where(User.email == email))
     if existing is not None:
         send_email(email, "AI Physical Therapy: sign-up attempt",
                    "Someone tried to create an account with this e-mail, which already has one. "
                    f"If it was you, sign in or reset your password: {settings.app_url}/{language}/sign-in")
         return
-    user = User(email=email, password_hash=hash_password(password), role="therapist", full_name=full_name,
+    user = User(email=email, password_hash=password_hash, role="therapist", full_name=full_name,
                 preferred_language=language)
     db.add(user)
     db.flush()
@@ -132,7 +138,8 @@ def verify_email(db: Session, raw: str) -> None:
 
 def _issue(db: Session, user: User, family_id: uuid.UUID | None = None) -> tuple[RefreshToken, str]:
     raw = new_token()
-    token = RefreshToken(id=uuid.uuid4(), user_id=user.id, token_hash=token_hash(raw), family_id=family_id or uuid.uuid4(),
+    token = RefreshToken(id=uuid.uuid4(), user_id=user.id, token_hash=token_hash(raw),
+                         family_id=family_id or uuid.uuid4(),
                          expires_at=now() + dt.timedelta(days=settings.refresh_token_days))
     db.add(token)
     return token, raw
@@ -145,17 +152,26 @@ def _login(db: Session, user: User, family_id: uuid.UUID | None = None) -> tuple
 
 
 def login(db: Session, email: str, password: str, role: str | None) -> Login:
-    user = db.scalar(select(User).where(User.email == email.lower()))
+    email = email.lower()
+    if failed_logins.blocked(email):
+        log.warning("login refused: too many wrong passwords for one account")
+        raise AppError(429, "too_many_attempts", "Too many wrong passwords. Please wait 15 minutes or reset your "
+                                                 "password.")
+    user = db.scalar(select(User).where(User.email == email))
     if not verify_password(user.password_hash if user else None, password) or not user.is_active:
+        failed_logins.failed(email)
+        log.info("login failed")
         raise _bad_login()
     if role and role != user.role:
         raise _bad_login()
+    failed_logins.clear(email)
     if user.role == "therapist" and user.email_verified_at is None:
         _resend_verification(db, user)
         raise AppError(403, "email_not_verified", "Please confirm your e-mail address first. We sent you a link.")
     user.last_login_at = now()
     result, _ = _login(db, user)
     db.commit()
+    log.info("login: user %s", user.id)
     return result
 
 
@@ -164,12 +180,15 @@ def refresh(db: Session, raw: str | None) -> Login:
     family (every token of that login) is revoked and the user must sign in again."""
     if not raw:
         raise AppError(401, "not_authenticated", "Please sign in.")
-    token = db.scalar(select(RefreshToken).where(RefreshToken.token_hash == token_hash(raw)))
+    # The row stays locked until the commit: two refreshes with the same token run one after the other, and the
+    # second one sees the token already replaced (reuse), instead of both getting a new pair.
+    token = db.scalar(select(RefreshToken).where(RefreshToken.token_hash == token_hash(raw)).with_for_update())
     if token is None:
         raise AppError(401, "invalid_token", "Your session has expired. Please sign in again.")
     if token.revoked_at is not None:
         revoke_family(db, token.family_id)
         db.commit()
+        log.warning("refresh token reused: every login of user %s in this family ended", token.user_id)
         raise AppError(401, "token_reused", "Your session was ended for safety. Please sign in again.")
     user = db.get(User, token.user_id)
     if token.expires_at <= now() or user is None or not user.is_active:
@@ -220,6 +239,8 @@ def reset_password(db: Session, raw: str, password: str) -> None:
     db.execute(update(RefreshToken).where(RefreshToken.user_id == user.id, RefreshToken.revoked_at.is_(None))
                .values(revoked_at=now()))  # signed out everywhere
     db.commit()
+    failed_logins.clear(user.email)
+    log.info("password reset: user %s", user.id)
 
 
 # ---- invitations -------------------------------------------------------------------------------------------------
@@ -242,6 +263,7 @@ def accept_invitation(db: Session, raw: str, password: str) -> Login:
     user.last_login_at = now()
     result, _ = _login(db, user)
     db.commit()
+    log.info("invitation accepted: user %s", user.id)
     return result
 
 

@@ -30,6 +30,15 @@ export function clearPending(clientId: string) {
   }
 }
 
+/** Forgets a waiting session (on sign-out: a shared phone must not keep someone else's numbers). */
+export function forgetPending() {
+  try {
+    localStorage.removeItem(KEY)
+  } catch {
+    // nothing to forget
+  }
+}
+
 /** Sends the session and forgets it once the server has it. */
 export async function send(body: SessionIn): Promise<SessionReport> {
   keepPending(body)

@@ -1,0 +1,64 @@
+# Checks every push and pull request: the backend (lint, then the tests against a real PostgreSQL) and the
+# frontend (lint, tests, type check and production build). A red run means the code must not be deployed.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: physio
+          POSTGRES_PASSWORD: physio_ci_only
+          POSTGRES_DB: physio_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U physio -d physio_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      # CI values only: a throwaway database in the job, and a signing key that protects nothing real.
+      ENVIRONMENT: test
+      DATABASE_URL: postgresql+psycopg://physio:physio_ci_only@localhost:5432/physio_test
+      TEST_DATABASE_URL: postgresql+psycopg://physio:physio_ci_only@localhost:5432/physio_test
+      JWT_SECRET: ci-only-signing-key-not-used-anywhere-else-0123456789
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: pytest
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build

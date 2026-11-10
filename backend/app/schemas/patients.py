@@ -1,10 +1,10 @@
 import datetime as dt
 import uuid
-from typing import Literal
+from typing import ClassVar, Literal
 
 from pydantic import EmailStr, Field
 
-from app.schemas.common import In, Lang, Num, Out
+from app.schemas.common import BirthDate, In, Lang, Num, Out, PatchIn
 
 Side = Literal["left", "right", "both"]
 Status = Literal["on_track", "needs_attention", "alert", "no_plan"]
@@ -14,17 +14,18 @@ class PatientCreateIn(In):
     full_name: str = Field(min_length=1, max_length=120, examples=["Ahmed Mahmoud"])
     email: EmailStr = Field(examples=["ahmed.mahmoud@example.com"])
     phone: str | None = Field(None, max_length=20)
-    date_of_birth: dt.date | None = None
+    date_of_birth: BirthDate | None = None
     condition: str = Field(min_length=1, max_length=200, examples=["ACL reconstruction"])
     affected_side: Side
     preferred_language: Lang = "ar"
 
 
-class PatientUpdateIn(In):
-    """Only the fields sent are changed."""
+class PatientUpdateIn(PatchIn):
+    """Only the fields sent are changed; phone and date of birth can be cleared with null."""
+    required: ClassVar[tuple[str, ...]] = ("full_name", "condition", "affected_side", "preferred_language")
     full_name: str | None = Field(None, min_length=1, max_length=120)
     phone: str | None = Field(None, max_length=20)
-    date_of_birth: dt.date | None = None
+    date_of_birth: BirthDate | None = None
     condition: str | None = Field(None, min_length=1, max_length=200)
     affected_side: Side | None = None
     preferred_language: Lang | None = None

@@ -11,7 +11,8 @@ from app.services.common import lang_of
 router = APIRouter(prefix="/exercises", tags=["exercises"])
 
 
-@router.get("", response_model=Page[ExerciseOut], summary="The exercise library (planned exercises only for therapists)")
+@router.get("", response_model=Page[ExerciseOut],
+            summary="The exercise library (planned exercises only for therapists)")
 def list_exercises(user: CurrentUser, db: DB, page: Paging, lang: Lang | None = None,
                    include_inactive: bool = Query(False, description="Therapists: also planned, inactive exercises.")):
     data, total = exercise_service.list_exercises(db, lang_of(user, lang), page.limit, page.offset,

@@ -2,12 +2,21 @@
 that the patient is the caller's own (404 otherwise)."""
 import uuid
 
-from fastapi import APIRouter, Query, status
+from fastapi import APIRouter, Query, Request, status
 
 from app.core.deps import DB, Paging, Therapist
+from app.core.ratelimit import NEW_PATIENTS_LIMIT, limiter, user_key
 from app.schemas.common import Lang, Message, Page
-from app.schemas.patients import (NoteIn, NoteOut, PatientCreateIn, PatientListItem, PatientOut, PatientUpdateIn,
-                                  ProgressOut, SessionListItem)
+from app.schemas.patients import (
+    NoteIn,
+    NoteOut,
+    PatientCreateIn,
+    PatientListItem,
+    PatientOut,
+    PatientUpdateIn,
+    ProgressOut,
+    SessionListItem,
+)
 from app.schemas.plans import PlanIn, PlanOut
 from app.services import patient_service as patients
 from app.services import plan_service as plans
@@ -27,8 +36,10 @@ def list_patients(therapist: Therapist, db: DB, page: Paging,
 
 
 @router.post("", response_model=PatientOut, status_code=status.HTTP_201_CREATED,
-             summary="Add a patient; an invitation e-mail is sent", responses={409: {"description": "email_in_use"}})
-def create_patient(body: PatientCreateIn, therapist: Therapist, db: DB):
+             summary="Add a patient; an invitation e-mail is sent",
+             responses={409: {"description": "email_in_use"}, 429: {"description": "rate_limited (per therapist)"}})
+@limiter.limit(NEW_PATIENTS_LIMIT, key_func=user_key)
+def create_patient(request: Request, body: PatientCreateIn, therapist: Therapist, db: DB):
     return patients.create_patient(db, therapist, body)
 
 
@@ -56,7 +67,8 @@ def progress(patient_id: uuid.UUID, therapist: Therapist, db: DB, lang: Lang | N
     return patients.progress(db, patient_id, lang_of(therapist, lang))
 
 
-@router.get("/{patient_id}/sessions", response_model=Page[SessionListItem], summary="A patient's sessions, newest first")
+@router.get("/{patient_id}/sessions", response_model=Page[SessionListItem],
+            summary="A patient's sessions, newest first")
 def sessions(patient_id: uuid.UUID, therapist: Therapist, db: DB, page: Paging, lang: Lang | None = None):
     owned_profile(db, therapist, patient_id)
     return _page(*patients.list_sessions(db, patient_id, lang_of(therapist, lang), page.limit, page.offset), page)

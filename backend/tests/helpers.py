@@ -56,8 +56,9 @@ def exercise_id(db, code: str) -> str:
 
 def active_plan(client, db, t: dict, p: dict, codes=("knee_extension",), weeks: int = 2,
                 start: dt.date | None = None) -> dict:
-    """A published plan for patient p with the given exercises in every week."""
-    start = start or dt.date.today()
+    """A published plan for patient p with the given exercises in every week. It started 3 days ago, so sessions
+    of the last 3 days are still in week 1."""
+    start = start or dt.date.today() - dt.timedelta(days=3)
     rows = [{"week_no": w, "exercise_id": exercise_id(db, c), "side": "right", "sets": 2, "reps": 10,
              "target_angle": 170 if c == "knee_extension" else None, "days_per_week": 5, "sort_order": i + 1}
             for w in range(1, weeks + 1) for i, c in enumerate(codes)]

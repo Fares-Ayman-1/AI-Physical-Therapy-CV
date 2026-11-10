@@ -19,7 +19,8 @@ def run_missed_sessions() -> None:
 
 def start() -> BackgroundScheduler:
     scheduler = BackgroundScheduler(timezone=settings.time_zone)
+    # misfire_grace_time: a run missed while the server was busy or restarting still happens within the hour.
     scheduler.add_job(run_missed_sessions, "cron", hour=6, minute=0, id="missed_sessions", coalesce=True,
-                      max_instances=1)
+                      max_instances=1, misfire_grace_time=3600)
     scheduler.start()
     return scheduler

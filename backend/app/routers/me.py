@@ -18,7 +18,8 @@ def today(patient: Patient, db: DB, lang: Lang | None = None):
     return me_service.today_view(db, patient, lang_of(patient, lang))
 
 
-@router.get("/plan", response_model=PlanOut, summary="My active plan", responses={404: {"description": "No active plan"}})
+@router.get("/plan", response_model=PlanOut, summary="My active plan",
+            responses={404: {"description": "No active plan"}})
 def plan(patient: Patient, db: DB, lang: Lang | None = None):
     return me_service.my_plan(db, patient, lang_of(patient, lang))
 

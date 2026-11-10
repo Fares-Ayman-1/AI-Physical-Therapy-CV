@@ -17,7 +17,9 @@ import { Welcome } from './pages/patient/Welcome'
 import { AcceptInvitation } from './pages/shared/AcceptInvitation'
 import { ForgotPassword } from './pages/shared/ForgotPassword'
 import { NotFound } from './pages/shared/NotFound'
+import { Privacy } from './pages/shared/Privacy'
 import { ResetPassword } from './pages/shared/ResetPassword'
+import { RouteError } from './pages/shared/RouteError'
 import { SignIn } from './pages/shared/SignIn'
 import { SignUp } from './pages/shared/SignUp'
 import { VerifyEmail } from './pages/shared/VerifyEmail'
@@ -30,6 +32,8 @@ export const router = createBrowserRouter([
   {
     path: '/:lang',
     element: <LangLayout />,
+    // a crash or a page whose code cannot load (e.g. after a new version went live): a reload page, not a blank one
+    errorElement: <RouteError />,
     children: [
       { index: true, element: <Landing /> },
       { path: 'sign-in', element: <SignIn /> },
@@ -39,6 +43,7 @@ export const router = createBrowserRouter([
       { path: 'accept-invitation', element: <AcceptInvitation /> },
       { path: 'forgot-password', element: <ForgotPassword /> },
       { path: 'reset-password', element: <ResetPassword /> },
+      { path: 'privacy', element: <Privacy /> },
       {
         path: 'patient',
         element: <RequireRole role="patient" />,

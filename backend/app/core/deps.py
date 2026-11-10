@@ -22,7 +22,7 @@ def get_current_user(db: DB, creds: HTTPAuthorizationCredentials | None = Depend
     try:
         payload = decode_access_token(creds.credentials)
     except jwt.PyJWTError:
-        raise AppError(401, "invalid_token", "Your session has expired. Please sign in again.")
+        raise AppError(401, "invalid_token", "Your session has expired. Please sign in again.") from None
     user = db.get(User, uuid.UUID(payload["sub"]))
     if user is None or not user.is_active:
         raise AppError(401, "invalid_token", "Your session has expired. Please sign in again.")

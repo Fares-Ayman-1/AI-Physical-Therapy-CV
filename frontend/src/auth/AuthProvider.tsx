@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import { api, onSessionEnded, refreshSession, tokens } from '../api/client'
 import type { Role, Session, User } from '../api/types'
+import { forgetPending, sendLeftover } from '../live/pending'
 import { AuthContext } from './context'
 
 type AuthState =
@@ -56,6 +57,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signOut = useCallback(async () => {
     try {
+      // a session still waiting to be saved goes now, while the login is valid; then it leaves this device
+      await sendLeftover().catch(() => false)
+      forgetPending()
       await api('/auth/logout', { method: 'POST', auth: false })
     } finally {
       tokens.set(null)

@@ -38,7 +38,8 @@ cd frontend && npm install && npm run dev                 # app: http://localhos
 ```
 
 Tests: `cd backend && .venv/Scripts/pytest` (rebuilds the test database from the migrations), then
-`cd frontend && npm test`.
+`cd frontend && npm test`. Lint: `cd backend && .venv/Scripts/ruff check .` and `cd frontend && npm run lint`.
+GitHub Actions (`.github/workflows/ci.yml`) runs all of them, plus the frontend build, on every push.
 
 Without a camera: in development, add `?simulate` to a session page
 (`/en/patient/exercise/<plan row id>/session?simulate`). A made-up person then does the exercise through the

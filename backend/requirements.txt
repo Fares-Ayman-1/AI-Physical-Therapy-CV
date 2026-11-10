@@ -11,4 +11,5 @@ argon2-cffi==25.1.0
 PyJWT==2.15.1
 slowapi==0.1.10
 APScheduler==3.11.3
+sentry-sdk==2.74.0  # error tracking; off unless SENTRY_DSN is set
 tzdata==2026.6  # time zones (Africa/Cairo) on Windows and slim containers

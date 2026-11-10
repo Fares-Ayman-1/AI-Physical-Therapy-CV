@@ -1,0 +1,13 @@
+# Lint rules for the backend (ruff): pyflakes, pycodestyle, import order and bugbear.
+#   ruff check .          (CI runs the same)
+line-length = 120
+target-version = "py313"
+extend-exclude = ["alembic/versions"]  # applied migrations are never edited, not even to reorder imports
+
+[lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["B008"]  # Depends()/Query() in argument defaults is how FastAPI declares parameters
+
+[lint.isort]
+known-first-party = ["app", "tests"]
+known-third-party = ["alembic"]  # the package, not our backend/alembic folder

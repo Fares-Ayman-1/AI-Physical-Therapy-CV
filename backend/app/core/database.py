@@ -12,6 +12,7 @@ engine = create_engine(
     max_overflow=10,
     pool_pre_ping=True,  # survives idle disconnects of hosted PostgreSQL
     pool_recycle=1800,
+    hide_parameters=not settings.is_development,  # no e-mails, names or hashes in error logs
 )
 SessionLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)
 

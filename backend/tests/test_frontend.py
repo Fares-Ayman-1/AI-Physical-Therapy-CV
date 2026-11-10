@@ -4,7 +4,8 @@ from fastapi.testclient import TestClient
 
 from app.main import pick_language
 
-INDEX = '<!doctype html><html lang="en" dir="ltr"><head><title>t</title></head><body><div id="root"></div></body></html>'
+INDEX = ('<!doctype html><html lang="en" dir="ltr"><head><title>t</title></head>'
+         '<body><div id="root"></div></body></html>')
 
 
 @pytest.fixture

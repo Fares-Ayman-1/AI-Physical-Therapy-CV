@@ -13,8 +13,24 @@ from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
 from app.core.security import hash_password
-from app.models import (Alert, AlertRule, AuthToken, Consent, Exercise, ExerciseError, ExerciseSession, PainLog,
-                        PatientProfile, Plan, PlanExercise, RepError, RepResult, SessionSummary, TherapistNote, User)
+from app.models import (
+    Alert,
+    AlertRule,
+    AuthToken,
+    Consent,
+    Exercise,
+    ExerciseError,
+    ExerciseSession,
+    PainLog,
+    PatientProfile,
+    Plan,
+    PlanExercise,
+    RepError,
+    RepResult,
+    SessionSummary,
+    TherapistNote,
+    User,
+)
 
 CAIRO = ZoneInfo("Africa/Cairo")
 ANCHOR = dt.date(2026, 10, 28)  # "today" in the designs
@@ -105,7 +121,8 @@ SUMMARY = {
 }
 # (patient, rule, session key or None, message, created in design time, resolved in design time or None)
 ALERTS = [
-    ("omar", "high_pain", "pain", "Pain 7/10 and 8/10 in two sessions in a row (sit-to-stand)", "2026-10-27 10:13", None),
+    ("omar", "high_pain", "pain", "Pain 7/10 and 8/10 in two sessions in a row (sit-to-stand)", "2026-10-27 10:13",
+     None),
     ("laila", "missed_sessions", None, "No session for 3 planned days", "2026-10-28 06:00", None),
     ("mariam", "performance_drop", "drop", "Score 62%, 24% below last week's average (shoulder abduction)",
      "2026-10-27 16:59", None),

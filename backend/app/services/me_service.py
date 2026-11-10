@@ -50,7 +50,8 @@ def today_view(db: Session, patient: User, lang: str) -> dict:
                              if pe.id in done else None} for pe, ex in rows]
     last = db.execute(session_query(ExerciseSession, PlanExercise.exercise_id, PainLog.pain)
                       .outerjoin(PainLog, PainLog.session_id == ExerciseSession.id)
-                      .where(Plan.patient_id == patient.id).order_by(ExerciseSession.started_at.desc()).limit(1)).first()
+                      .where(Plan.patient_id == patient.id)
+                      .order_by(ExerciseSession.started_at.desc()).limit(1)).first()
     if last is not None:
         s, exercise_id, pain = last
         out["last_session"] = {"id": s.id, "exercise_name": names.get(exercise_id, ""), "started_at": s.started_at,
@@ -75,8 +76,9 @@ def get_settings(db: Session, patient: User) -> dict:
 def update_settings(db: Session, patient: User, data) -> dict:
     profile = _profile(db, patient)
     changes = data.model_dump(exclude_unset=True)
-    if "preferred_language" in changes:
-        patient.preferred_language = changes.pop("preferred_language")
+    language = changes.pop("preferred_language", None)
+    if language is not None:
+        patient.preferred_language = language
     for field, value in changes.items():
         if value is None and field != "reminder_time":
             continue  # only the reminder can be cleared

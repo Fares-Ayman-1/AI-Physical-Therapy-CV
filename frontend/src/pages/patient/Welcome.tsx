@@ -5,7 +5,7 @@ import type { LucideIcon } from 'lucide-react'
 import { ArrowRight, ClipboardCheck, Lock, Stethoscope, Video } from 'lucide-react'
 import type { FormEvent } from 'react'
 import { useState } from 'react'
-import { useTranslation } from 'react-i18next'
+import { Trans, useTranslation } from 'react-i18next'
 import { Navigate, useNavigate } from 'react-router-dom'
 
 import { api } from '../../api/client'
@@ -16,6 +16,7 @@ import { Button } from '../../components/Button'
 import { Checkbox } from '../../components/Checkbox'
 import { Icon } from '../../components/Icon'
 import { LanguageSwitch } from '../../components/LanguageSwitch'
+import { LegalLink } from '../../components/LegalLink'
 import { Notice, PrivacyNote } from '../../components/Notice'
 import type { Lang } from '../../i18n/config'
 import { localeHref } from '../../i18n/href'
@@ -119,7 +120,7 @@ export function Welcome() {
               {t('patient.welcome.consentTitle')}
             </legend>
             <Checkbox label={t('patient.welcome.consentSharing')} checked={sharing} onChange={(e) => setSharing(e.target.checked)} error={errors.sharing} />
-            <Checkbox label={t('patient.welcome.consentNotice')} checked={notice} onChange={(e) => setNotice(e.target.checked)} error={errors.notice} />
+            <Checkbox label={<Trans i18nKey="patient.welcome.consentNotice" components={{ notice: <LegalLink /> }} />} checked={notice} onChange={(e) => setNotice(e.target.checked)} error={errors.notice} />
           </fieldset>
 
           {errors.form ? (

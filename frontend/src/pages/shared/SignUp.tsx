@@ -10,6 +10,7 @@ import { api, ApiError } from '../../api/client'
 import { Button } from '../../components/Button'
 import { Checkbox } from '../../components/Checkbox'
 import { Icon } from '../../components/Icon'
+import { LegalLink } from '../../components/LegalLink'
 import { Notice } from '../../components/Notice'
 import { SegmentedControl } from '../../components/SegmentedControl'
 import { PasswordField, TextField } from '../../components/TextField'
@@ -164,7 +165,7 @@ export function SignUp() {
           </div>
           <Checkbox
             ref={termsRef}
-            label={t('signUp.terms')}
+            label={<Trans i18nKey="signUp.terms" components={{ notice: <LegalLink /> }} />}
             checked={terms}
             onChange={(e) => setTerms(e.target.checked)}
             error={errors.terms}

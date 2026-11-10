@@ -120,7 +120,8 @@ def test_forgot_and_reset_password(client, db):
     token = last_token(email)
     weak = client.post(f"{API}/auth/reset-password", json={"token": token, "password": "12345678"})
     assert weak.status_code == 422
-    assert client.post(f"{API}/auth/reset-password", json={"token": token, "password": "a-new-password-1"}).status_code == 200
+    r = client.post(f"{API}/auth/reset-password", json={"token": token, "password": "a-new-password-1"})
+    assert r.status_code == 200
     assert client.post(f"{API}/auth/refresh").status_code == 401  # signed out everywhere
     login(client, email, "a-new-password-1")
     again = client.post(f"{API}/auth/reset-password", json={"token": token, "password": "another-pass-22"})
@@ -134,7 +135,7 @@ def test_invitation_flow_and_consent(client, db):
         "full_name": "New Patient", "email": email, "condition": "Knee", "affected_side": "left"})
     assert r.status_code == 201 and r.json()["invitation_pending"] is True
     token = last_token(email)
-    info = client.get(f"{API}/auth/invitations/{token}").json()
+    info = client.post(f"{API}/auth/invitations/lookup", json={"token": token}).json()
     assert (info["full_name"], info["therapist_name"]) == ("New Patient", "Dr. Salma Adel")
     s = client.post(f"{API}/auth/accept-invitation", json={"token": token, "password": PASSWORD}).json()
     assert s["user"]["role"] == "patient" and s["user"]["needs_consent"] is True

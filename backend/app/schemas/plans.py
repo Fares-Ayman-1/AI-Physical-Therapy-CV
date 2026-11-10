@@ -4,7 +4,7 @@ from typing import Literal
 
 from pydantic import Field, model_validator
 
-from app.schemas.common import Angle, In, Num, Out
+from app.schemas.common import Angle, In, Num, Out, PlanStart
 from app.schemas.patients import Side
 
 
@@ -22,7 +22,7 @@ class PlanRowIn(In):
 
 
 class PlanIn(In):
-    start_date: dt.date
+    start_date: PlanStart
     weeks: int = Field(ge=1, le=52)
     rows: list[PlanRowIn] = Field(max_length=500)
 

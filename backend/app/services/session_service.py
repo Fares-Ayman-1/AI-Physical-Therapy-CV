@@ -6,13 +6,25 @@ import uuid
 from collections import Counter
 
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload
 
 from app.core.errors import AppError, not_found
-from app.models import (Exercise, ExerciseError, ExerciseSession, PainLog, PatientProfile, Plan, PlanExercise,
-                        RepError, RepResult, SessionSummary, User)
-from app.services import alert_service
-from app.services.common import error_texts, exercise_names, session_query
+from app.models import (
+    Exercise,
+    ExerciseError,
+    ExerciseSession,
+    PainLog,
+    PatientProfile,
+    Plan,
+    PlanExercise,
+    RepError,
+    RepResult,
+    SessionSummary,
+    User,
+)
+from app.services import alert_service, auth_service
+from app.services.common import TZ, error_texts, exercise_names, session_query, week_of
 from app.services.exercise_service import error_ids_by_code
 
 SUMMARY_VERSION = "summary-template-v1"
@@ -46,11 +58,11 @@ def _summaries(exercise: Exercise, names: dict, total: int, correct: int, best, 
 
 def create_session(db: Session, patient: User, data) -> tuple[dict, bool]:
     """Returns (report, created). Sending the same client_id again returns the saved session unchanged."""
-    existing = db.scalar(select(ExerciseSession).where(ExerciseSession.client_id == data.client_id))
-    if existing is not None:
-        if _patient_of(db, existing.id) != patient.id:
-            raise AppError(409, "client_id_in_use", "This session id is already used.")
-        return report(db, patient, existing.id, patient.preferred_language), False
+    if auth_service.needs_consent(db, patient):
+        raise _no_consent()
+    saved = _saved(db, patient, data.client_id)
+    if saved is not None:
+        return saved, False
 
     row = db.scalar(select(PlanExercise).join(Plan, Plan.id == PlanExercise.plan_id)
                     .where(PlanExercise.id == data.plan_exercise_id, Plan.patient_id == patient.id,
@@ -59,6 +71,11 @@ def create_session(db: Session, patient: User, data) -> tuple[dict, bool]:
         raise not_found("Plan exercise")
     if data.ended_at > dt.datetime.now(dt.UTC) + dt.timedelta(minutes=5):
         raise AppError(422, "time_in_future", "The session ends in the future.")
+    plan = db.get(Plan, row.plan_id)
+    day = data.started_at.astimezone(TZ).date()
+    if day < plan.start_date or row.week_no != week_of(plan, day):
+        # Only the plan week the session falls in: a session sent for a later week would lock that week.
+        raise AppError(422, "wrong_week", "This exercise is not in the plan for the day of the session.")
     if any(r.set_no > row.sets for r in data.reps):
         raise AppError(422, "too_many_sets", f"This exercise has {row.sets} sets.")
     exercise = db.get(Exercise, row.exercise_id)
@@ -93,8 +110,29 @@ def create_session(db: Session, patient: User, data) -> tuple[dict, bool]:
         db.add(SessionSummary(session_id=session.id, lang=lang, body=body, generated_by=SUMMARY_VERSION))
     db.flush()
     alert_service.after_session(db, patient.id, session, exercise.code, direction)
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError:
+        # The same session sent twice at the same moment (a retry while the first try was still running).
+        db.rollback()
+        saved = _saved(db, patient, data.client_id)
+        if saved is None:
+            raise
+        return saved, False
     return report(db, patient, session.id, patient.preferred_language), True
+
+
+def _no_consent() -> AppError:
+    return AppError(403, "consent_required", "Please give your consent on the welcome screen first.")
+
+
+def _saved(db: Session, patient: User, client_id: uuid.UUID) -> dict | None:
+    existing = db.scalar(select(ExerciseSession).where(ExerciseSession.client_id == client_id))
+    if existing is None:
+        return None
+    if _patient_of(db, existing.id) != patient.id:
+        raise AppError(409, "client_id_in_use", "This session id is already used.")
+    return report(db, patient, existing.id, patient.preferred_language)
 
 
 def _patient_of(db: Session, session_id: uuid.UUID) -> uuid.UUID | None:
@@ -114,6 +152,8 @@ def add_pain(db: Session, patient: User, session_id: uuid.UUID, pain: int, note:
     session = db.get(ExerciseSession, session_id)
     if session is None or _patient_of(db, session_id) != patient.id:
         raise not_found("Session")
+    if auth_service.needs_consent(db, patient):
+        raise _no_consent()
     if db.get(PainLog, session_id) is not None:
         raise AppError(409, "pain_already_logged", "The pain score of this session is already saved.")
     db.add(PainLog(session_id=session_id, pain=pain, note=note))

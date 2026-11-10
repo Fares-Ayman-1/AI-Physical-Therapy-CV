@@ -34,7 +34,7 @@ class SessionIn(In):
     status: Literal["completed", "stopped_early"] = "completed"
     score: Score = Field(ge=0, le=100, description="Weighted score from the exercise rules, shown as accuracy.")
     avg_fps: Num | None = Field(None, gt=0, le=240)
-    rules_version: int = Field(ge=1)
+    rules_version: int = Field(ge=1, le=10_000)
     model_version: str | None = Field(None, max_length=60)
     reps: list[RepIn] = Field(max_length=500)
 

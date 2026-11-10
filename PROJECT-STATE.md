@@ -1,7 +1,7 @@
 # Project state — web app
 
-- **Current phase:** 6 (production hardening), next. Phases 0 to 4 approved on 2026-11-07, phase 5 on
-  2026-11-09.
+- **Current phase:** 7 (deployment), next. Phases 0 to 4 approved on 2026-11-07, phase 5 on 2026-11-09, phase 6
+  on 2026-11-10.
 - **Completed:**
   - UI/UX design of 18 screens (`design/`);
   - database design (DEPI submission, Part 3);
@@ -38,8 +38,25 @@
   - T7 alerts (open/resolved, rule filters, resolve with a note, the rules with their example thresholds);
   - charts shared by both portals, loaded only with the pages that need them;
   - 64 backend tests, 35 frontend tests.
-- **Next step:** Phase 6, production hardening: the production checklist, a fresh security review, and
-  every item in `TODO-PRODUCTION.md` done or accepted.
+- **Phase 6, production hardening (committed 2026-11-10):**
+  - a fresh security review of the whole codebase (2 high, 6 medium, 8 low findings); every high and medium
+    finding is fixed, the lows are fixed or listed as accepted in `TODO-PRODUCTION.md`;
+  - settings fail safe (a missing `ENVIRONMENT` means production; production refuses the console e-mail client and
+    plain http), an SMTP e-mail client, Sentry (off until `SENTRY_DSN` is set), logs on stdout without tokens or
+    row values, API docs only in development and tests, a 1 MB body limit, CSP on every page;
+  - auth: link tokens after `#`, invitation lookup as a POST, breached-password check, per-account and
+    per-therapist limits, a row lock on refresh;
+  - data: input bounds, sessions only for their own plan week, consent checked on the server, races answered 409;
+  - grouped queries for the patient list, dashboard and plans (`TODO-PRODUCTION` 11);
+  - frontend: crash page, the privacy notice and terms page (draft), its links, sign-out clears a waiting session;
+  - ruff and GitHub Actions CI; 78 backend tests, 35 frontend tests.
+- **Defaults taken in Phase 6 (approved by Fares with the phase, 2026-11-10):**
+  - API docs off in production (kept in `backend/openapi.json`);
+  - Sentry added, off until a DSN is set;
+  - new passwords checked against Have I Been Pwned (`BREACHED_PASSWORD_CHECK=false` turns it off);
+  - the privacy notice and terms drafted for the team, marked as a draft until a lawyer checks it.
+- **Next step:** Phase 7, deployment: hosting choice, e-mail provider, Sentry project, the model file on our
+  domain, proxy settings and backups (`TODO-PRODUCTION.md` items marked 7).
 
 ## Phases
 
@@ -51,6 +68,6 @@
 | 3 | Models and migrations | approved 2026-11-07 |
 | 4 | API and auth | approved 2026-11-07 |
 | 5 | Frontend | approved 2026-11-09 |
-| 6 | Production hardening | next |
-| 7 | Deployment | |
+| 6 | Production hardening | approved 2026-11-10 |
+| 7 | Deployment | next |
 | 8 | Launch checks | |

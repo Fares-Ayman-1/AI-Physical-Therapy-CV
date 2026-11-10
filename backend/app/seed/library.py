@@ -43,7 +43,8 @@ EXERCISES = [
         },
     },
     {
-        "code": "squat", "camera_view": "side", "measured_joint": "knee", "default_target_angle": 100, "is_active": True,
+        "code": "squat", "camera_view": "side", "measured_joint": "knee", "default_target_angle": 100,
+        "is_active": True,
         "rules": {"angle": {"points": ["hip", "knee", "ankle"], "label": "Knee"}, "direction": "decrease",
                   "rest_angle": 170, "enter_angle": 140, "exit_angle": 160, "target_angle": 100, "rom_tolerance": 10,
                   "min_rep_seconds": 0.8, "required": ["shoulder", "hip", "knee", "ankle"]},
@@ -117,7 +118,8 @@ EXERCISES = [
         "texts": {
             "en": {"name": "Shoulder abduction", "purpose": "Brings back the sideways lift of the arm.",
                    "muscles": ["Deltoid", "Supraspinatus"],
-                   "steps": ["Face the camera with your arms at your sides.", "Raise the arm out to the side, thumb up.",
+                   "steps": ["Face the camera with your arms at your sides.",
+                             "Raise the arm out to the side, thumb up.",
                              "Lower it slowly."],
                    "setup_hint": "Face the camera. Show your upper body and hips. Raise the arm to the side."},
             "ar": {"name": "رفع الذراع جانبًا", "purpose": "يستعيد رفع الذراع إلى الجانب.",

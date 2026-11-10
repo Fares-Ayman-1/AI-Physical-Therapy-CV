@@ -65,6 +65,7 @@ Codes match `design/DESIGN.md`. Every page has a PNG design in `design/screens/`
 | T5 | Session report | physiotherapist | `therapist/05-session-report` |
 | T6 | Plan builder | physiotherapist | `therapist/06-plan-builder` |
 | T7 | Alerts | physiotherapist | `therapist/07-alerts` (desktop, mobile) |
+| — | Privacy notice and terms (`/en/privacy`, `/ar/privacy`) | everyone | built from the design system (draft text) |
 | — | Not found (404) and error pages | everyone | built from the design system (empty-state pattern) |
 
 **States every data page builds** (not drawn as separate mockups):
@@ -184,7 +185,8 @@ Unchanged:
 ## 6. API
 
 REST under `/api/v1`. JSON in and out, one error format (`{"error": {"code", "message", "details"}}`),
-and paginated lists (`limit`, `offset`, `total`). OpenAPI docs are at `/api/v1/docs`.
+and paginated lists (`limit`, `offset`, `total`). OpenAPI docs are at `/api/v1/docs` in development and tests
+(off in production; the description is kept in `backend/openapi.json`). Request bodies are limited to 1 MB.
 
 **Access rules:**
 - every endpoint requires login unless marked **public**;
@@ -193,7 +195,7 @@ and paginated lists (`limit`, `offset`, `total`). OpenAPI docs are at `/api/v1/d
 
 | Area | Endpoints | Screens |
 |-----------|------------------------------------------------------------------|-----------|
-| Auth | `POST /auth/therapist-signup` (public) · `POST /auth/verify-email` (public) · `POST /auth/login` (public) · `POST /auth/refresh` (cookie) · `POST /auth/logout` · `POST /auth/forgot-password` (public) · `POST /auth/reset-password` (public) · `GET /auth/invitations/{token}` (public) · `POST /auth/accept-invitation` (public) · `GET /me` | S2–S6 |
+| Auth | `POST /auth/therapist-signup` (public) · `POST /auth/verify-email` (public) · `POST /auth/login` (public) · `POST /auth/refresh` (cookie) · `POST /auth/logout` · `POST /auth/forgot-password` (public) · `POST /auth/reset-password` (public) · `POST /auth/invitations/lookup` (public, token in the body) · `POST /auth/accept-invitation` (public) · `GET /me` | S2–S6 |
 | Patient: self | `GET /me/today` · `GET /me/plan` · `GET /me/progress` · `GET /me/sessions` · `GET /me/settings` · `PATCH /me/settings` · `POST /me/consents` | P1, P2, P8, P9 |
 | Exercises | `GET /exercises` · `GET /exercises/{id}` (texts, rules, mistakes, in the user's language) | P3, P4, P5, T6 |
 | Sessions | `POST /sessions` (session + reps + mistakes in one transaction) · `POST /sessions/{id}/pain` · `GET /sessions/{id}` (report and summary) | P5–P7, T5 |
@@ -209,27 +211,35 @@ and paginated lists (`limit`, `offset`, `total`). OpenAPI docs are at `/api/v1/d
 
 ## 7. Authentication and security
 
-- **Passwords:** argon2id, at least 8 characters, and known-breached passwords are blocked.
+- **Passwords:** argon2id, at least 8 characters, and known-breached passwords are blocked (a short offline list,
+  then Have I Been Pwned's k-anonymity range API: only the first 5 characters of the SHA-1 hash leave the server;
+  if the service does not answer, the check is skipped).
 - **Tokens:**
   - **access token:** a JWT valid for 15 minutes, held in memory by the app;
   - **refresh token:** valid for 14 days, in an `HttpOnly; Secure; SameSite=Strict` cookie scoped to
     `/api/v1/auth`, rotated on every use, and stored only as a hash;
   - reusing an old refresh token ends the whole session family.
 - **One-time e-mail links:**
+  - the token is after `#` in the link, so it never reaches the server's access logs;
   - stored hashed;
   - invitation valid 7 days, password reset 1 hour, e-mail confirmation 24 hours;
   - each works once.
 - **Uniform answers:** no user enumeration. Login uses the same error for wrong e-mail or wrong
   password, and forgot-password always answers "if this e-mail exists, we sent a link".
-- **Rate limits:** on login, sign-up, forgot-password and refresh.
+- **Rate limits:** on login, sign-up, forgot-password and refresh (per IP); 10 wrong passwords for one account in
+  15 minutes pause that account's sign-in; 30 new patients per physiotherapist per hour.
 - **Same origin:** the app and the API are served from the same domain, so the cookie stays
   first-party. CORS allows only the app's own origin.
 - **HTTPS and headers:** HTTPS in production, plus security headers (HSTS, CSP, nosniff, frame-ancestors
-  none).
+  none). The CSP allows only our own files, Google Fonts, WebAssembly for the pose model and the model file's
+  origin; it also blocks MediaPipe's usage reports to Google.
+- **Fails safe:** a missing `ENVIRONMENT` means production, and production refuses to start with the console
+  e-mail client or a plain-http `APP_URL`.
 - **Secrets:** environment variables only, with `.env.example` in Git.
-- **Logs:** auth events are logged without passwords or tokens.
-- **Health data:** consent is saved with its version. Each physiotherapist sees only their own
-  patients. No pictures are stored.
+- **Logs:** auth events are logged without passwords or tokens; database errors without row values. Errors go to
+  Sentry (when `SENTRY_DSN` is set) without request bodies, cookies or local variables.
+- **Health data:** consent is saved with its version, and sessions and pain scores are refused (403) until it is
+  given. Each physiotherapist sees only their own patients. No pictures are stored.
 
 ## 8. Technology
 

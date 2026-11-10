@@ -18,7 +18,11 @@ class _TestEnv(BaseSettings):
 
 # Environment variables win over backend/.env, so everything below connects to the test database.
 os.environ["DATABASE_URL"] = _TestEnv().test_database_url
+os.environ["ENVIRONMENT"] = "test"
 os.environ["ENABLE_SCHEDULER"] = "false"
+os.environ["EMAIL_BACKEND"] = "console"
+os.environ["BREACHED_PASSWORD_CHECK"] = "false"  # no calls to the outside world; tested with a stand-in
+os.environ["SENTRY_DSN"] = ""
 
 
 def alembic_config():
@@ -33,6 +37,7 @@ def alembic_config():
 def schema():
     """A fresh schema from the migrations, plus the exercise library and alert rules."""
     from alembic import command
+
     from app.core.database import SessionLocal, engine
     from app.seed.reference import seed_reference
     cfg = alembic_config()
@@ -48,6 +53,7 @@ def schema():
 def db():
     """A session whose work is rolled back after the test (commits inside the test become savepoints)."""
     from sqlalchemy.orm import Session
+
     from app.core.database import engine
     connection = engine.connect()
     outer = connection.begin()
@@ -72,9 +78,11 @@ def app():
 def client(app, db):
     """An API client whose requests use the test's rolled-back session, so API tests never leak rows."""
     from app.core.database import get_db
+    from app.core.ratelimit import failed_logins
     from app.integrations.email_client import get_email_client
     app.dependency_overrides[get_db] = lambda: db
     get_email_client().sent.clear()
+    failed_logins.reset()
     with TestClient(app) as c:
         yield c
     app.dependency_overrides.clear()

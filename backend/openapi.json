@@ -141,6 +141,9 @@
           "403": {
             "description": "email_not_verified"
           },
+          "429": {
+            "description": "rate_limited or too_many_attempts (wrong passwords for this e-mail)"
+          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -330,24 +333,23 @@
         }
       }
     },
-    "/api/v1/auth/invitations/{token}": {
-      "get": {
+    "/api/v1/auth/invitations/lookup": {
+      "post": {
         "tags": [
           "auth"
         ],
-        "summary": "Who invited this patient (public, link token)",
-        "operationId": "invitation_api_v1_auth_invitations__token__get",
-        "parameters": [
-          {
-            "name": "token",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "title": "Token"
+        "summary": "Who invited this patient (public, link token in the body, never in the address)",
+        "operationId": "invitation_api_v1_auth_invitations_lookup_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TokenIn"
+              }
             }
-          }
-        ],
+          },
+          "required": true
+        },
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -1273,6 +1275,9 @@
           },
           "409": {
             "description": "email_in_use"
+          },
+          "429": {
+            "description": "rate_limited (per therapist)"
           },
           "422": {
             "description": "Validation Error",
@@ -3971,7 +3976,7 @@
         "additionalProperties": false,
         "type": "object",
         "title": "PatientUpdateIn",
-        "description": "Only the fields sent are changed."
+        "description": "Only the fields sent are changed; phone and date of birth can be cleared with null."
       },
       "PlanBrief": {
         "properties": {
@@ -4677,6 +4682,7 @@
           },
           "rules_version": {
             "type": "integer",
+            "maximum": 10000.0,
             "minimum": 1.0,
             "title": "Rules Version"
           },
@@ -5058,7 +5064,8 @@
         },
         "additionalProperties": false,
         "type": "object",
-        "title": "SettingsIn"
+        "title": "SettingsIn",
+        "description": "Only the fields sent are changed; the reminder can be cleared with null."
       },
       "SettingsOut": {
         "properties": {

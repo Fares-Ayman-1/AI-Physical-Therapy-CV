@@ -74,10 +74,15 @@
     "passwordTooShort": "The password must have at least 8 characters.",
     "passwordTooLong": "The password must have at most 128 characters.",
     "passwordsDiffer": "The passwords do not match.",
-    "weak_password": "This password is too common. Please choose another one.",
+    "weak_password": "This password is too common or has appeared in a data leak. Please choose another one.",
     "terms_not_accepted": "Please accept the terms and the privacy notice.",
     "invalid_link": "This link is not valid or has expired. Please ask for a new one.",
-    "validation_error": "Please check the form and try again."
+    "validation_error": "Please check the form and try again.",
+    "too_many_attempts": "Too many wrong passwords for this account. Please wait 15 minutes or reset your password.",
+    "conflict": "This was changed somewhere else at the same time. Please reload the page and try again.",
+    "consent_required": "Please give your consent on the welcome screen first.",
+    "wrong_week": "This exercise is not in your plan for today. Please reload the page.",
+    "payload_too_large": "This is too large to send."
   },
   "notFound": {
     "pageTitle": "Page not found",
@@ -112,7 +117,7 @@
     "email": "Work e-mail",
     "password": "Password",
     "language": "Preferred language",
-    "terms": "I agree to the terms and the privacy notice",
+    "terms": "I agree to the <notice>terms and the privacy notice</notice>",
     "submit": "Create account",
     "submitting": "Creating your account…",
     "haveAccount": "Already have an account?",
@@ -273,7 +278,8 @@
     },
     "footer": {
       "tagline": "An assistant to your physiotherapist, not a replacement. It does not diagnose.",
-      "project": "DEPI graduation project · 2026"
+      "project": "DEPI graduation project · 2026",
+      "legal": "Privacy notice and terms"
     }
   },
   "patient": {
@@ -315,7 +321,7 @@
       "language": "Language for voice and text",
       "consentTitle": "Your consent",
       "consentSharing": "I agree that my exercise numbers are shared with my physiotherapist.",
-      "consentNotice": "I have read the privacy notice.",
+      "consentNotice": "I have read the <notice>privacy notice</notice>.",
       "consentNeeded": "Please tick this box to continue.",
       "continue": "Continue"
     },
@@ -530,7 +536,8 @@
       "shared_mistakes": "The mistakes found in each repetition",
       "shared_pain": "Your pain score after each exercise",
       "shared_notes": "The notes you write on the pain check",
-      "notShared": "Never shared: your video or any picture of you."
+      "notShared": "Never shared: your video or any picture of you.",
+      "readNotice": "Read the privacy notice and terms"
     },
     "outOf10": "{{n}}/10"
   },
@@ -771,6 +778,79 @@
       "exampleBody": "These thresholds are examples to agree with a physiotherapist before use.",
       "active": "On",
       "off": "Off"
+    }
+  },
+  "routeError": {
+    "pageTitle": "Something went wrong",
+    "title": "Something went wrong on this page",
+    "body": "Reloading the page usually fixes it. Nothing you saved is lost.",
+    "reload": "Reload the page",
+    "home": "Go to the start page"
+  },
+  "legal": {
+    "pageTitle": "Privacy notice and terms",
+    "title": "Privacy notice and terms of use",
+    "draft": "Draft for review. A lawyer has not checked this text yet. It must be reviewed under Egypt's Personal Data Protection Law (No. 151 of 2020) before the app is used with real patients.",
+    "version": "Version \u2066{{version}}\u2069",
+    "contents": "On this page",
+    "who": {
+      "title": "Who we are",
+      "p1": "AI Physical Therapy is a graduation project of the Digital Egypt Pioneers Initiative (DEPI). It helps physiotherapists follow their patients' exercises at home.",
+      "p2": "Who is responsible for your data, and how to reach them: [to be added before launch]."
+    },
+    "collect": {
+      "title": "What we collect",
+      "p1": "Only what is needed to follow your rehab:",
+      "i1": "Your account: name, e-mail address and preferred language. Your password is kept only as a protected code that cannot be turned back into the password.",
+      "i2": "Health details your physiotherapist adds: your condition and the affected side, and, if given, your date of birth and phone number.",
+      "i3": "Exercise results: the angles your joints reached, your repetitions and which were correct, the mistakes found, your score, the pain you report (0 to 10) and the time of each session.",
+      "i4": "Notes your physiotherapist writes about your progress."
+    },
+    "camera": {
+      "title": "The camera and your video",
+      "p1": "The camera picture is analysed on your own device, in the browser. No video or photo is sent to us or stored anywhere. Only the numbers listed above leave your device."
+    },
+    "use": {
+      "title": "Why we use it",
+      "p1": "To show you your exercises and your progress, to let your physiotherapist follow your rehab and change your plan, and to alert your physiotherapist, for example when your pain is high or sessions are missed. We do not show advertising, sell data or use it for anything else."
+    },
+    "consent": {
+      "title": "Your consent",
+      "p1": "We use your health data only with your explicit consent, which you give on the welcome screen. You can withdraw it at any time by contacting your physiotherapist or us; your physiotherapist then stops receiving new results.",
+      "p2": "How to withdraw consent inside the app: [to be added before launch]."
+    },
+    "share": {
+      "title": "Who can see your data",
+      "p1": "Your physiotherapist sees your details and results. Other patients and other physiotherapists cannot. A few service providers handle data for us, under contract:",
+      "i1": "the hosting company that runs our server and database;",
+      "i2": "the e-mail service that sends invitations and password e-mails;",
+      "i3": "an error-tracking service that receives technical error reports, without your health data;",
+      "i4": "Google, whose servers send your device the file that recognises body positions (no data about you is sent with that request);",
+      "i5": "Have I Been Pwned: when you choose a password, only the first 5 characters of a code made from it are sent, to check that it has not leaked. The password itself never leaves our server."
+    },
+    "keep": {
+      "title": "How long we keep it",
+      "p1": "We keep your data while you follow a plan with your physiotherapist, and then for [a period to be agreed and added before launch]. After that it is deleted."
+    },
+    "rights": {
+      "title": "Your rights",
+      "p1": "Under Law No. 151 of 2020 you can ask to know which data we hold about you, to get a copy, to correct it, to delete it and to withdraw your consent. Contact: [e-mail address to be added before launch]. You can also complain to Egypt's Personal Data Protection Centre."
+    },
+    "security": {
+      "title": "How we protect it",
+      "p1": "All traffic is encrypted (HTTPS). Passwords are kept with a strong one-way code (Argon2). Each physiotherapist can reach only their own patients, and sign-in attempts are limited."
+    },
+    "cookies": {
+      "title": "Cookies",
+      "p1": "Two small cookies only: one keeps you signed in (for up to 14 days) and one remembers your language. No advertising or tracking cookies."
+    },
+    "terms": {
+      "title": "Terms of use",
+      "i1": "The app helps your physiotherapist; it does not replace them and it does not diagnose. Follow your physiotherapist's instructions.",
+      "i2": "Stop the exercise and contact your physiotherapist if your pain reaches 7 out of 10 or more, or if anything feels wrong.",
+      "i3": "The app is not for emergencies. In an emergency in Egypt, call 123 for an ambulance.",
+      "i4": "Physiotherapists are responsible for the plans they prescribe and for reviewing their patients' results.",
+      "i5": "Your account is personal: do not share your password."
     }
   }
 }

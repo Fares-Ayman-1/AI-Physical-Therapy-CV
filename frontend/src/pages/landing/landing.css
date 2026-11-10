@@ -709,6 +709,16 @@ html:has(.landing) {
   font-size: var(--text-sm);
 }
 
+.landing__footer-link {
+  display: inline-block;
+  margin-block-start: var(--space-1);
+  color: var(--color-primary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .landing__footer-brand .landing__footer-name {
   color: var(--color-primary);
   font-size: var(--text-md);

@@ -1,10 +1,10 @@
 import datetime as dt
 import uuid
-from typing import Literal
+from typing import ClassVar, Literal
 
 from pydantic import Field
 
-from app.schemas.common import In, Lang, Num, Out
+from app.schemas.common import In, Lang, Num, Out, PatchIn
 
 
 class DoneToday(Out):
@@ -49,7 +49,9 @@ class TodayOut(Out):
     last_session: LastSession | None
 
 
-class SettingsIn(In):
+class SettingsIn(PatchIn):
+    """Only the fields sent are changed; the reminder can be cleared with null."""
+    required: ClassVar[tuple[str, ...]] = ("preferred_language", "voice_enabled", "voice_speed", "text_size")
     preferred_language: Lang | None = None
     voice_enabled: bool | None = None
     voice_speed: Literal["slow", "normal", "fast"] | None = None

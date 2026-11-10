@@ -2,14 +2,18 @@
 alert_rules.params, and a patient has at most one open alert per rule. Alerts are database rows only, so they are
 written in the same transaction as the session or pain score that triggered them."""
 import datetime as dt
+import logging
 import uuid
 
 from sqlalchemy import func, select
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from app.core.errors import AppError, not_found
 from app.models import Alert, AlertRule, ExerciseSession, PainLog, PatientProfile, Plan, PlanExercise, User
 from app.services.common import TZ, local_date, session_query, today
+
+log = logging.getLogger("app.alerts")
 
 
 def _rule(db: Session, code: str) -> AlertRule | None:
@@ -18,13 +22,14 @@ def _rule(db: Session, code: str) -> AlertRule | None:
 
 def _raise(db: Session, patient_id: uuid.UUID, rule: AlertRule, message: str,
            session_id: uuid.UUID | None = None) -> bool:
-    """Open an alert unless one of this rule is already open for the patient."""
-    exists = db.scalar(select(Alert.id).where(Alert.patient_id == patient_id, Alert.rule_id == rule.id,
-                                              Alert.resolved_at.is_(None)))
-    if exists:
-        return False
-    db.add(Alert(patient_id=patient_id, rule_id=rule.id, session_id=session_id, message=message))
-    return True
+    """Open an alert unless one of this rule is already open for the patient. ON CONFLICT DO NOTHING: when two
+    requests raise the same alert at once, one alert is kept and neither request fails."""
+    added = db.scalar(insert(Alert).values(id=uuid.uuid4(), patient_id=patient_id, rule_id=rule.id,
+                                           session_id=session_id, message=message)
+                      .on_conflict_do_nothing(index_elements=[Alert.patient_id, Alert.rule_id],
+                                              index_where=Alert.resolved_at.is_(None))
+                      .returning(Alert.id))
+    return added is not None
 
 
 def after_pain(db: Session, patient_id: uuid.UUID, session: ExerciseSession) -> bool:
@@ -68,7 +73,7 @@ def after_session(db: Session, patient_id: uuid.UUID, session: ExerciseSession, 
                                   ExerciseSession.best_angle.is_not(None))
                            .order_by(ExerciseSession.started_at.desc()).limit(n)).all()[::-1]
         worse = (lambda a, b: b < a) if direction == "increase" else (lambda a, b: b > a)
-        if len(bests) == n and all(worse(a, b) for a, b in zip(bests, bests[1:])):
+        if len(bests) == n and all(worse(a, b) for a, b in zip(bests, bests[1:], strict=False)):
             shown = ", ".join(f"{b:.0f}°" for b in bests)
             if _raise(db, patient_id, rule, f"Best angle went down in {n} sessions in a row: {shown} "
                                             f"({exercise_code.replace('_', ' ')})", session.id):
@@ -84,13 +89,23 @@ def missed_sessions(db: Session, day: dt.date | None = None) -> int:
     day = day or today()
     n = rule.params["planned_days_missed"]
     count = 0
-    for plan in db.scalars(select(Plan).where(Plan.status == "active", Plan.start_date <= day)):
-        last = db.scalar(session_query(func.max(local_date(ExerciseSession.started_at)))
-                         .where(Plan.patient_id == plan.patient_id))
-        since = max(last or plan.start_date - dt.timedelta(days=1), plan.start_date - dt.timedelta(days=1))
-        if (day - since).days > n and _raise(db, plan.patient_id, rule, f"No session for {n} planned days"):
-            count += 1
-    db.commit()
+    plans = db.execute(select(Plan.patient_id, Plan.start_date).where(Plan.status == "active",
+                                                                      Plan.start_date <= day)).all()
+    last = dict(db.execute(session_query(Plan.patient_id, func.max(local_date(ExerciseSession.started_at)))
+                           .where(Plan.patient_id.in_([p.patient_id for p in plans]))
+                           .group_by(Plan.patient_id)).all())
+    for patient_id, start in plans:
+        before = start - dt.timedelta(days=1)
+        since = max(last.get(patient_id) or before, before)
+        if (day - since).days <= n:
+            continue
+        try:  # one patient's failure must not undo the alerts of the others
+            if _raise(db, patient_id, rule, f"No session for {n} planned days"):
+                count += 1
+            db.commit()
+        except Exception:
+            db.rollback()
+            log.exception("missed-sessions check failed for one patient")
     return count
 
 

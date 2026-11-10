@@ -4,7 +4,7 @@
 import { ChevronDown, LogOut, Stethoscope } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 
 import type { Settings as SettingsData } from '../../api/patient'
 import { useSettings, useToday, useUpdateSettings } from '../../api/patient'
@@ -164,6 +164,9 @@ function SettingsView({ data }: { data: SettingsData }) {
           </ul>
           <p className="pt-muted">{t('patient.settings.notShared')}</p>
         </details>
+        <Link className="legal__link" to={localeHref('/privacy', lang)}>
+          {t('patient.settings.readNotice')}
+        </Link>
       </section>
 
       {update.isError ? <Notice tone="error">{t('patient.settings.saveFailed')}</Notice> : null}

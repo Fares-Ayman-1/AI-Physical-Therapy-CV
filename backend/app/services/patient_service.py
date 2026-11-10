@@ -2,17 +2,36 @@
 Every function takes the therapist and only ever touches that therapist's own patients."""
 import datetime as dt
 import uuid
+from collections import defaultdict
 
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.core.errors import AppError, not_found
-from app.models import (Alert, AlertRule, Exercise, ExerciseSession, PainLog, PatientProfile, Plan,
-                        PlanExercise, TherapistNote, User)
+from app.models import (
+    Alert,
+    AlertRule,
+    Exercise,
+    ExerciseSession,
+    PainLog,
+    PatientProfile,
+    Plan,
+    PlanExercise,
+    TherapistNote,
+    User,
+)
 from app.services import auth_service
-from app.services.common import (active_plan, adherence_7d, exercise_names, local_date, owned_profile,
-                                 session_query, today, week_of)
+from app.services.common import (
+    active_plan,
+    adherence_many,
+    exercise_names,
+    local_date,
+    owned_profile,
+    session_query,
+    today,
+    week_of,
+)
 
 
 def _plan_brief(plan: Plan | None, day: dt.date) -> dict | None:
@@ -20,28 +39,45 @@ def _plan_brief(plan: Plan | None, day: dt.date) -> dict | None:
                                       "start_date": plan.start_date}
 
 
-def _summary(db: Session, profile: PatientProfile, day: dt.date) -> dict:
-    user = profile.user
-    plan = active_plan(db, user.id)
-    recent = db.execute(session_query(ExerciseSession.started_at, ExerciseSession.score,
-                                                          PainLog.pain)
-                        .outerjoin(PainLog, PainLog.session_id == ExerciseSession.id)
-                        .where(Plan.patient_id == user.id).order_by(ExerciseSession.started_at.desc()).limit(3)
-                        ).all()
-    scores = [r.score for r in recent]
-    pains = [r.pain for r in recent[:2] if r.pain is not None]
-    alerts = db.execute(select(AlertRule.severity).join(Alert, Alert.rule_id == AlertRule.id)
-                        .where(Alert.patient_id == user.id, Alert.resolved_at.is_(None))).scalars().all()
-    status = ("alert" if "high" in alerts else "needs_attention" if alerts else "no_plan" if plan is None
-              else "on_track")
-    pending = user.password_hash is None
-    return {"id": user.id, "full_name": user.full_name, "condition": profile.condition,
-            "affected_side": profile.affected_side, "plan": _plan_brief(plan, day),
-            "adherence": adherence_7d(db, user.id, plan, day),
-            "last_session_at": recent[0].started_at if recent else None,
-            "recent_accuracy": round(sum(scores) / len(scores), 1) if scores else None,
-            "recent_pain": round(sum(pains) / len(pains), 1) if pains else None,
-            "open_alerts": len(alerts), "status": status, "invitation_pending": pending}
+def _summaries(db: Session, profiles: list[PatientProfile], day: dt.date) -> list[dict]:
+    """The list row of each patient: plan week, adherence, recent accuracy and pain, open alerts and status.
+    A fixed number of queries however many patients there are."""
+    ids = [p.user_id for p in profiles]
+    if not ids:
+        return []
+    users = {u.id: u for u in db.scalars(select(User).where(User.id.in_(ids)))}
+    plans = {pl.patient_id: pl for pl in db.scalars(select(Plan).where(Plan.patient_id.in_(ids),
+                                                                       Plan.status == "active"))}
+    adherence = adherence_many(db, plans, day)
+    newest = func.row_number().over(partition_by=Plan.patient_id,
+                                    order_by=ExerciseSession.started_at.desc()).label("n")
+    ranked = (session_query(Plan.patient_id, ExerciseSession.started_at, ExerciseSession.score, PainLog.pain, newest)
+              .outerjoin(PainLog, PainLog.session_id == ExerciseSession.id)
+              .where(Plan.patient_id.in_(ids)).subquery())
+    recent: dict[uuid.UUID, list] = defaultdict(list)
+    for r in db.execute(select(ranked).where(ranked.c.n <= 3).order_by(ranked.c.patient_id, ranked.c.n)).all():
+        recent[r.patient_id].append(r)
+    alerts: dict[uuid.UUID, list[str]] = defaultdict(list)
+    for patient_id, severity in db.execute(select(Alert.patient_id, AlertRule.severity)
+                                           .join(AlertRule, AlertRule.id == Alert.rule_id)
+                                           .where(Alert.patient_id.in_(ids), Alert.resolved_at.is_(None))).all():
+        alerts[patient_id].append(severity)
+    out = []
+    for profile in profiles:
+        pid = profile.user_id
+        user, plan, rows, open_ = users[pid], plans.get(pid), recent[pid], alerts[pid]
+        scores = [r.score for r in rows]
+        pains = [r.pain for r in rows[:2] if r.pain is not None]
+        status = ("alert" if "high" in open_ else "needs_attention" if open_ else "no_plan" if plan is None
+                  else "on_track")
+        out.append({"id": user.id, "full_name": user.full_name, "condition": profile.condition,
+                    "affected_side": profile.affected_side, "plan": _plan_brief(plan, day),
+                    "adherence": adherence.get(user.id),
+                    "last_session_at": rows[0].started_at if rows else None,
+                    "recent_accuracy": round(sum(scores) / len(scores), 1) if scores else None,
+                    "recent_pain": round(sum(pains) / len(pains), 1) if pains else None,
+                    "open_alerts": len(open_), "status": status, "invitation_pending": user.password_hash is None})
+    return out
 
 
 def list_patients(db: Session, therapist: User, search: str | None, limit: int, offset: int) -> tuple[list, int]:
@@ -51,9 +87,8 @@ def list_patients(db: Session, therapist: User, search: str | None, limit: int, 
         like = f"%{search.lower()}%"
         q = q.where(or_(func.lower(User.full_name).like(like), func.lower(PatientProfile.condition).like(like)))
     total = db.scalar(select(func.count()).select_from(q.subquery()))
-    profiles = db.scalars(q.order_by(User.full_name).limit(limit).offset(offset)).all()
-    day = today()
-    return [_summary(db, p, day) for p in profiles], total
+    profiles = db.scalars(q.order_by(User.full_name, User.id).limit(limit).offset(offset)).all()
+    return _summaries(db, list(profiles), today()), total
 
 
 def get_patient(db: Session, therapist: User, patient_id: uuid.UUID) -> dict:
@@ -63,7 +98,7 @@ def get_patient(db: Session, therapist: User, patient_id: uuid.UUID) -> dict:
     if profile.date_of_birth:
         b = profile.date_of_birth
         age = day.year - b.year - ((day.month, day.day) < (b.month, b.day))
-    return {**_summary(db, profile, day), "email": user.email, "phone": profile.phone,
+    return {**_summaries(db, [profile], day)[0], "email": user.email, "phone": profile.phone,
             "date_of_birth": profile.date_of_birth, "age": age, "preferred_language": user.preferred_language,
             "created_at": user.created_at}
 

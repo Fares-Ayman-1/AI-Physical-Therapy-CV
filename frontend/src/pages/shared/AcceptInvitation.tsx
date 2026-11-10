@@ -35,7 +35,7 @@ export function AcceptInvitation() {
 
   const invitation = useQuery({
     queryKey: ['invitation', token],
-    queryFn: () => api<Invitation>(`/auth/invitations/${token}`, { auth: false }),
+    queryFn: () => api<Invitation>('/auth/invitations/lookup', { method: 'POST', body: { token }, auth: false }),
     enabled: Boolean(token),
     staleTime: Infinity,
   })

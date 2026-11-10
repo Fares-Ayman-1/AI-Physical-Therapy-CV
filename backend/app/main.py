@@ -2,13 +2,14 @@
 from contextlib import asynccontextmanager
 
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from slowapi.middleware import SlowAPIMiddleware
 
 from app.core import errors, scheduler
 from app.core.config import settings
 from app.core.deps import forbid_unknown_query
+from app.core.observability import setup_logging, setup_sentry
 from app.core.ratelimit import limiter
 from app.routers import auth, exercises, health, me, monitoring, patients, plans, sessions
 
@@ -21,6 +22,73 @@ SECURITY_HEADERS = {
 }
 
 
+def content_security_policy() -> str:
+    """For the pages (not the API): our own files, Google Fonts, the WebAssembly runtime of the pose model, and
+    the origin of the model file itself (settings.csp_connect_extra) until it is served from our domain.
+    MediaPipe also tries to send usage reports to odml.pa.googleapis.com; that stays blocked on purpose (the
+    browser console shows it as a refused connection)."""
+    connect = " ".join(["'self'", *settings.csp_connect_extra.split()])
+    return "; ".join([
+        "default-src 'self'",
+        "script-src 'self' 'wasm-unsafe-eval'",
+        "style-src 'self' https://fonts.googleapis.com",
+        "font-src 'self' https://fonts.gstatic.com",
+        "img-src 'self' data: blob:",
+        f"connect-src {connect}",
+        "media-src 'self' blob:",
+        "worker-src 'self' blob:",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+        "frame-ancestors 'none'",
+    ])
+
+
+class BodyLimit:
+    """Refuses request bodies over settings.max_body_bytes (413), whether or not Content-Length is sent."""
+
+    def __init__(self, app, max_bytes: int):
+        self.app, self.max = app, max_bytes
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        too_large = JSONResponse(errors.error_body("payload_too_large", "The request is too large."), status_code=413)
+        length = dict(scope["headers"]).get(b"content-length", b"")
+        if length.isdigit() and int(length) > self.max:
+            return await too_large(scope, receive, send)
+        # No Content-Length (a chunked upload): count while the app reads. Past the limit the app is told the
+        # client went away, its answer is dropped, and the 413 is sent instead.
+        received, over, started = 0, False, False
+
+        async def limited():
+            nonlocal received, over
+            if over:
+                return {"type": "http.disconnect"}
+            message = await receive()
+            if message["type"] == "http.request":
+                received += len(message.get("body", b""))
+                if received > self.max:
+                    over = True
+                    return {"type": "http.disconnect"}
+            return message
+
+        async def guarded_send(message):
+            nonlocal started
+            if over:
+                return
+            started = started or message["type"] == "http.response.start"
+            await send(message)
+
+        try:
+            await self.app(scope, limited, guarded_send)
+        except Exception:
+            if not over:
+                raise
+        if over and not started:
+            await too_large(scope, receive, send)
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     jobs = scheduler.start() if settings.enable_scheduler else None
@@ -30,30 +98,37 @@ async def lifespan(_: FastAPI):
 
 
 def create_app() -> FastAPI:
+    setup_logging()
+    setup_sentry()
+    docs = settings.is_local  # the API description is public only in development and tests (exported to openapi.json)
     app = FastAPI(
         title="AI Physical Therapy API",
         version="0.1.0",
         description="REST API of the AI Physical Therapy web app. Errors always come as "
                     '`{"error": {"code", "message", "details"}}`; lists as `{"data", "pagination"}`. '
                     "Send the access token as `Authorization: Bearer <token>`.",
-        docs_url=f"{API}/docs",
+        docs_url=f"{API}/docs" if docs else None,
         redoc_url=None,
-        openapi_url=f"{API}/openapi.json",
+        openapi_url=f"{API}/openapi.json" if docs else None,
         lifespan=lifespan,
     )
     errors.install(app)
     app.state.limiter = limiter
     app.add_middleware(SlowAPIMiddleware)
+    app.add_middleware(BodyLimit, max_bytes=settings.max_body_bytes)
+    csp = content_security_policy()
 
     @app.middleware("http")
     async def security_headers(request, call_next):
         response = await call_next(request)
         for name, value in SECURITY_HEADERS.items():
             response.headers.setdefault(name, value)
-        if not settings.is_development:
+        if not settings.is_local:
             response.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
         if request.url.path.startswith(API):
             response.headers.setdefault("Cache-Control", "no-store")  # health data must not sit in caches
+        else:
+            response.headers.setdefault("Content-Security-Policy", csp)
         return response
 
     api = APIRouter(prefix=API, dependencies=[Depends(forbid_unknown_query)])

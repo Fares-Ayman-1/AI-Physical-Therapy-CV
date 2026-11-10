@@ -5,6 +5,7 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from slowapi.errors import RateLimitExceeded
+from sqlalchemy.exc import DBAPIError, IntegrityError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 log = logging.getLogger("app.errors")
@@ -52,7 +53,31 @@ def install(app: FastAPI) -> None:
         return JSONResponse(error_body("rate_limited", "Too many requests. Please wait and try again."),
                             status_code=429, headers={"Retry-After": retry})
 
+    @app.exception_handler(IntegrityError)
+    async def conflict(_: Request, exc: IntegrityError):
+        # A unique key taken twice: two requests changed the same thing at once (the checks in the services passed
+        # for both, the database kept one). Other integrity errors are bugs in the validation: a 500 as usual.
+        # The database session is rolled back when the request ends.
+        if getattr(exc.orig, "sqlstate", None) != "23505":
+            return _internal(exc)
+        log.warning("unique key race on %s", _constraint(exc))
+        return JSONResponse(error_body("conflict", "This was changed at the same time by another request. "
+                                                   "Please reload and try again."), status_code=409)
+
     @app.exception_handler(Exception)
     async def unexpected(_: Request, exc: Exception):  # never leak stack traces or SQL to the client
+        return _internal(exc)
+
+
+def _constraint(exc: DBAPIError) -> str:
+    return getattr(getattr(exc.orig, "diag", None), "constraint_name", None) or "?"
+
+
+def _internal(exc: Exception) -> JSONResponse:
+    if isinstance(exc, DBAPIError):
+        # The database's own message repeats the row's values (names, e-mails): log only what kind of error it was.
+        log.error("database error %s (sqlstate %s, constraint %s)", type(exc.orig).__name__,
+                  getattr(exc.orig, "sqlstate", "?"), _constraint(exc))
+    else:
         log.exception("unhandled error", exc_info=exc)
-        return JSONResponse(error_body("internal_error", "Something went wrong. Please try again."), status_code=500)
+    return JSONResponse(error_body("internal_error", "Something went wrong. Please try again."), status_code=500)

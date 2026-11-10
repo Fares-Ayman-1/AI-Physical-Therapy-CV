@@ -23,23 +23,43 @@ def _owned_plan(db: Session, therapist: User, plan_id: uuid.UUID) -> Plan:
 
 
 def locked_weeks(db: Session, plan_id: uuid.UUID) -> list[int]:
-    return sorted(db.scalars(select(func.distinct(PlanExercise.week_no))
-                             .join(ExerciseSession, ExerciseSession.plan_exercise_id == PlanExercise.id)
-                             .where(PlanExercise.plan_id == plan_id)).all())
+    return _locked(db, [plan_id]).get(plan_id, [])
+
+
+def _locked(db: Session, plan_ids: list[uuid.UUID]) -> dict[uuid.UUID, list[int]]:
+    out: dict[uuid.UUID, list[int]] = {}
+    for plan_id, week in db.execute(select(PlanExercise.plan_id, PlanExercise.week_no).distinct()
+                                    .join(ExerciseSession, ExerciseSession.plan_exercise_id == PlanExercise.id)
+                                    .where(PlanExercise.plan_id.in_(plan_ids))
+                                    .order_by(PlanExercise.plan_id, PlanExercise.week_no)).all():
+        out.setdefault(plan_id, []).append(week)
+    return out
 
 
 def plan_out(db: Session, plan: Plan, lang: str) -> dict:
+    return plans_out(db, [plan], lang)[0]
+
+
+def plans_out(db: Session, plans: list[Plan], lang: str) -> list[dict]:
+    """Plans with their rows (exercise names in lang) and locked weeks: three queries for any number of plans."""
+    if not plans:
+        return []
     names = exercise_names(db, lang)
     exercises = {e.id: e for e in db.scalars(select(Exercise).where(
-        Exercise.id.in_({r.exercise_id for r in plan.exercises})))}
-    rows = [{"id": r.id, "week_no": r.week_no, "exercise_id": r.exercise_id,
-             "exercise_code": exercises[r.exercise_id].code,
-             "exercise_name": names.get(r.exercise_id, exercises[r.exercise_id].code),
-             "camera_view": exercises[r.exercise_id].camera_view,
-             **{f: getattr(r, f) for f in ROW_FIELDS}} for r in plan.exercises]
-    return {"id": plan.id, "patient_id": plan.patient_id, "status": plan.status, "start_date": plan.start_date,
-            "weeks": plan.weeks, "published_at": plan.published_at, "current_week": week_of(plan, today()),
-            "locked_weeks": locked_weeks(db, plan.id), "rows": rows}
+        Exercise.id.in_({r.exercise_id for p in plans for r in p.exercises})))}
+    locked = _locked(db, [p.id for p in plans])
+    day = today()
+    out = []
+    for plan in plans:
+        rows = [{"id": r.id, "week_no": r.week_no, "exercise_id": r.exercise_id,
+                 "exercise_code": exercises[r.exercise_id].code,
+                 "exercise_name": names.get(r.exercise_id, exercises[r.exercise_id].code),
+                 "camera_view": exercises[r.exercise_id].camera_view,
+                 **{f: getattr(r, f) for f in ROW_FIELDS}} for r in plan.exercises]
+        out.append({"id": plan.id, "patient_id": plan.patient_id, "status": plan.status,
+                    "start_date": plan.start_date, "weeks": plan.weeks, "published_at": plan.published_at,
+                    "current_week": week_of(plan, day), "locked_weeks": locked.get(plan.id, []), "rows": rows})
+    return out
 
 
 def _check_exercises(db: Session, data) -> None:
@@ -55,8 +75,8 @@ def list_plans(db: Session, therapist: User, patient_id: uuid.UUID, lang: str, l
     owned_profile(db, therapist, patient_id)
     q = select(Plan).where(Plan.patient_id == patient_id).options(selectinload(Plan.exercises))
     total = db.scalar(select(func.count()).select_from(Plan).where(Plan.patient_id == patient_id))
-    plans = db.scalars(q.order_by(Plan.created_at.desc()).limit(limit).offset(offset)).all()
-    return [plan_out(db, p, lang) for p in plans], total
+    plans = db.scalars(q.order_by(Plan.created_at.desc(), Plan.id).limit(limit).offset(offset)).all()
+    return plans_out(db, list(plans), lang), total
 
 
 def create_plan(db: Session, therapist: User, patient_id: uuid.UUID, data, lang: str) -> dict:

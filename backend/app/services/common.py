@@ -8,8 +8,15 @@ from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.core.errors import not_found
-from app.models import (ExerciseErrorTranslation, ExerciseSession, ExerciseTranslation, PatientProfile, Plan,
-                        PlanExercise, User)
+from app.models import (
+    ExerciseErrorTranslation,
+    ExerciseSession,
+    ExerciseTranslation,
+    PatientProfile,
+    Plan,
+    PlanExercise,
+    User,
+)
 
 TZ = ZoneInfo(settings.time_zone)
 
@@ -63,20 +70,33 @@ def session_query(*columns):
             .join(Plan, Plan.id == PlanExercise.plan_id))
 
 
-def adherence_7d(db: Session, patient_id: uuid.UUID, plan: Plan | None, day: dt.date | None = None) -> int | None:
+def adherence_7d(db: Session, patient_id: uuid.UUID, plan: Plan | None,
+                 day: dt.date | None = None) -> int | None:
     """Days with a session in the last 7 days, as a share of the planned days per week (0-100)."""
-    if plan is None:
-        return None
+    return adherence_many(db, {patient_id: plan} if plan else {}, day).get(patient_id)
+
+
+def adherence_many(db: Session, plans: dict[uuid.UUID, Plan],
+                   day: dt.date | None = None) -> dict[uuid.UUID, int | None]:
+    """adherence_7d for many patients at once ({patient_id: active plan}), in two queries."""
+    if not plans:
+        return {}
     day = day or today()
-    planned = db.scalar(select(func.max(PlanExercise.days_per_week)).where(
-        PlanExercise.plan_id == plan.id, PlanExercise.week_no == week_of(plan, day)))
-    if not planned:
-        return None
-    done = db.scalar(select(func.count(func.distinct(local_date(ExerciseSession.started_at))))
-                     .select_from(ExerciseSession)
-                     .join(PlanExercise, PlanExercise.id == ExerciseSession.plan_exercise_id)
-                     .join(Plan, Plan.id == PlanExercise.plan_id)
-                     .where(Plan.patient_id == patient_id,
-                            local_date(ExerciseSession.started_at) > day - dt.timedelta(days=7),
-                            local_date(ExerciseSession.started_at) <= day))
-    return min(100, round(100 * done / planned))
+    planned = {(plan_id, week): n for plan_id, week, n in db.execute(
+        select(PlanExercise.plan_id, PlanExercise.week_no, func.max(PlanExercise.days_per_week))
+        .where(PlanExercise.plan_id.in_([p.id for p in plans.values()]))
+        .group_by(PlanExercise.plan_id, PlanExercise.week_no)).all()}
+    done = dict(db.execute(
+        select(Plan.patient_id, func.count(func.distinct(local_date(ExerciseSession.started_at))))
+        .select_from(ExerciseSession)
+        .join(PlanExercise, PlanExercise.id == ExerciseSession.plan_exercise_id)
+        .join(Plan, Plan.id == PlanExercise.plan_id)
+        .where(Plan.patient_id.in_(list(plans)),
+               local_date(ExerciseSession.started_at) > day - dt.timedelta(days=7),
+               local_date(ExerciseSession.started_at) <= day)
+        .group_by(Plan.patient_id)).all())
+    out: dict[uuid.UUID, int | None] = {}
+    for patient_id, plan in plans.items():
+        n = planned.get((plan.id, week_of(plan, day)))
+        out[patient_id] = min(100, round(100 * done.get(patient_id, 0) / n)) if n else None
+    return out

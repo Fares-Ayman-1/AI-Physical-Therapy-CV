@@ -5,8 +5,17 @@ from fastapi import APIRouter, Cookie, Request, Response, status
 from app.core.config import settings
 from app.core.deps import DB, CurrentUser
 from app.core.ratelimit import AUTH_LIMIT, limiter
-from app.schemas.auth import (AcceptInvitationIn, EmailIn, InvitationOut, LoginIn, ResetPasswordIn, SessionOut,
-                              TherapistSignupIn, TokenIn, UserOut)
+from app.schemas.auth import (
+    AcceptInvitationIn,
+    EmailIn,
+    InvitationOut,
+    LoginIn,
+    ResetPasswordIn,
+    SessionOut,
+    TherapistSignupIn,
+    TokenIn,
+    UserOut,
+)
 from app.schemas.common import Message
 from app.services import auth_service as auth
 
@@ -38,7 +47,8 @@ def verify_email(request: Request, body: TokenIn, db: DB):
 
 
 @router.post("/auth/login", response_model=SessionOut, summary="Sign in (public)",
-             responses={401: {"description": "invalid_credentials"}, 403: {"description": "email_not_verified"}})
+             responses={401: {"description": "invalid_credentials"}, 403: {"description": "email_not_verified"},
+                        429: {"description": "rate_limited or too_many_attempts (wrong passwords for this e-mail)"}})
 @limiter.limit(AUTH_LIMIT)
 def login(request: Request, response: Response, body: LoginIn, db: DB):
     return _session(response, db, auth.login(db, body.email, body.password, body.role))
@@ -72,11 +82,11 @@ def reset_password(request: Request, body: ResetPasswordIn, db: DB):
     return Message(message="Your password is changed. Please sign in.")
 
 
-@router.get("/auth/invitations/{token}", response_model=InvitationOut,
-            summary="Who invited this patient (public, link token)")
+@router.post("/auth/invitations/lookup", response_model=InvitationOut,
+             summary="Who invited this patient (public, link token in the body, never in the address)")
 @limiter.limit(AUTH_LIMIT)
-def invitation(request: Request, token: str, db: DB):
-    return auth.invitation_info(db, token)
+def invitation(request: Request, body: TokenIn, db: DB):
+    return auth.invitation_info(db, body.token)
 
 
 @router.post("/auth/accept-invitation", response_model=SessionOut,

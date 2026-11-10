@@ -25,7 +25,8 @@ class Plan(TimestampMixin, Base):
     published_at: Mapped[dt.datetime | None]
 
     exercises: Mapped[list["PlanExercise"]] = relationship(
-        back_populates="plan", cascade="all, delete-orphan", order_by=lambda: [PlanExercise.week_no, PlanExercise.sort_order])
+        back_populates="plan", cascade="all, delete-orphan",
+        order_by=lambda: [PlanExercise.week_no, PlanExercise.sort_order])
 
     __table_args__ = (
         between("weeks", 1, 52),
