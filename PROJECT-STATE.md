@@ -1,7 +1,7 @@
 # Project state — web app
 
-- **Current phase:** 7 (deployment), in progress. Phases 0 to 4 approved on 2026-11-07, phase 5 on 2026-11-09, phase 6
-  on 2026-11-10.
+- **Current phase:** 8 (launch checks), next. Phases 0 to 4 approved on 2026-11-07, phase 5 on 2026-11-09, phase 6
+  on 2026-11-10, phase 7 on 2026-11-12.
 - **Completed:**
   - UI/UX design of 18 screens (`design/`);
   - database design (DEPI submission, Part 3);
@@ -57,7 +57,13 @@
   - the privacy notice and terms drafted for the team, marked as a draft until a lawyer checks it.
 - **Decisions for Phase 7 (Fares, 2026-11-10):** Railway; e-mail from his Gmail address through the Gmail API
   (Railway's Hobby plan blocks SMTP); production only, no staging; push `web-app` to GitHub and deploy from it.
-- **Phase 7, so far (committed 2026-11-10, pushed to GitHub):**
+- **Phase 7, live since 2026-11-12:** https://web-production-bafc1422.up.railway.app (Railway, deployed from
+  `web-app` after CI). Checked live: health, pages in both languages, security headers, https, the self-hosted
+  pose model, the release step, auto-deploy on push, and the per-IP sign-in limit (now read from `X-Real-IP`;
+  `X-Forwarded-For` ends in a changing Railway hop), and a real confirmation e-mail sent from Fares's Gmail
+  (he signed up as the first physiotherapist). Still open: backups, Sentry, a rollback rehearsal
+  (`TODO-PRODUCTION.md` 8, 19, 21).
+- **Phase 7, the setup (committed 2026-11-10 and 2026-11-12, pushed to GitHub):**
   - one Docker image (frontend build, pose model on our domain, non-root uvicorn), checked locally against an empty
     database in production mode: migrations from zero, reference data, health, pages, CSP, model loading;
   - `.railway/railway.ts` (Infrastructure as Code; `railway.json` stops being read on 2026-12-01): Dockerfile build,
@@ -68,8 +74,7 @@
     version; CI also builds the image; 83 backend tests.
 - **Work happens in the worktree `.worktrees/web-app`**, because the main folder is on the `models` branch (model
   building plan session).
-- **Next step:** Fares creates the Gmail OAuth client and runs the token script; then commit, push `web-app`,
-  connect the repository to the service, first deploy, live checks.
+- **Next step:** Phase 8, the launch checks on the live site, written up in `LAUNCH-REPORT.md`.
 
 ## Phases
 
@@ -82,5 +87,5 @@
 | 4 | API and auth | approved 2026-11-07 |
 | 5 | Frontend | approved 2026-11-09 |
 | 6 | Production hardening | approved 2026-11-10 |
-| 7 | Deployment | in progress |
-| 8 | Launch checks | |
+| 7 | Deployment | approved 2026-11-12 |
+| 8 | Launch checks | next |

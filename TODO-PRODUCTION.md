@@ -5,7 +5,6 @@ before launch (Phase 8).
 
 | # | Item | Why it is open | Phase |
 |----|------------------------------------------------|------------------------------------------|-------|
-| 1 | Create the Gmail API OAuth client (Google Cloud) and run `scripts/gmail_token.py --railway` | Fares chose his Gmail address (2026-11-10). Railway's Hobby plan blocks SMTP, so the app sends through the Gmail API over HTTPS (built and tested with a stand-in); the three `GMAIL_*` values are still missing, and the app does not start without them | 7 |
 | 2 | A physiotherapist reviews every threshold, feedback message, the pain rule and the five alert rules | all of them are examples today | before any real patient |
 | 3 | Have the privacy notice and terms checked by a lawyer (Egypt Law 151/2020) and fill in its placeholders: who is responsible for the data and how to reach them, how long data is kept, how to withdraw consent | a draft is published at `/en/privacy` and `/ar/privacy` and linked from S3, P1, P9 and the landing footer; it says it is a draft. A changed text needs a new `CONSENT_VERSION` (backend) and `NOTICE_VERSION` (frontend) so patients agree again | before any real patient |
 | 4 | Real logo and final product name | placeholder brand mark | 5 |
@@ -20,7 +19,7 @@ before launch (Phase 8).
 | 17 | Let a patient withdraw consent, and let a physiotherapist end a patient's access and delete their data on request (Law 151/2020 rights) | consent is enforced on the server (no session or pain score without it), but there is no way to withdraw it or to switch an account off (`is_active` is never set to false) | before any real patient |
 | 18 | Decide how physiotherapist accounts are vetted (licence check, or approval by the clinic) | anyone with an e-mail address can sign up as a physiotherapist. Such an account can learn whether an e-mail already has an account (`email_in_use` when adding a patient) and can send invitation e-mails; both are capped at 30 new patients per hour | before launch |
 | 19 | Create the Sentry project, set `SENTRY_DSN` and `RELEASE`, and check that one deliberate error arrives | the SDK is set up and scrubbed (no bodies, cookies or local variables); off while `SENTRY_DSN` is empty | 7 |
-| 20 | On the live site, check that the per-IP limit holds with and without made-up `X-Real-IP` / `X-Forwarded-For` headers | the first deploy keyed the limit on `X-Forwarded-For`, which ends in a changing Railway hop: all visitors shared a few buckets. Now `CLIENT_IP_HEADER=X-Real-IP` (Railway's documented header); measured again after the next deploy | 7 |
+| 21 | Rehearse a rollback once: Railway, service web, Deployments, Redeploy the previous one; check the version in `/api/v1/health`; then redeploy the current one | there is no staging, so it runs on the live site, at a quiet time and with Fares's OK | 8 |
 
 ## Done in Phase 6 (production hardening)
 
@@ -40,8 +39,19 @@ before launch (Phase 8).
 
 ## Done in Phase 7 (deployment)
 
+- **1:** e-mail goes out through the Gmail API from Fares's Gmail address (Railway's Hobby plan blocks SMTP).
+  Checked live on 2026-11-12: Fares signed up as a physiotherapist, the confirmation e-mail arrived, and the log
+  shows "e-mail sent" and the sign-in by user id only.
+
 - **14:** the Docker image serves the pose model from `/models/`; the CSP allows no outside origin any more
   (checked in the browser on the built image: the model loads and runs).
+- **20:** measured on the live site (2026-11-12): the per-IP sign-in limit stops the 11th attempt, from a plain
+  client and from one that fakes `X-Real-IP` and `X-Forwarded-For` on every request. The first deploy keyed it on
+  `X-Forwarded-For`, which ends in a changing Railway hop; it now reads `X-Real-IP` (`CLIENT_IP_HEADER`).
+- Live at https://web-production-bafc1422.up.railway.app: health and database OK, API docs off, `/` picks the
+  language, `/ar` arrives right-to-left, every security header present, http redirected to https, the release
+  step runs the migrations and loads the reference data, and a push to `web-app` deploys by itself once CI passes
+  (`2a4c4b6`).
 
 ## Accepted
 
