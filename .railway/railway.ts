@@ -3,12 +3,14 @@
 // Only the web service is managed here (a partial): the Postgres database is left as it is. Every variable of the
 // service must be listed, because the ones left out are deleted; secrets (and the sender's address) say
 // preserve(): their values are set in Railway itself and never written to Git.
-import { defineRailway, preserve, project, service } from "railway/iac";
+import { defineRailway, github, preserve, project, service } from "railway/iac";
 
 export const partial = "web";
 
 export default defineRailway(() => {
   const web = service("web", {
+    // deploys every push to web-app, but only after the GitHub Actions checks pass (checkSuites)
+    source: github("Fares-Ayman-1/AI-Physical-Therapy-CV", { branch: "web-app", checkSuites: true }),
     build: {
       builder: "DOCKERFILE",
       dockerfilePath: "Dockerfile",
@@ -33,7 +35,7 @@ export default defineRailway(() => {
       GMAIL_CLIENT_ID: preserve(),
       GMAIL_CLIENT_SECRET: preserve(),
       GMAIL_REFRESH_TOKEN: preserve(),
-      TRUSTED_PROXY_HOPS: "1", // Railway's edge proxy adds one X-Forwarded-For entry
+      CLIENT_IP_HEADER: "X-Real-IP", // set by Railway's edge on every request; visitors' copies are replaced
       BREACHED_PASSWORD_CHECK: "true",
       ENABLE_SCHEDULER: "true",
     },

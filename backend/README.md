@@ -22,8 +22,9 @@ FastAPI + SQLAlchemy 2.0 + Alembic + PostgreSQL. How to run it: `../CONVENTIONS.
 
 - **Settings:** every variable in `.env.example`. A missing `ENVIRONMENT` means production, and production refuses to
   start without a real e-mail provider (`EMAIL_BACKEND=gmail` or `smtp`) and an `https://` `APP_URL`.
-- **Behind the host's proxy:** `TRUSTED_PROXY_HOPS=1` on Railway. The rate limits then use the address Railway's
-  proxy added to `X-Forwarded-For`, which a visitor cannot fake (uvicorn's own proxy handling is off).
+- **Behind the host's proxy:** `CLIENT_IP_HEADER=X-Real-IP` on Railway. The rate limits then use the address
+  Railway's edge sets on every request, which a visitor cannot fake. `X-Forwarded-For` is not used: on Railway it
+  ends in a changing internal hop (measured on the live site), so it would put all visitors in a few shared buckets.
 - **One server for now:** rate-limit counters and the daily alert job live in the process (`TODO-PRODUCTION.md`).
 - **Logs** go to stdout. They never hold passwords, tokens, e-mail bodies or database row values.
 - **Lint and tests:** `ruff check .` and `pytest` (the same as `.github/workflows/ci.yml`).

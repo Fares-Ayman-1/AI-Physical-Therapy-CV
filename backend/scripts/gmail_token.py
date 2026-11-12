@@ -18,6 +18,7 @@ import secrets
 import shutil
 import subprocess
 import sys
+import time
 import urllib.parse
 import urllib.request
 import webbrowser
@@ -79,18 +80,35 @@ def main() -> None:
                  "then run the script again.")
 
     values = {"GMAIL_CLIENT_ID": client_id, "GMAIL_CLIENT_SECRET": client_secret, "GMAIL_REFRESH_TOKEN": refresh}
-    if "--railway" in sys.argv:
-        railway = shutil.which("railway")  # railway.cmd when the CLI came from npm on Windows
-        if railway is None:
-            sys.exit("The Railway CLI was not found. Run the script again without --railway.")
-        for name, value in values.items():  # the value goes through stdin, never on a command line
-            subprocess.run([railway, "variables", "--service", "web", "--skip-deploys", "--set-from-stdin", name],
-                           input=value, text=True, check=True, stdout=subprocess.DEVNULL)
+    if "--railway" in sys.argv and _set_on_railway(values):
         print("\nSet on the Railway service web: " + ", ".join(values))
-    else:
-        print("\nAdd these three variables to the Railway service (keep them secret):")
-        for name, value in values.items():
-            print(f"{name}={value}")
+        return
+    # Without --railway, or when Railway could not be reached: show the values, so the sign-in is never wasted.
+    print("\nAdd these three variables to the Railway service web (Variables > New variable). Keep them secret:")
+    for name, value in values.items():
+        print(f"{name}={value}")
+
+
+def _set_on_railway(values: dict[str, str]) -> bool:
+    """Each value goes to the Railway CLI through stdin, never on a command line; three tries each, because a
+    dropped connection must not lose a token that took a browser sign-in to get."""
+    railway = shutil.which("railway")  # railway.cmd when the CLI came from npm on Windows
+    if railway is None:
+        print("\nThe Railway CLI was not found.")
+        return False
+    for name, value in values.items():
+        for attempt in range(1, 4):
+            done = subprocess.run([railway, "variables", "--service", "web", "--skip-deploys", "--set-from-stdin",
+                                   name], input=value, text=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+            if done.returncode == 0:
+                break
+            reason = (done.stderr.strip().splitlines() or ["no answer"])[0]
+            print(f"Railway did not take {name} (try {attempt} of 3): {reason}")
+            time.sleep(3)
+        else:
+            print("\nCould not reach Railway.")
+            return False
+    return True
 
 
 if __name__ == "__main__":

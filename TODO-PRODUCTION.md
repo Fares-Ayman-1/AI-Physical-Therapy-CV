@@ -20,7 +20,7 @@ before launch (Phase 8).
 | 17 | Let a patient withdraw consent, and let a physiotherapist end a patient's access and delete their data on request (Law 151/2020 rights) | consent is enforced on the server (no session or pain score without it), but there is no way to withdraw it or to switch an account off (`is_active` is never set to false) | before any real patient |
 | 18 | Decide how physiotherapist accounts are vetted (licence check, or approval by the clinic) | anyone with an e-mail address can sign up as a physiotherapist. Such an account can learn whether an e-mail already has an account (`email_in_use` when adding a patient) and can send invitation e-mails; both are capped at 30 new patients per hour | before launch |
 | 19 | Create the Sentry project, set `SENTRY_DSN` and `RELEASE`, and check that one deliberate error arrives | the SDK is set up and scrubbed (no bodies, cookies or local variables); off while `SENTRY_DSN` is empty | 7 |
-| 20 | On the live site, check that a made-up `X-Forwarded-For` does not change the rate-limit key | `TRUSTED_PROXY_HOPS=1` uses the entry Railway's proxy adds (tested with stand-in requests); the live proxy's behaviour is checked after the first deploy | 7 |
+| 20 | On the live site, check that the per-IP limit holds with and without made-up `X-Real-IP` / `X-Forwarded-For` headers | the first deploy keyed the limit on `X-Forwarded-For`, which ends in a changing Railway hop: all visitors shared a few buckets. Now `CLIENT_IP_HEADER=X-Real-IP` (Railway's documented header); measured again after the next deploy | 7 |
 
 ## Done in Phase 6 (production hardening)
 

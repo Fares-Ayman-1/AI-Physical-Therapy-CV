@@ -36,5 +36,5 @@ RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin app
 USER app
 EXPOSE 8000
 # One process: the daily alert job and the rate-limit counters live in it (TODO-PRODUCTION.md). The client IP is
-# read from X-Forwarded-For by the app itself (TRUSTED_PROXY_HOPS), so uvicorn's own proxy handling is off.
+# read by the app itself from the proxy's header (CLIENT_IP_HEADER), so uvicorn's own proxy handling is off.
 CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --no-proxy-headers --no-server-header --timeout-graceful-shutdown 20"]

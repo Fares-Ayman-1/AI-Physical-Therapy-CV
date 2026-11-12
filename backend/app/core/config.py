@@ -28,10 +28,11 @@ class Settings(BaseSettings):
     password_reset_hours: int = 1
     email_verification_hours: int = 24
 
-    # Rate limits (per client IP), slowapi syntax. Behind the host's proxy the client IP is the address that proxy
-    # adds to X-Forwarded-For: the entry `trusted_proxy_hops` from the right (1 on Railway). Entries further left
-    # are written by the client and can be faked, so they are never used. 0: the connection's own address.
-    trusted_proxy_hops: int = Field(0, ge=0, le=5)
+    # Rate limits (per client IP), slowapi syntax. Behind the host's proxy the client IP is read from the header that
+    # proxy sets to the visitor's address and overwrites on every request: X-Real-IP on Railway (measured on the live
+    # site: X-Forwarded-For ends in a changing internal hop there). Use it only when the app cannot be reached
+    # without that proxy. Empty: the connection's own address.
+    client_ip_header: str = ""
     rate_limit_auth: str = "10/minute"
     rate_limit_default: str = "120/minute"
     rate_limit_new_patients: str = "30/hour"  # per physiotherapist

@@ -82,17 +82,17 @@ def test_a_failed_send_is_logged_without_the_body(monkeypatch, caplog):
     assert "e-mail not sent: Reset your password" in caplog.text and "secret-link-token" not in caplog.text
 
 
-def _request(forwarded: str | None, peer: str = "10.0.0.2") -> Request:
-    headers = [(b"x-forwarded-for", forwarded.encode())] if forwarded is not None else []
+def _request(real_ip: str | None, peer: str = "100.64.0.7") -> Request:
+    headers = [(b"x-forwarded-for", b"1.2.3.4, 100.64.0.9")]
+    if real_ip is not None:
+        headers.append((b"x-real-ip", real_ip.encode()))
     return Request({"type": "http", "method": "GET", "path": "/", "headers": headers, "client": (peer, 1234),
                     "query_string": b""})
 
 
-def test_the_client_ip_is_the_entry_the_proxy_added(monkeypatch):
-    monkeypatch.setattr(settings, "trusted_proxy_hops", 1)
-    assert ratelimit.client_ip(_request("203.0.113.7")) == "203.0.113.7"
-    # a client that sends its own X-Forwarded-For cannot choose its key: the proxy's entry is on the right
-    assert ratelimit.client_ip(_request("1.2.3.4, 203.0.113.7")) == "203.0.113.7"
-    assert ratelimit.client_ip(_request(None)) == "10.0.0.2"  # no header: the connection's own address
-    monkeypatch.setattr(settings, "trusted_proxy_hops", 0)
-    assert ratelimit.client_ip(_request("1.2.3.4")) == "10.0.0.2"  # no proxy trusted: the header is ignored
+def test_the_client_ip_comes_from_the_proxys_header(monkeypatch):
+    monkeypatch.setattr(settings, "client_ip_header", "X-Real-IP")
+    assert ratelimit.client_ip(_request("203.0.113.7")) == "203.0.113.7"  # X-Forwarded-For is never read
+    assert ratelimit.client_ip(_request(None)) == "100.64.0.7"  # no header: the connection's own address
+    monkeypatch.setattr(settings, "client_ip_header", "")
+    assert ratelimit.client_ip(_request("203.0.113.7")) == "100.64.0.7"  # not behind a proxy: headers ignored
