@@ -25,9 +25,10 @@ import type { RepResult } from '../../../live/engine/session'
 import { isCorrect } from '../../../live/engine/session'
 import { ExerciseTracker } from '../../../live/engine/tracker'
 import { drawOverlay, overlayColors } from '../../../live/overlay'
+import { BUNDLE, getQualityModel } from '../../../live/model/quality'
 import { send } from '../../../live/pending'
 import type { PoseFrame } from '../../../live/pose'
-import { detect, getPoseModel, MODEL_VERSION } from '../../../live/pose'
+import { detect, getPoseModel, MODEL_VERSION, POSE_SHORT } from '../../../live/pose'
 import { canSpeak, speak, stopSpeaking } from '../../../live/voice'
 import { PageBar, QueryView, RepStrip } from '../common'
 import { useAngle } from '../helpers'
@@ -119,6 +120,9 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
   const engine = useRef<{ tracker: ExerciseTracker; feedback: Feedback } | null>(null)
   const timing = useRef({ startedAt: '', frames: 0, liveSeconds: 0, lastFrame: 0 })
   const payload = useRef<SessionIn | null>(null)
+  // Model A's quality per rep (rep number -> 0-100), worked out in the background while the patient goes on
+  const modelQuality = useRef(new Map<number, number>())
+  const qualityJobs = useRef<Promise<void>[]>([])
   const voiceRef = useRef(voice)
 
   useEffect(() => {
@@ -216,6 +220,13 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
       if (res.rep) {
         const rep = res.rep
         setReps((old) => [...old, rep])
+        const features = res.features
+        if (features) {
+          qualityJobs.current.push(getQualityModel()
+            .then((m) => m.quality(features, detail.code, detail.camera_view))
+            .then((q) => void (q !== null && modelQuality.current.set(rep.number, q)))
+            .catch(() => undefined)) // no model result: the rep is saved without it
+        }
       }
     }
 
@@ -253,6 +264,7 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
       setProblem(null)
       setPhase('setup')
       frame = schedule(loop)
+      void getQualityModel().catch(() => undefined) // downloaded while the patient gets into position
     })()
 
     return () => {
@@ -324,6 +336,8 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
     }
     setPhase('saving')
     stopSpeaking()
+    await Promise.race([Promise.allSettled(qualityJobs.current), new Promise((r) => window.setTimeout(r, 3000))])
+    const ai = modelQuality.current
     const tm = timing.current
     payload.current ??= {
       client_id: crypto.randomUUID(),
@@ -334,7 +348,7 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
       score: e.tracker.session.score(),
       avg_fps: tm.liveSeconds > 1 ? Math.min(240, Math.round((tm.frames / tm.liveSeconds) * 10) / 10) : null,
       rules_version: detail.rules_version,
-      model_version: MODEL_VERSION,
+      model_version: ai.size ? `${POSE_SHORT} · ${BUNDLE}` : MODEL_VERSION,
       reps: done.map((r) => ({
         set_no: r.setNo,
         rep_no: r.repNo,
@@ -342,7 +356,8 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
         peak_angle: clampAngle(r.peakAngle),
         duration_ms: Math.max(1, Math.min(120_000, Math.round(r.durationS * 1000))),
         is_correct: isCorrect(r),
-        quality: r.score,
+        // with the AI model: its quality (null for a rep it could not judge); without it: the rules' rep score
+        quality: ai.size ? (ai.get(r.number) ?? null) : r.score,
         mistakes: r.errors,
       })),
     }

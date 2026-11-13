@@ -1,4 +1,5 @@
 """The FastAPI application: the API under /api/v1 and, in production, the built frontend on the same domain."""
+import mimetypes
 from contextlib import asynccontextmanager
 
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request
@@ -129,7 +130,7 @@ def create_app() -> FastAPI:
             response.headers.setdefault("Cache-Control", "no-store")  # health data must not sit in caches
         else:
             response.headers.setdefault("Content-Security-Policy", csp)
-            if request.url.path.startswith(("/assets/", "/mediapipe/", "/models/")):
+            if request.url.path.startswith(("/assets/", "/mediapipe/", "/models/", "/ort/")):
                 # file names carry a content hash (or a model version): safe to keep for a year
                 response.headers.setdefault("Cache-Control", "public, max-age=31536000, immutable")
         return response
@@ -162,6 +163,11 @@ def pick_language(cookie: str | None, accept_language: str | None) -> str:
     return next((lang for _, _, lang in sorted(choices) if lang in LANGS), "en")
 
 
+# Types the operating system may not know (Windows reads them from the registry): a module script sent as
+# text/plain is refused by the browser (nosniff), and WebAssembly compiles while downloading only as application/wasm.
+MEDIA_TYPES = {".mjs": "text/javascript", ".js": "text/javascript", ".wasm": "application/wasm"}
+
+
 def _serve_frontend(app: FastAPI) -> None:
     """Serve frontend/dist when it has been built. Files are sent as they are; every page path gets index.html,
     with lang="ar" dir="rtl" already set for /ar pages so Arabic never flashes left to right."""
@@ -182,12 +188,18 @@ def _serve_frontend(app: FastAPI) -> None:
                                 headers={"Vary": "Cookie, Accept-Language", "Cache-Control": "no-store"})
 
     @app.get("/{path:path}", include_in_schema=False)
-    def spa(path: str):
+    def spa(path: str, request: Request):
         if path.startswith("api/"):
             raise HTTPException(status_code=404, detail="No such API endpoint.")
         file = (dist / path).resolve()
         if path and file.is_file() and dist.resolve() in file.parents:
-            return FileResponse(file)
+            kind = MEDIA_TYPES.get(file.suffix) or mimetypes.guess_type(file.name)[0]
+            packed = file.with_name(file.name + ".gz")      # the build's gzip copy (onnxruntime-web's 11 MB .wasm)
+            if packed.is_file() and "gzip" in request.headers.get("accept-encoding", ""):
+                return FileResponse(packed, media_type=kind,
+                                    headers={"Content-Encoding": "gzip", "Vary": "Accept-Encoding"})
+            vary = {"Vary": "Accept-Encoding"} if packed.is_file() else None
+            return FileResponse(file, media_type=kind, headers=vary)
         arabic = path == "ar" or path.startswith("ar/")
         return HTMLResponse(html_ar if arabic else html_en, headers=page_headers)
 

@@ -151,6 +151,27 @@ def test_saving_a_session_and_sending_it_again(client, db):
     assert done["session_id"] == s["id"]
 
 
+def test_the_ai_quality_is_shown_only_for_sessions_made_with_the_ai_models(client, db):
+    t = therapist(db, client)
+    p = patient(client, t)
+    plan = active_plan(client, db, t, p)
+    old = session_body(plan)
+    for r in old["reps"]:
+        r["quality"] = 85                                    # the rules' rep score, as the app saved it before
+    old["model_version"] = "pose_landmarker_lite/float16/1 · tasks-vision 1.2.2"
+    s_old = client.post(f"{API}/sessions", headers=p["headers"], json=old).json()
+    assert [r["quality"] for r in s_old["reps"]] == [None] * 20
+
+    new = session_body(plan, started=dt.datetime.now(dt.UTC) - dt.timedelta(minutes=40))
+    for i, r in enumerate(new["reps"]):
+        r["quality"] = None if i == 3 else 50 + i            # a rep the model could not judge has no quality
+    new["model_version"] = "pose_lite/float16/1 · tv 1.2.2 · models-2026-11-13"
+    s_new = client.post(f"{API}/sessions", headers=p["headers"], json=new)
+    assert s_new.status_code == 201, s_new.json()
+    got = client.get(f"{API}/sessions/{s_new.json()['id']}", headers=t["headers"]).json()["reps"]
+    assert [r["quality"] for r in got[:5]] == [50.0, 51.0, 52.0, None, 54.0]
+
+
 def test_session_numbers_must_fit_the_exercise(client, db):
     t = therapist(db, client)
     p = patient(client, t)

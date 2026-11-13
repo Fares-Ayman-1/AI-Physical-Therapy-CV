@@ -163,6 +163,12 @@ def add_pain(db: Session, patient: User, session_id: uuid.UUID, pain: int, note:
     return {"pain": pain, "note": note, "stop_advised": pain >= STOP_PAIN, "alert_raised": raised}
 
 
+def uses_ai_models(model_version: str | None) -> bool:
+    """Sessions recorded with the AI models name their bundle ("... · models-2026-11-13"); before that, the app saved
+    the rules' rep score as the quality, which must not be shown as the model's."""
+    return bool(model_version) and "models-" in model_version
+
+
 def report(db: Session, viewer: User, session_id: uuid.UUID, lang: str) -> dict:
     """The session report: for the patient who did it, or their physiotherapist (404 for anyone else)."""
     row = db.execute(session_query(ExerciseSession, PlanExercise, Plan.patient_id)
@@ -175,6 +181,7 @@ def report(db: Session, viewer: User, session_id: uuid.UUID, lang: str) -> dict:
     texts = error_texts(db, lang)
     errors = {e.id: e for e in db.scalars(select(ExerciseError).where(ExerciseError.exercise_id == exercise.id))}
     counts: Counter = Counter()
+    ai = uses_ai_models(s.model_version)
     reps = []
     for i, r in enumerate(s.reps, start=1):
         labels = []
@@ -183,7 +190,7 @@ def report(db: Session, viewer: User, session_id: uuid.UUID, lang: str) -> dict:
             labels.append(texts.get(e.exercise_error_id, (errors[e.exercise_error_id].code, ""))[0])
         reps.append({"rep": i, "set_no": r.set_no, "rep_no": r.rep_no, "start_angle": r.start_angle,
                      "peak_angle": r.peak_angle, "rom": r.rom, "duration_ms": r.duration_ms,
-                     "is_correct": r.is_correct, "mistakes": labels})
+                     "is_correct": r.is_correct, "mistakes": labels, "quality": r.quality if ai else None})
     mistakes = [{"code": errors[eid].code, "label": texts.get(eid, (errors[eid].code, ""))[0],
                  "dimension": errors[eid].dimension, "count": n} for eid, n in counts.most_common()]
     summary = db.get(SessionSummary, (s.id, lang)) or db.get(SessionSummary, (s.id, "en"))

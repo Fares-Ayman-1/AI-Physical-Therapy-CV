@@ -694,6 +694,8 @@
       "rep": "Rep",
       "set": "Set",
       "peak": "Peak angle",
+      "aiForm": "Form (AI)",
+      "aiFormHint": "The AI model's form score: 100 = looks like a correct rep. A trial: it does not decide whether a rep counts.",
       "mistakes": "Mistakes",
       "mistakeSummary": "Mistakes in this session",
       "noMistakes": "No mistakes in this session.",

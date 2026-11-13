@@ -8,6 +8,8 @@ import type { Candidate } from './feedback'
 import { OneEuroFilter } from './filters'
 import type { Point, Pose, Side } from './geometry'
 import { idx, jointAngle } from './geometry'
+import type { RepFeatures } from '../model/recorder'
+import { RepRecorder } from '../model/recorder'
 import { RepJudge } from './rules'
 import type { RepResult } from './session'
 import { Session } from './session'
@@ -28,6 +30,8 @@ export type FrameResult = {
   /** Candidates for the feedback manager. */
   messages: Candidate[]
   rep: RepResult | null
+  /** The finished rep's numbers for the AI models (null when the frames could not be cleaned). */
+  features: RepFeatures | null
 }
 
 /** Picks the body side the camera sees best, and avoids flipping back and forth. */
@@ -59,6 +63,8 @@ export class ExerciseTracker {
   readonly session: Session
   readonly sides: SidePicker
   readonly counter: RepCounter
+  /** The raw frames of the current set, for the AI models' features (live/model/recorder.ts). */
+  readonly recorder = new RepRecorder()
   private readonly judge: RepJudge
   private readonly filter: OneEuroFilter | null
   readonly ex: Exercise
@@ -79,6 +85,7 @@ export class ExerciseTracker {
   /** Between sets: the next reps count from 1 in set `setNo`, the results so far are kept. */
   nextSet(setNo: number) {
     this.counter.reset()
+    this.recorder.reset()
     this.session.setNo = setNo
     this.correctStreak = 0
   }
@@ -101,7 +108,9 @@ export class ExerciseTracker {
       liveErrors: this.counter.state === 'ACTIVE' ? new Set(this.judge.flagged) : new Set(),
       messages: [],
       rep: null,
+      features: null,
     }
+    this.recorder.push(xy, vis, t)
     if (!xy || !vis) return this.missing(res, t)
 
     const side = this.sides.update(vis)
@@ -127,6 +136,7 @@ export class ExerciseTracker {
     if (event?.kind === 'completed') {
       const errors = this.judge.finish(event.rep)
       res.rep = this.session.add(event.rep, errors)
+      res.features = this.repFeatures(event.rep.startT, event.rep.endT)
       if (errors.length) {
         this.correctStreak = 0
         const top = errors[0]
@@ -141,6 +151,15 @@ export class ExerciseTracker {
     res.state = this.counter.state
     res.count = this.counter.count
     return res
+  }
+
+  /** Never lets a problem in the AI features stop the session: the rep then simply has no model result. */
+  private repFeatures(startT: number, endT: number): RepFeatures | null {
+    try {
+      return this.recorder.repDone(startT, endT)
+    } catch {
+      return null
+    }
   }
 
   private smooth(xy: Pose, t: number): Pose {

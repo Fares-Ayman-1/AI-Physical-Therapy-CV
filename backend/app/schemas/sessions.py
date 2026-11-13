@@ -71,6 +71,8 @@ class RepOut(Out):
     duration_ms: int
     is_correct: bool
     mistakes: list[str] = Field(description="Mistake labels in the reader's language.")
+    quality: Num | None = Field(description="The AI model's form score 0-100 (100 = like a correct rep), for sessions "
+                                "recorded with the AI models; null otherwise (older sessions saved the rules' score).")
 
 
 class MistakeCount(Out):

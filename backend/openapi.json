@@ -11,7 +11,7 @@
         "tags": [
           "system"
         ],
-        "summary": "Is the API up, and can it reach the database?",
+        "summary": "Is the API up, can it reach the database, and which version is live?",
         "operationId": "health_api_v1_health_get",
         "responses": {
           "200": {
@@ -4560,6 +4560,18 @@
             "type": "array",
             "title": "Mistakes",
             "description": "Mistake labels in the reader's language."
+          },
+          "quality": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quality",
+            "description": "The AI model's form score 0-100 (100 = like a correct rep), for sessions recorded with the AI models; null otherwise (older sessions saved the rules' score)."
           }
         },
         "type": "object",
@@ -4572,7 +4584,8 @@
           "rom",
           "duration_ms",
           "is_correct",
-          "mistakes"
+          "mistakes",
+          "quality"
         ],
         "title": "RepOut"
       },

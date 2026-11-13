@@ -55,6 +55,8 @@ function ReportView({ report }: { report: Report }) {
   const faults = reps.filter((r) => !r.is_correct)
   const shown = filter === 'faults' ? faults : filter === 'correct' ? reps.filter((r) => r.is_correct) : reps
   const best = reps.find((r) => r.peak_angle === report.best_angle) ?? null
+  // sessions recorded with the AI models have a quality per rep (older ones: null everywhere)
+  const withAi = reps.some((r) => r.quality !== null)
 
   const saveNote = (e: FormEvent) => {
     e.preventDefault()
@@ -151,6 +153,7 @@ function ReportView({ report }: { report: Report }) {
                 <th scope="col">{t('therapist.report.rep')}</th>
                 <th scope="col">{t('therapist.report.set')}</th>
                 <th scope="col">{t('therapist.report.peak')}</th>
+                {withAi && <th scope="col" title={t('therapist.report.aiFormHint')}>{t('therapist.report.aiForm')}</th>}
                 <th scope="col">{t('therapist.report.mistakes')}</th>
                 <th scope="col">{t('therapist.table.status')}</th>
               </tr>
@@ -161,6 +164,11 @@ function ReportView({ report }: { report: Report }) {
                   <td data-label={t('therapist.report.rep')} className="tp-num">{formatNumber(r.rep, lang)}</td>
                   <td data-label={t('therapist.report.set')} className="tp-num">{formatNumber(r.set_no, lang)}</td>
                   <td data-label={t('therapist.report.peak')} className="tp-num">{angle(r.peak_angle)}</td>
+                  {withAi && (
+                    <td data-label={t('therapist.report.aiForm')} className="tp-num">
+                      {r.quality === null ? '–' : formatNumber(Math.round(r.quality), lang)}
+                    </td>
+                  )}
                   <td data-label={t('therapist.report.mistakes')}>{r.mistakes.length ? r.mistakes.join(lang === 'ar' ? '، ' : ', ') : '–'}</td>
                   <td data-label={t('therapist.table.status')}>
                     <StatusChip tone={r.is_correct ? 'good' : 'error'} label={r.is_correct ? t('therapist.report.valid') : t('therapist.report.fault')} />

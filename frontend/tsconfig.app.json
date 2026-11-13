@@ -22,5 +22,7 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"]
+  "include": ["src"],
+  // tests that read files with Node: tsconfig.test.json
+  "exclude": ["src/live/model/*.test.ts"]
 }
