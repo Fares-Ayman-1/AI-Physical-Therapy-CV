@@ -1,0 +1,6 @@
+# Lint rules for the model code: the backend's rules, with this project's own packages first-party.
+#   backend/.venv/Scripts/ruff check models
+extend = "../backend/ruff.toml"
+
+[lint.isort]
+known-first-party = ["models", "data_pipeline"]

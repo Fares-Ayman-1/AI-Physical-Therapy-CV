@@ -1,78 +1,106 @@
 # Models
 
-This folder holds the trained models of the project: the notebooks that build them, their results and a
-model card for each final model. The training data comes from the data pipeline (`data_pipeline/`,
-output in `data/interim/`).
+The trained models of the project, built in phases on top of the data pipeline (`data_pipeline/`, output
+in `data/interim/`). Every phase is a command that trains, measures and writes a report, so every number
+can be rebuilt.
+
+## Phases
+
+| Phase | What | Command | Status |
+|---|---|---|---|
+| 1 | **Foundations**: the training tables, exercise families, the measured row of every repetition, person-grouped folds, metrics, experiment log, dummy baselines | `python -m models.foundations` | approved 2026-11-12 |
+| 2 | **Model A, classic ladder**: the app's rules as baseline, logistic regression, random forest, LightGBM / XGBoost (tuned), one shared model vs one per exercise, SHAP | `python -m models.quality.classic` | approved 2026-11-12 |
+| 3 | **Model B, classic ladder**: 2-second windows, baselines, logistic regression, trees, the dataset-shortcut check, the look-alike check | `python -m models.recognition.classic` | approved 2026-11-13 |
+| 4 | **Deep models for A and B**: 1D-CNN / TCN and GRU on the frame sequences, augmentation, ensemble, calibration, threshold per exercise | `python -m models.quality.deep`, `python -m models.recognition.deep` | approved 2026-11-13 |
+| 5 | **Model E (simple) and export** (milestone M2, 22 Nov): Mahalanobis / Isolation Forest / k-NN movement confidence, tracking-failure test reps, the confidence mapping and the session alert test; ONNX export of A, B and E, checked against the Python models and onnxruntime-web, and timed | `python -m models.confidence.simple`, then `python -m models.export.bundle [--web <node_modules>]` | approved 2026-11-13 |
+| 6 | **Advanced A and B**: ST-GCN, a small Transformer, pre-training on unlabelled repetitions | | |
+| 7 | **Model D**: KIMORE clinical score, and a check of the app's session-score formula | | |
+| 8 | **Model C1**: KERAAL error types (research). C2 needs the team's own mistake videos | | |
+| 9 | **Model E (advanced) and F**: autoencoder confidence; movement phases and mistake timing (optional) | | |
+| 10 | **Final results**: the one test on the test people, external test on MobiPhysio, leave-one-dataset-out check, model cards | | |
+| 11 | **Into the app**: model files, `onnxruntime-web`, the API changes (on the web-app branch) | | |
+
+The plan behind every phase (data, settings, targets) is the model guide in `docs/models/`.
 
 ## Layout
 
-| Folder / file | What goes in it | In git? |
+| Path | What | In git? |
 |---|---|---|
-| `notebooks/` | one notebook per step, e.g. `00_data_check`, `01a_quality_trees`, `01b_quality_cnn` | yes |
-| `reports/` | results tables, plots, confusion matrices | yes |
+| `common/data.py` | the training tables with the added columns (below), the allowed model inputs | yes |
+| `common/cv.py` | person-grouped cross-validation, out-of-fold predictions, the ladder rule | yes |
+| `common/metrics.py` | every metric in one place | yes |
+| `common/explog.py` | the experiment log | yes |
+| `common/prep.py` | preparing the summary features (imputation, scaling, one-hot) and the training weights | yes |
+| `common/tabular.py` | the classic models (logistic regression, random forest, LightGBM, XGBoost), their search spaces and the Optuna tuning | yes |
+| `foundations.py` | phase 1 | yes |
+| `quality/rules.py` | model A step 0: the app's mistake rules applied to the datasets | yes |
+| `quality/classic.py` | phase 2: model A's classic ladder | yes |
+| `recognition/windows.py` | model B's 2-second windows (centre + 2 random per rep) and their summaries | yes |
+| `recognition/classic.py` | phase 3: model B's classic ladder, the dataset-shortcut and look-alike checks | yes |
+| `common/calibrate.py` | ensembles, calibration (isotonic / sigmoid / temperature) and thresholds per exercise, all cross-fitted | yes |
+| `deep/` | frame sequences (32 channels), GPU augmentation, the TCN and GRU networks, the trainer, one deep ladder step | yes |
+| `quality/deep.py` | phase 4 for model A: deep models, ensemble, calibration, thresholds | yes |
+| `recognition/deep.py` | phase 4 for model B: deep models on 2-second windows, ensemble, temperature scaling | yes |
+| `confidence/failures.py` | model E's tracking-failure test reps (made from the reps' joints, cached) | yes |
+| `confidence/detectors.py` | model E's detectors (Mahalanobis + residual, Isolation Forest, k-NN) and the score-to-confidence mapping | yes |
+| `confidence/simple.py` | phase 5, part 1: model E's ladder, confidence mapping and session alert tests | yes |
+| `export/` | phase 5, part 2: exact LightGBM -> ONNX copy (`trees.py`), the graphs of A, B and E (`graphs.py`), the bundle with its checks (`bundle.py`), the onnxruntime-web check (`web_check.mjs`) | yes |
+| `tests/` | tests of the shared code and every phase | yes |
+| `reports/` | one report per phase (`phase1_foundations.md`, …) | yes |
 | `cards/` | one model card per final model | yes |
-| `experiment_log.csv` | one row per training run | yes |
-| `artifacts/` | saved models, `.onnx` files, normalisation files | no |
-| `requirements.txt` | the libraries the notebooks use, with versions | yes |
+| `notebooks/` | notebooks that show results (optional; the phases are commands) | yes |
+| `experiment_log.csv` | one row per model step; running a step again replaces its row | yes |
+| `artifacts/` | saved models, `.onnx` files, out-of-fold predictions | no |
 
 ## Setup
 
 1. Get the data and run the pipeline first (see the main `README.md` and `data_pipeline/README.md`).
-   The notebooks read `data/interim/7_split/` and `data/interim/6_features/`.
 2. Install the libraries:
 
    ```bash
    python -m pip install -r models/requirements.txt
    ```
 
-3. Start Jupyter **from the project root**, so `import data_pipeline` works:
+3. Run everything from the project root, so `data_pipeline` and `models` import:
 
    ```bash
-   python -m jupyter lab
+   python -m models.foundations
+   python -m pytest models/tests
+   backend/.venv/Scripts/ruff check models
    ```
 
-   Inside a notebook in `models/notebooks/`, add the project root to the path if the import fails:
-
-   ```python
-   import sys, pathlib
-   sys.path.insert(0, str(pathlib.Path.cwd().parents[1]))
-   ```
-
-## Loading the data
+## The tables
 
 | What | How |
 |---|---|
-| Labelled reps with features (one row per sample and camera view) | `data_pipeline.split.training_table("rep_labelled")` |
-| All usable reps, labelled or not | `training_table("rep_unlabelled")` |
-| Scored sets (KIMORE, MobiPhysio) | `training_table("set_score")` |
+| Model A: labelled reps (one row per rep and camera view) | `models.common.data.quality_table()` |
+| Model B: every usable rep, labelled or not | `models.common.data.recognition_table()` |
+| Scored sets (KIMORE, MobiPhysio) | `data_pipeline.split.training_table("set_score")` |
 | Frame-by-frame features `[T, 24]` | `data/interim/6_features/<dataset>/frames.pkl` |
 | Joints `[T, 13, 2]` | `data_pipeline.recording.load_dataset("<dataset>", "4_reps")` |
-| People, groups, folds | `data/interim/7_split/people.csv` |
 
-Sizes checked on 10 Nov 2026: `rep_labelled` 12,065 rows, `rep_unlabelled` 15,449 rows, `set_score` 409
-sets. The `fold` column is 0–4 for training people and empty for test people.
+Columns added to the pipeline's tables:
+
+| Column | Meaning |
+|---|---|
+| `family` | the app exercise: `squat`, `sit_to_stand`, `shoulder_abduction`, `shoulder_flexion`, `elbow_flexion`, `knee_extension` (ExeCheck leg extension as a stand-in), or `other` |
+| `lookalike` | almost an app exercise but not it (IRDS shoulder forward elevation, UI-PRMD scaption, KIMORE lifting of the arms, ExeCheck side-step squat); model B leaves them out |
+| `cam` | the camera view as the app knows it: `front`, `side`, `unknown` (KERAAL) |
+| `is_mirror` | an ExeCheck left/right mirror copy |
+| `measured` | the one row per repetition that counts when measuring: the app's camera view for that exercise (front for exercises the app does not have), never a mirror copy |
+| `incorrect` | model A's target: 1 = incorrect, 0 = correct |
 
 ## Rules
 
 - The split is by person and is already made (`split` and `fold` columns). Never split by rows.
-- Make every choice on the 5 folds of the training people. Use the test people (`split == "test"`) once,
-  at the end, for the final numbers.
-- Fit scaling and imputation on the training folds only, inside each fold.
-- When measuring, count each repetition once: one camera view per sample, and not the ExeCheck mirror
-  copies (`m` prefix).
-- Never use `dataset`, `subject`, ids, `split`, `fold` or any label column as a model input.
-- Log every run in `experiment_log.csv`.
+- Every choice is made on the 5 folds of the training people (`models.common.cv.cross_validate`). The
+  test people (`split == "test"`) are used once, at the end, for the final numbers.
+- Scaling, imputation and thresholds are fitted inside each fold, on the training rows only.
+- Training uses every row (both views, mirror copies); measuring uses the `measured` rows only.
+- Model inputs come from an allow-list (`check_inputs`): the 184 summary features, `n_frames`,
+  `duration_s`, `family`, `cam`. Never the dataset, the person, ids or any label column.
+- A step is kept only if it beats the step below it: higher mean, better in at least 4 of 5 folds, and not
+  more than 0.03 worse on any dataset (`models.common.cv.beats`). A dataset on which both models are at
+  chance (pooled ROC-AUC below 0.55) is not judged: there is nothing to lose there, only noise (agreed on
+  12 Nov 2026, see the phase 2 report).
 - Models trained on KERAAL inherit its non-commercial licence (CC BY-NC-SA).
-
-## Experiment log columns
-
-| Column | Example |
-|---|---|
-| `date` | 2026-11-12 |
-| `model_step` | A-3 LightGBM |
-| `data` | rep_labelled, all datasets, both views |
-| `inputs` | 184 summaries + exercise |
-| `settings` | num_leaves 31, learning_rate 0.05 |
-| `cv_score_mean_sd` | F1 0.81 ± 0.04 |
-| `per_dataset` | UI-PRMD 0.86; IRDS 0.74 |
-| `notes` | what changed and what was learned |
