@@ -65,13 +65,21 @@ export function QueryView<T>({ query, children }: { query: UseQueryResult<T>; ch
 }
 
 /** One square per repetition: green correct, red with a mistake. Words, not only colour, for screen readers. */
-export function RepStrip({ reps, lang }: { reps: { n: number; correct: boolean }[]; lang: Lang }) {
+/** `form`: the AI model's form score of each rep (0-100), shown under its number when given. */
+export function RepStrip({ reps, lang }: { reps: { n: number; correct: boolean; form?: number | null }[]; lang: Lang }) {
   const { t } = useTranslation()
+  const withForm = reps.some((r) => r.form != null)
   return (
-    <ol className="rep-strip" aria-label={t('patient.repStrip')}>
+    <ol className={`rep-strip${withForm ? ' rep-strip--form' : ''}`} aria-label={t('patient.repStrip')}>
       {reps.map((r) => (
         <li key={r.n} className={`rep-strip__rep${r.correct ? '' : ' rep-strip__rep--wrong'}`}>
           <span aria-hidden="true">{formatNumber(r.n, lang)}</span>
+          {r.form != null ? (
+            <span className="rep-strip__form">
+              <span className="sr-only">{t('patient.summary.aiFormRep')} </span>
+              {formatNumber(Math.round(r.form), lang)}
+            </span>
+          ) : null}
           <span className="sr-only">
             {t('patient.repLabel', { n: formatNumber(r.n, lang) })} {r.correct ? t('patient.correct') : t('patient.formAlert')}
           </span>

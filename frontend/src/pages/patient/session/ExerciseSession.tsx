@@ -27,6 +27,7 @@ import { ExerciseTracker } from '../../../live/engine/tracker'
 import { drawOverlay, overlayColors } from '../../../live/overlay'
 import { BUNDLE, getQualityModel } from '../../../live/model/quality'
 import { send } from '../../../live/pending'
+import { canRecord, keepVideo, VideoRecorder } from '../../../live/recording'
 import type { PoseFrame } from '../../../live/pose'
 import { detect, getPoseModel, MODEL_VERSION, POSE_SHORT } from '../../../live/pose'
 import { canSpeak, speak, stopSpeaking } from '../../../live/voice'
@@ -123,6 +124,11 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
   // Model A's quality per rep (rep number -> 0-100), worked out in the background while the patient goes on
   const modelQuality = useRef(new Map<number, number>())
   const qualityJobs = useRef<Promise<void>[]>([])
+  const [lastForm, setLastForm] = useState<{ rep: number; quality: number } | null>(null)
+  // the patient's own video: recorded on this device while exercising, offered for saving on the summary page
+  const camera = useRef<MediaStream | null>(null)
+  const recorder = useRef(new VideoRecorder())
+  const recorded = useRef<{ blob: Blob; ext: string } | null>(null)
   const voiceRef = useRef(voice)
 
   useEffect(() => {
@@ -167,6 +173,7 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
     const schedule = (fn: () => void) => (simulate ? window.setTimeout(fn, 16) : requestAnimationFrame(fn))
     const unschedule = (id: number) => (simulate ? window.clearTimeout(id) : cancelAnimationFrame(id))
     let wakeLock: { release: () => Promise<void> } | null = null
+    const videoRecorder = recorder.current
     newEngine()
 
     /** The next pose: from the camera through the model, or (development only) from the simulated person.
@@ -224,7 +231,11 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
         if (features) {
           qualityJobs.current.push(getQualityModel()
             .then((m) => m.quality(features, detail.code, detail.camera_view))
-            .then((q) => void (q !== null && modelQuality.current.set(rep.number, q)))
+            .then((q) => {
+              if (q === null) return
+              modelQuality.current.set(rep.number, q)
+              setLastForm((old) => (old && old.rep > rep.number ? old : { rep: rep.number, quality: q }))
+            })
             .catch(() => undefined)) // no model result: the rep is saved without it
         }
       }
@@ -234,6 +245,7 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
       if (import.meta.env.DEV && new URLSearchParams(window.location.search).has('simulate')) {
         const sim = await import('../../../live/simulate')
         simulate = (seconds) => sim.simulatedPose(exercise, seconds)
+        camera.current = canvas.current?.captureStream?.(30) ?? null // no camera: record the drawn person
         simStart = performance.now()
         setMirrored(false)
         setPhase('setup')
@@ -243,6 +255,7 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
       try {
         stream = await startCamera(video.current!)
         if (stopped) return stopCamera(stream)
+        camera.current = stream
         setMirrored(isMirrored(stream))
       } catch (e) {
         const p = e instanceof CameraError ? e.problem : 'failed'
@@ -270,6 +283,8 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
     return () => {
       stopped = true
       unschedule(frame)
+      videoRecorder.discard() // still recording here = the session was left without saving
+      camera.current = null
       stopCamera(stream)
       stopSpeaking()
       void wakeLock?.release().catch(() => undefined)
@@ -288,6 +303,12 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
       angleHint.current.textContent = left > 2 ? t('patient.live.toGo', { angle: angle(left) }) : t('patient.live.reached')
     }
   }
+
+  // Record only while the patient exercises: not during the camera check, a pause or the rest between sets.
+  useEffect(() => {
+    if (phase === 'live') recorder.current.record(camera.current)
+    else if (phase === 'paused' || phase === 'rest') recorder.current.pause()
+  }, [phase])
 
   const setReps_ = reps.filter((r) => r.setNo === setNo)
 
@@ -338,6 +359,7 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
     stopSpeaking()
     await Promise.race([Promise.allSettled(qualityJobs.current), new Promise((r) => window.setTimeout(r, 3000))])
     const ai = modelQuality.current
+    recorded.current ??= await recorder.current.stop()
     const tm = timing.current
     payload.current ??= {
       client_id: crypto.randomUUID(),
@@ -369,6 +391,9 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
     setSaveError(false)
     try {
       const report = await send(payload.current)
+      if (recorded.current) {
+        keepVideo(report.id, { ...recorded.current, exercise: detail.name, startedAt: payload.current.started_at })
+      }
       navigate(localeHref(`/patient/session/${report.id}/pain`, lang), { replace: true })
     } catch {
       setSaveError(true)
@@ -445,6 +470,7 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
             <Icon icon={Lock} size={14} />
             {t('privacy.short')}
           </p>
+          {canRecord() ? <p className="ls-privacy">{t('patient.setup.recordNote')}</p> : null}
         </section>
       ) : null}
 
@@ -456,6 +482,11 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
               <strong>{formatNumber(count, lang)}</strong>
               <span>/ {formatNumber(row.reps, lang)}</span>
             </span>
+            {lastForm ? (
+              <span className="ls-counter__form" title={t('patient.live.aiFormHint')}>
+                {t('patient.live.aiForm', { score: formatNumber(Math.round(lastForm.quality), lang) })}
+              </span>
+            ) : null}
           </div>
           <p className={`ls-feedback ls-feedback--${message?.kind ?? 'none'}`} role="status" aria-live="assertive">
             {message?.text ?? ''}
