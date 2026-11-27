@@ -91,10 +91,11 @@ def load(rec_ids: set[str], datasets: list[str]) -> dict[str, np.ndarray]:
 
 
 def pack(seqs: list[np.ndarray], mode: str) -> tuple[np.ndarray, np.ndarray]:
-    """Stack sequences into [N, 32, L] (zero-padded at the end) and their lengths [N]."""
+    """Stack sequences into [N, C, L] (zero-padded at the end; C = 32 frame channels, or 65 joint channels) and
+    their lengths [N]."""
     short = [shorten(s, mode) for s in seqs]
     lengths = np.array([len(s) for s in short], dtype=np.int64)
-    out = np.zeros((len(short), N_CHANNELS, lengths.max()), dtype=np.float32)
+    out = np.zeros((len(short), short[0].shape[1], lengths.max()), dtype=np.float32)
     for i, s in enumerate(short):
         out[i, :, :len(s)] = s.T
     return out, lengths

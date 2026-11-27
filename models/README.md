@@ -13,7 +13,7 @@ can be rebuilt.
 | 3 | **Model B, classic ladder**: 2-second windows, baselines, logistic regression, trees, the dataset-shortcut check, the look-alike check | `python -m models.recognition.classic` | approved 2026-11-13 |
 | 4 | **Deep models for A and B**: 1D-CNN / TCN and GRU on the frame sequences, augmentation, ensemble, calibration, threshold per exercise | `python -m models.quality.deep`, `python -m models.recognition.deep` | approved 2026-11-13 |
 | 5 | **Model E (simple) and export** (milestone M2, 22 Nov): Mahalanobis / Isolation Forest / k-NN movement confidence, tracking-failure test reps, the confidence mapping and the session alert test; ONNX export of A, B and E, checked against the Python models and onnxruntime-web, and timed | `python -m models.confidence.simple`, then `python -m models.export.bundle [--web <node_modules>]` | approved 2026-11-13 |
-| 6 | **Advanced A and B**: ST-GCN, a small Transformer, pre-training on unlabelled repetitions | | |
+| 6 | **Advanced A and B**: ST-GCN, a small Transformer, pre-training on unlabelled repetitions (masked frames), ensemble with the chosen tree model | `python -m models.quality.advanced`, `python -m models.recognition.advanced` (`--reuse-tuning` resumes from the saved steps) | approved 2026-11-27 |
 | 7 | **Model D**: KIMORE clinical score, and a check of the app's session-score formula | | |
 | 8 | **Model C1**: KERAAL error types (research). C2 needs the team's own mistake videos | | |
 | 9 | **Model E (advanced) and F**: autoencoder confidence; movement phases and mistake timing (optional) | | |
@@ -39,6 +39,10 @@ The plan behind every phase (data, settings, targets) is the model guide in `doc
 | `recognition/classic.py` | phase 3: model B's classic ladder, the dataset-shortcut and look-alike checks | yes |
 | `common/calibrate.py` | ensembles, calibration (isotonic / sigmoid / temperature) and thresholds per exercise, all cross-fitted | yes |
 | `deep/` | frame sequences (32 channels), GPU augmentation, the TCN and GRU networks, the trainer, one deep ladder step | yes |
+| `deep/joints.py` | phase 6: joint sequences (13 joints: x, y, speeds, "not seen"; 65 channels) and the skeleton graph | yes |
+| `deep/pretrain.py` | phase 6: pre-training a network body by predicting hidden frames of unlabelled reps | yes |
+| `deep/advanced.py` | phase 6: the shared ladder for A and B (ST-GCN, Transformer, pre-training, ensemble, calibration, final model) | yes |
+| `quality/advanced.py`, `recognition/advanced.py` | phase 6 for model A and model B | yes |
 | `quality/deep.py` | phase 4 for model A: deep models, ensemble, calibration, thresholds | yes |
 | `recognition/deep.py` | phase 4 for model B: deep models on 2-second windows, ensemble, temperature scaling | yes |
 | `confidence/failures.py` | model E's tracking-failure test reps (made from the reps' joints, cached) | yes |

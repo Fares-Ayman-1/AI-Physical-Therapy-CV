@@ -15,6 +15,9 @@ sys.path.insert(0, str(ROOT))
 
 from models.common import calibrate as K  # noqa: E402
 from models.deep import augment as A  # noqa: E402
+from models.deep import joints as JT  # noqa: E402
+from models.deep import nets, steps  # noqa: E402
+from models.deep import pretrain as PT  # noqa: E402
 from models.deep import sequences as S  # noqa: E402
 from models.deep import train as TR  # noqa: E402
 
@@ -129,6 +132,101 @@ def test_a_small_network_learns_the_easy_rule():
     assert ((p > 0.5) == val.incorrect.astype(bool)).mean() >= 0.8
 
 
+
+# ---------------------------------------------------------------- phase 6: joints, skeleton models, pre-training
+def _arm(T=40, top=160.0, bottom=100.0):
+    """A person [T, 13, 2] whose left wrist swings up and down (torso units, y up)."""
+    p = np.zeros((T, 13, 2), dtype=np.float32)
+    base = {"head": (0, 1.3), "left_shoulder": (0.25, 1), "right_shoulder": (-0.25, 1), "left_elbow": (0.3, 0.6),
+            "right_elbow": (-0.3, 0.6), "left_wrist": (0.35, 0.2), "right_wrist": (-0.35, 0.2),
+            "left_hip": (0.15, 0), "right_hip": (-0.15, 0), "left_knee": (0.15, -0.5), "right_knee": (-0.15, -0.5),
+            "left_ankle": (0.15, -1), "right_ankle": (-0.15, -1)}
+    for n, xy in base.items():
+        p[:, JT.J[n]] = xy
+    swing = np.sin(np.linspace(0, np.pi, T)) * (top - bottom) / 100
+    p[:, JT.J["left_wrist"], 1] += swing
+    return p
+
+
+def test_joint_channels_fill_missing_joints_and_keep_a_mask():
+    p = _arm()
+    p[10:15, JT.J["left_wrist"]] = np.nan
+    p[:, JT.J["right_ankle"]] = np.nan
+    x = JT.prepare(p)
+    wrist = JT.J["left_wrist"]
+    assert x.shape == (40, 65)
+    assert x[10:15, JT.channel(4, wrist)].all() and not x[:10, JT.channel(4, wrist)].any()
+    assert np.isfinite(x).all()
+    assert x[:, JT.channel(4, JT.J["right_ankle"])].all() and (x[:, JT.channel(0, JT.J["right_ankle"])] == 0).all()
+    speed = x[1:, JT.channel(3, wrist)] * JT.SPEED_SCALE / 30
+    assert np.allclose(np.cumsum(speed) + x[0, JT.channel(1, wrist)], x[1:, JT.channel(1, wrist)], atol=1e-4)
+
+
+def test_joint_mirror_swaps_sides_and_flips_x():
+    x = torch.tensor(JT.prepare(_arm()).T[None])                       # [1, 65, 40]
+    cfg = A.AugConfig(kind="joints", mirror_p=1.0, scale=0, rotate_deg=0, joint_noise=0, hide_p=0)
+    out = A.augment_joints(x, torch.ones(1), cfg, torch.Generator().manual_seed(0))
+    lw, rw = JT.J["left_wrist"], JT.J["right_wrist"]
+    assert torch.allclose(out[0, JT.channel(0, rw)], -x[0, JT.channel(0, lw)])
+    assert torch.allclose(out[0, JT.channel(1, rw)], x[0, JT.channel(1, lw)])
+
+
+def test_joint_augmentation_keeps_shape_and_hides_joints_with_the_mask():
+    x = torch.tensor(np.stack([JT.prepare(_arm()).T] * 8))
+    cfg = A.AugConfig(kind="joints", hide_p=1.0)
+    out = A.augment_joints(x, torch.ones(8), cfg, torch.Generator().manual_seed(1))
+    assert out.shape == x.shape
+    masks = out.reshape(8, JT.KINDS, JT.V, 40)[:, 4]
+    assert (masks.sum(dim=(1, 2)) > 0).all()                               # every rep lost a joint for a while
+
+
+def test_skeleton_networks_give_one_output_per_class_and_frame_features():
+    x = torch.randn(3, 65, 60)
+    for arch, params in (("stgcn", {"width": 16, "kernel": 5, "dropout": 0.1}),
+                         ("transformer", {"layers": 2, "dropout": 0.1})):
+        m = nets.build(arch, 65, 7, 2, params)
+        assert m(x, torch.randn(3, 2)).shape == (3, 7)
+        assert m.encode(x).shape[:3] == (3, m.d, 60)
+
+
+def test_pretraining_hides_frames_and_learns_to_fill_them():
+    x = torch.tensor(np.stack([JT.prepare(_arm(T=64, top=100 + 10 * i)).T for i in range(16)]))
+    inp, hidden = PT.hide_frames(x, torch.Generator().manual_seed(0))
+    assert (hidden.sum(dim=1) == round(0.15 * 64)).all()
+    j = inp.reshape(16, JT.KINDS, JT.V, 64)
+    assert (j[:, 4][hidden[:, None, :].expand(-1, JT.V, -1)] == 1).all()
+    t = pd.DataFrame({"rec_id": [f"r{i}" for i in range(16)]})
+    seqs = {f"r{i}": JT.prepare(_arm(T=64, top=100 + 10 * i)) for i in range(16)}
+    cfg = A.AugConfig(kind="joints", hide_p=0)
+    _, h = PT.pretrain("stgcn", {"width": 16, "kernel": 5, "dropout": 0.0, "lr": 3e-3, "weight_decay": 0},
+                       seqs, t, cfg, torch.device("cpu"), epochs=15)
+    assert h["last_loss"] < 0.5 * h["first_loss"]
+
+
+def test_an_st_gcn_learns_the_easy_rule_and_takes_a_pretrained_body():
+    rng = np.random.default_rng(0)
+    rows, seqs = [], {}
+    for p in range(10):
+        for r in range(8):
+            bad = (p + r) % 2
+            T = int(rng.integers(30, 70))
+            rec = f"toy/p{p}_r{r}@front"
+            seqs[rec] = JT.prepare(_arm(T, top=160 if not bad else 110) + rng.normal(0, 0.01, (T, 13, 2)))
+            rows.append({"rec_id": rec, "sample_id": rec.split("@")[0], "subject": f"p{p}", "split": "train",
+                         "fold": p % 5, "measured": True, "incorrect": bad, "duration_s": T / 30,
+                         "family": "squat", "cam": "front", "dataset": "toy"})
+    t = pd.DataFrame(rows)
+    setup = TR.Setup(task="binary", mode="whole", target="incorrect", input="joints", max_epochs=25, patience=10,
+                     aug=A.AugConfig(kind="joints"))
+    params = {"width": 16, "kernel": 5, "dropout": 0.1, "lr": 3e-3, "weight_decay": 1e-4}
+    val = t[t.fold == 1]
+    p = TR.fit_predict("stgcn", params, setup, seqs)(t[t.fold != 1], val)
+    assert ((p > 0.5) == val.incorrect.astype(bool)).mean() >= 0.8
+    body, _ = PT.pretrain("stgcn", params, seqs, t[t.fold != 1], setup.aug, torch.device("cpu"), epochs=2)
+    p2 = TR.fit_predict("stgcn", params, setup, seqs, pretrained={1: body}, lr_factor=1 / 3)(t[t.fold != 1], val)
+    assert p2.shape == (len(val),)
+
+
 # ---------------------------------------------------------------- calibration and thresholds
 def test_thresholds_are_chosen_on_other_folds_and_remapped_to_half():
     oof = pd.DataFrame({"fold": [0, 0, 1, 1, 2, 2], "family": "squat", "y": [1, 0, 1, 0, 1, 0],
@@ -174,3 +272,11 @@ if __name__ == "__main__":
             fn()
             print(f"PASS  {name}")
     print("All tests passed.")
+
+
+def test_saved_settings_are_recognised_after_rounding():
+    full = {"dropout": 0.19799301138121056, "lr": 0.0007747666962830595, "width": 48}
+    assert steps.same_params(full, {"dropout": 0.1979930113812105, "lr": 0.000774766696283, "width": 48})
+    assert not steps.same_params(full, {**full, "width": 32})
+    assert not steps.same_params(full, {**full, "lr": 0.00078})
+    assert not steps.same_params(None, full)

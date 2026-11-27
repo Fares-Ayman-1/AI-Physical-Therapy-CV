@@ -10,6 +10,8 @@ Inside one fit_predict(train, val):
   - AdamW, batch 64, at most 100 epochs, stop after 15 epochs without a better early-stopping loss, learning
     rate halved after 5 epochs without progress; the best epoch's weights are kept
   - with several seeds, the probabilities of the seeds are averaged
+  - joint sequences (Setup.input = "joints", phase 6) are not scaled (torso units already); a pre-trained body
+    (models/deep/pretrain.py, one per validation fold) can be the starting point, with a smaller learning rate
 """
 from __future__ import annotations
 
@@ -24,6 +26,7 @@ import torch.nn.functional as F
 
 from models.common.prep import sample_weights
 from models.deep import augment as A
+from models.deep import joints as JT
 from models.deep import nets
 from models.deep import sequences as S
 
@@ -62,6 +65,7 @@ class Setup:
     max_epochs: int = 100
     patience: int = 15
     batch: int = 64
+    input: str = "features"             # "features" (32 frame channels) or "joints" (65 joint channels)
 
     @property
     def n_out(self):
@@ -77,10 +81,16 @@ class Prepared:
 
     def __init__(self, setup: Setup, seqs: dict, fit_rows: pd.DataFrame, dev: torch.device):
         self.setup, self.seqs, self.dev = setup, seqs, dev
-        x, lengths = S.pack([seqs[r] for r in fit_rows.rec_id], setup.mode)
-        self.scaler = S.Scaler().fit(x, lengths)
-        mean = np.concatenate([self.scaler.mean, np.zeros(8)]).astype(np.float32)
-        std = np.concatenate([self.scaler.std, np.ones(8)]).astype(np.float32)
+        if setup.input == "joints":
+            self.n_channels = JT.N_CHANNELS
+            self.scaler = Unscaled()
+            mean, std = np.zeros(JT.N_CHANNELS, np.float32), np.ones(JT.N_CHANNELS, np.float32)
+        else:
+            self.n_channels = S.N_CHANNELS
+            x, lengths = S.pack([seqs[r] for r in fit_rows.rec_id], setup.mode)
+            self.scaler = S.Scaler().fit(x, lengths)
+            mean = np.concatenate([self.scaler.mean, np.zeros(8)]).astype(np.float32)
+            std = np.concatenate([self.scaler.std, np.ones(8)]).astype(np.float32)
         self.stats = (torch.tensor(mean, device=dev), torch.tensor(std, device=dev))
         if setup.use_duration:
             d = np.log(fit_rows.duration_s.clip(lower=0.1).to_numpy())
@@ -110,6 +120,17 @@ class Prepared:
         if b.cats is not None:
             parts.append(b.cats)
         return torch.cat(parts, dim=1) if parts else None
+
+
+class Unscaled:
+    """Joint sequences are in torso units already: nothing to fit, missing values were filled (joints.py)."""
+    mean, std = None, None
+
+    def transform(self, x: np.ndarray) -> np.ndarray:
+        return np.nan_to_num(x, nan=0.0, copy=False)             # in place: x is a fresh pack, saves a copy
+
+
+SKELETON = ("stgcn", "transformer")
 
 
 def loss_fn(setup: Setup, logits, y, w):
@@ -149,12 +170,18 @@ def eval_loss(model, prep: Prepared, b: Batch, chunk: int = 1024) -> float:
     return total / weight
 
 
-def train_one(arch: str, params: dict, prep: Prepared, fit: Batch, es: Batch, seed: int):
+def train_one(arch: str, params: dict, prep: Prepared, fit: Batch, es: Batch, seed: int, init: dict | None = None,
+              lr_factor: float = 1.0):
+    """init: pre-trained weights of the network body (the head starts fresh); lr_factor < 1 for fine-tuning."""
     s = prep.setup
     torch.manual_seed(seed)
     gen = torch.Generator(device=prep.dev).manual_seed(seed)
-    model = nets.build(arch, S.N_CHANNELS, s.n_out, s.n_extra, params).to(prep.dev)
-    opt = torch.optim.AdamW(model.parameters(), lr=params["lr"], weight_decay=params["weight_decay"])
+    model = nets.build(arch, prep.n_channels, s.n_out, s.n_extra, params).to(prep.dev)
+    if init is not None:
+        missing, unexpected = model.load_state_dict(init, strict=False)
+        if unexpected or any(not k.startswith("head.") for k in missing):
+            raise ValueError(f"pre-trained weights do not fit: missing {missing}, unexpected {unexpected}")
+    opt = torch.optim.AdamW(model.parameters(), lr=params["lr"] * lr_factor, weight_decay=params["weight_decay"])
     sched = torch.optim.lr_scheduler.ReduceLROnPlateau(opt, factor=0.5, patience=5)
     best, best_state, best_epoch, wait = math.inf, None, 0, 0
     n = len(fit.y)
@@ -170,6 +197,8 @@ def train_one(arch: str, params: dict, prep: Prepared, fit: Batch, es: Batch, se
             loss = loss_fn(s, model(x, prep.extra(b, tempo if s.mode == "whole" else None)), b.y, b.w)
             opt.zero_grad(set_to_none=True)
             loss.backward()
+            if arch in SKELETON:                                 # attention and graph layers: keep steps small
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             opt.step()
         val = eval_loss(model, prep, es)
         sched.step(val)
@@ -193,19 +222,30 @@ def split_for_early_stopping(train: pd.DataFrame) -> tuple[pd.DataFrame, pd.Data
     return train[train.fold != inner], train[(train.fold == inner) & train.measured]
 
 
-def fit_models(arch: str, params: dict, setup: Setup, seqs: dict, train: pd.DataFrame, seeds=(0,)):
+def validation_fold(train: pd.DataFrame) -> int | str:
+    """The fold left out of `train` (the one being measured), or "all" when every fold is in it (final model)."""
+    present = set(train.fold.dropna().astype(int))
+    missing = [k for k in range(N_FOLDS) if k not in present]
+    return missing[0] if missing else "all"
+
+
+def fit_models(arch: str, params: dict, setup: Setup, seqs: dict, train: pd.DataFrame, seeds=(0,),
+               pretrained: dict | None = None, lr_factor: float = 1.0):
+    """pretrained: {validation fold or "all": body weights}, made without the people of that fold."""
     dev = device()
     fit_rows, es_rows = split_for_early_stopping(train)
     prep = Prepared(setup, seqs, fit_rows, dev)
     fit = prep.batch(fit_rows, sample_weights(fit_rows, setup.target))
     es = prep.batch(es_rows, sample_weights(es_rows, setup.target))
-    runs = [train_one(arch, params, prep, fit, es, seed) for seed in seeds]
+    init = pretrained[validation_fold(train)] if pretrained else None
+    runs = [train_one(arch, params, prep, fit, es, seed, init, lr_factor) for seed in seeds]
     return prep, [m for m, _ in runs], [h for _, h in runs]
 
 
-def fit_predict(arch: str, params: dict, setup: Setup, seqs: dict, seeds=(0,), log: list | None = None):
+def fit_predict(arch: str, params: dict, setup: Setup, seqs: dict, seeds=(0,), log: list | None = None,
+                pretrained: dict | None = None, lr_factor: float = 1.0):
     def fp(train: pd.DataFrame, val: pd.DataFrame) -> np.ndarray:
-        prep, models, hist = fit_models(arch, params, setup, seqs, train, seeds)
+        prep, models, hist = fit_models(arch, params, setup, seqs, train, seeds, pretrained, lr_factor)
         vb = prep.batch(val)
         if log is not None:
             log.extend(hist)
