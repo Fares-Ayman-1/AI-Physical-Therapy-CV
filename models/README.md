@@ -15,7 +15,7 @@ can be rebuilt.
 | 5 | **Model E (simple) and export** (milestone M2, 22 Nov): Mahalanobis / Isolation Forest / k-NN movement confidence, tracking-failure test reps, the confidence mapping and the session alert test; ONNX export of A, B and E, checked against the Python models and onnxruntime-web, and timed | `python -m models.confidence.simple`, then `python -m models.export.bundle [--web <node_modules>]` | approved 2026-11-13 |
 | 6 | **Advanced A and B**: ST-GCN, a small Transformer, pre-training on unlabelled repetitions (masked frames), ensemble with the chosen tree model | `python -m models.quality.advanced`, `python -m models.recognition.advanced` (`--reuse-tuning` resumes from the saved steps) | approved 2026-11-27 |
 | 7 | **Model D**: KIMORE clinical score, and a check of the app's session-score formula | `python -m models.clinical.score` | approved 2026-11-27 |
-| 8 | **Model C1**: KERAAL error types (research). C2 needs the team's own mistake videos | | |
+| 8 | **Model C1**: KERAAL error types (research), leave-one-person-out; also the 4-class version (correct + 3 codes). C2 needs the team's own mistake videos | `python -m models.mistakes.keraal` | approved 2026-11-28 |
 | 9 | **Model E (advanced) and F**: autoencoder confidence; movement phases and mistake timing (optional) | | |
 | 10 | **Final results**: the one test on the test people, external test on MobiPhysio, leave-one-dataset-out check, model cards | | |
 | 11 | **Into the app**: model files, `onnxruntime-web`, the API changes (on the web-app branch) | | |
@@ -47,6 +47,10 @@ The plan behind every phase (data, settings, targets) is the model guide in `doc
 | `clinical/mil.py` | phase 7: the multiple-instance model (rep encoder + attention over the set's reps) | yes |
 | `clinical/score_check.py` | phase 7, D2: the app's session-score formula against KIMORE's clinical score | yes |
 | `clinical/score.py` | phase 7: model D's ladder, the D2 check and the report | yes |
+| `mistakes/table.py` | phase 8: KERAAL reps with a verified error code, their group (1A / 2A / 3) | yes |
+| `mistakes/lopo.py` | phase 8: leave-one-person-out, pooled macro F1, the ladder rule with person bootstraps | yes |
+| `mistakes/cnn.py` | phase 8: the 1D-CNN step (one model for the 3 KERAAL exercises) | yes |
+| `mistakes/keraal.py` | phase 8: model C1's ladder, the 4-class check and the report | yes |
 | `quality/deep.py` | phase 4 for model A: deep models, ensemble, calibration, thresholds | yes |
 | `recognition/deep.py` | phase 4 for model B: deep models on 2-second windows, ensemble, temperature scaling | yes |
 | `confidence/failures.py` | model E's tracking-failure test reps (made from the reps' joints, cached) | yes |
