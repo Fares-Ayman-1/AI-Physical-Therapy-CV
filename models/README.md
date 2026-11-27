@@ -14,7 +14,7 @@ can be rebuilt.
 | 4 | **Deep models for A and B**: 1D-CNN / TCN and GRU on the frame sequences, augmentation, ensemble, calibration, threshold per exercise | `python -m models.quality.deep`, `python -m models.recognition.deep` | approved 2026-11-13 |
 | 5 | **Model E (simple) and export** (milestone M2, 22 Nov): Mahalanobis / Isolation Forest / k-NN movement confidence, tracking-failure test reps, the confidence mapping and the session alert test; ONNX export of A, B and E, checked against the Python models and onnxruntime-web, and timed | `python -m models.confidence.simple`, then `python -m models.export.bundle [--web <node_modules>]` | approved 2026-11-13 |
 | 6 | **Advanced A and B**: ST-GCN, a small Transformer, pre-training on unlabelled repetitions (masked frames), ensemble with the chosen tree model | `python -m models.quality.advanced`, `python -m models.recognition.advanced` (`--reuse-tuning` resumes from the saved steps) | approved 2026-11-27 |
-| 7 | **Model D**: KIMORE clinical score, and a check of the app's session-score formula | | |
+| 7 | **Model D**: KIMORE clinical score, and a check of the app's session-score formula | `python -m models.clinical.score` | approved 2026-11-27 |
 | 8 | **Model C1**: KERAAL error types (research). C2 needs the team's own mistake videos | | |
 | 9 | **Model E (advanced) and F**: autoencoder confidence; movement phases and mistake timing (optional) | | |
 | 10 | **Final results**: the one test on the test people, external test on MobiPhysio, leave-one-dataset-out check, model cards | | |
@@ -43,6 +43,10 @@ The plan behind every phase (data, settings, targets) is the model guide in `doc
 | `deep/pretrain.py` | phase 6: pre-training a network body by predicting hidden frames of unlabelled reps | yes |
 | `deep/advanced.py` | phase 6: the shared ladder for A and B (ST-GCN, Transformer, pre-training, ensemble, calibration, final model) | yes |
 | `quality/advanced.py`, `recognition/advanced.py` | phase 6 for model A and model B | yes |
+| `clinical/sets.py` | phase 7: one row per scored KIMORE set, set features from its reps | yes |
+| `clinical/mil.py` | phase 7: the multiple-instance model (rep encoder + attention over the set's reps) | yes |
+| `clinical/score_check.py` | phase 7, D2: the app's session-score formula against KIMORE's clinical score | yes |
+| `clinical/score.py` | phase 7: model D's ladder, the D2 check and the report | yes |
 | `quality/deep.py` | phase 4 for model A: deep models, ensemble, calibration, thresholds | yes |
 | `recognition/deep.py` | phase 4 for model B: deep models on 2-second windows, ensemble, temperature scaling | yes |
 | `confidence/failures.py` | model E's tracking-failure test reps (made from the reps' joints, cached) | yes |

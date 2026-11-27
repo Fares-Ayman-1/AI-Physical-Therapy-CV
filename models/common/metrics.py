@@ -1,17 +1,20 @@
 """Metrics in one place, so every model is measured the same way.
 
 Model A (binary): the positive class is INCORRECT (the class we want to find). Model B (multi-class):
-macro F1 over the classes. A metric that cannot be computed for a group (for example ROC-AUC when the
-group has only correct reps) is NaN, never a made-up number.
+macro F1 over the classes. Model D (regression): mean absolute error in score points, lower is better.
+A metric that cannot be computed for a group (for example ROC-AUC when the group has only correct reps) is
+NaN, never a made-up number.
 """
 from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+from scipy.stats import spearmanr
 from sklearn.metrics import average_precision_score, balanced_accuracy_score, confusion_matrix, f1_score, roc_auc_score
 
 BINARY = ("f1", "precision", "recall", "pr_auc", "roc_auc", "bal_acc", "accuracy", "brier")
 MULTI = ("macro_f1", "accuracy", "bal_acc")
+REGRESSION = ("mae", "rmse", "spearman")
 
 
 def binary(y, p, threshold: float = 0.5) -> dict:
@@ -50,6 +53,20 @@ def multiclass(y, proba: np.ndarray, classes) -> dict:
            "bal_acc": balanced_accuracy_score(y, pred) if len(present) > 1 else np.nan}
     out.update({f"f1_{c}": (v if c in present else np.nan) for c, v in zip(classes, per_class, strict=True)})
     return out
+
+
+def regression(y, p) -> dict:
+    """y: the true score, p: the predicted score. Spearman rho is NaN below 3 values or for a constant."""
+    y = np.asarray(y, dtype=float)
+    p = np.asarray(p, dtype=float)
+    err = p - y
+    rho = np.nan
+    if len(y) >= 3 and np.ptp(y) > 0 and np.ptp(p) > 0:
+        rho = float(spearmanr(y, p).statistic)
+    return {"n": len(y),
+            "mae": float(np.abs(err).mean()) if len(y) else np.nan,
+            "rmse": float(np.sqrt((err ** 2).mean())) if len(y) else np.nan,
+            "spearman": rho}
 
 
 def confusion(y, proba: np.ndarray, classes) -> pd.DataFrame:
