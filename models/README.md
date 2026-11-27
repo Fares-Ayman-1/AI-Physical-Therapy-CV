@@ -17,7 +17,7 @@ can be rebuilt.
 | 7 | **Model D**: KIMORE clinical score, and a check of the app's session-score formula | `python -m models.clinical.score` | approved 2026-11-27 |
 | 8 | **Model C1**: KERAAL error types (research), leave-one-person-out; also the 4-class version (correct + 3 codes). C2 needs the team's own mistake videos | `python -m models.mistakes.keraal` | approved 2026-11-28 |
 | 9 | **Model E (advanced) and F**: sequence autoencoder and model A's learned space for the confidence; movement phases (F1) and mistake timing on KERAAL (F2, research) | `python -m models.confidence.advanced`, `python -m models.phases.phases`, `python -m models.phases.timing` | approved 2026-11-28 |
-| 10 | **Final results**: the one test on the test people, external test on MobiPhysio, leave-one-dataset-out check, model cards | | |
+| 10 | **Final results**: the one test on the test people, external test on MobiPhysio, leave-one-dataset-out check, model cards | `python -m models.final.test` (`--report-only` rebuilds the report from the saved predictions) | approved 2026-11-28 |
 | 11 | **Into the app**: model files, `onnxruntime-web`, the API changes (on the web-app branch) | | |
 
 The plan behind every phase (data, settings, targets) is the model guide in `docs/models/`.
@@ -62,6 +62,10 @@ The plan behind every phase (data, settings, targets) is the model guide in `doc
 | `phases/framenets.py` | phase 9: causal per-frame TCN and GRU, their noise, training and prediction | yes |
 | `phases/phases.py` | phase 9, part 2: model F1 (movement phases), the clean and noisy tests | yes |
 | `phases/timing.py` | phase 9, part 3: model F2 (mistake timing on KERAAL spans), leave-one-person-out | yes |
+| `final/load.py` | phase 10: the final models as saved, and their predictions (test sequences made without the training caches) | yes |
+| `final/test.py` | phase 10: the one test on the test people, MobiPhysio, leave-one-dataset-out, the report | yes |
+| `final/cards.py` | phase 10: writes the model cards | yes |
+| `cards/` | one model card per final model (A, B, C1, D, E) | yes |
 | `export/` | phase 5, part 2: exact LightGBM -> ONNX copy (`trees.py`), the graphs of A, B and E (`graphs.py`), the bundle with its checks (`bundle.py`), the onnxruntime-web check (`web_check.mjs`) | yes |
 | `tests/` | tests of the shared code and every phase | yes |
 | `reports/` | one report per phase (`phase1_foundations.md`, …) | yes |
