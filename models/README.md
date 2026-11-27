@@ -16,7 +16,7 @@ can be rebuilt.
 | 6 | **Advanced A and B**: ST-GCN, a small Transformer, pre-training on unlabelled repetitions (masked frames), ensemble with the chosen tree model | `python -m models.quality.advanced`, `python -m models.recognition.advanced` (`--reuse-tuning` resumes from the saved steps) | approved 2026-11-27 |
 | 7 | **Model D**: KIMORE clinical score, and a check of the app's session-score formula | `python -m models.clinical.score` | approved 2026-11-27 |
 | 8 | **Model C1**: KERAAL error types (research), leave-one-person-out; also the 4-class version (correct + 3 codes). C2 needs the team's own mistake videos | `python -m models.mistakes.keraal` | approved 2026-11-28 |
-| 9 | **Model E (advanced) and F**: autoencoder confidence; movement phases and mistake timing (optional) | | |
+| 9 | **Model E (advanced) and F**: sequence autoencoder and model A's learned space for the confidence; movement phases (F1) and mistake timing on KERAAL (F2, research) | `python -m models.confidence.advanced`, `python -m models.phases.phases`, `python -m models.phases.timing` | approved 2026-11-28 |
 | 10 | **Final results**: the one test on the test people, external test on MobiPhysio, leave-one-dataset-out check, model cards | | |
 | 11 | **Into the app**: model files, `onnxruntime-web`, the API changes (on the web-app branch) | | |
 
@@ -53,9 +53,15 @@ The plan behind every phase (data, settings, targets) is the model guide in `doc
 | `mistakes/keraal.py` | phase 8: model C1's ladder, the 4-class check and the report | yes |
 | `quality/deep.py` | phase 4 for model A: deep models, ensemble, calibration, thresholds | yes |
 | `recognition/deep.py` | phase 4 for model B: deep models on 2-second windows, ensemble, temperature scaling | yes |
-| `confidence/failures.py` | model E's tracking-failure test reps (made from the reps' joints, cached) | yes |
+| `confidence/failures.py` | model E's tracking-failure test reps (made from the reps' joints, cached; their frame sequences for phase 9) | yes |
 | `confidence/detectors.py` | model E's detectors (Mahalanobis + residual, Isolation Forest, k-NN) and the score-to-confidence mapping | yes |
 | `confidence/simple.py` | phase 5, part 1: model E's ladder, confidence mapping and session alert tests | yes |
+| `confidence/sequence.py` | phase 9: model E's sequence autoencoder and model A's learned space (embeddings) | yes |
+| `confidence/advanced.py` | phase 9, part 1: model E's advanced ladder (steps 3 and 4) against phase 5's detector | yes |
+| `phases/labels.py` | phase 9: model F1's rule phase labels from the main angle, borders and phase changes | yes |
+| `phases/framenets.py` | phase 9: causal per-frame TCN and GRU, their noise, training and prediction | yes |
+| `phases/phases.py` | phase 9, part 2: model F1 (movement phases), the clean and noisy tests | yes |
+| `phases/timing.py` | phase 9, part 3: model F2 (mistake timing on KERAAL spans), leave-one-person-out | yes |
 | `export/` | phase 5, part 2: exact LightGBM -> ONNX copy (`trees.py`), the graphs of A, B and E (`graphs.py`), the bundle with its checks (`bundle.py`), the onnxruntime-web check (`web_check.mjs`) | yes |
 | `tests/` | tests of the shared code and every phase | yes |
 | `reports/` | one report per phase (`phase1_foundations.md`, …) | yes |

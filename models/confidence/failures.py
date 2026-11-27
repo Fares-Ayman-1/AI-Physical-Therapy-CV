@@ -11,7 +11,9 @@ recording's own reference limb lengths, so a broken rep is summarised exactly li
   legs_missing  knees and ankles not found (NaN) in every frame
 
 Every broken rep depends only on its rec_id, its kind and SEED. Made once and cached in
-models/artifacts/confidence/failures.pkl, so every step is measured on the same broken reps.
+models/artifacts/confidence/failures.pkl, so every step is measured on the same broken reps. The sequence models
+of phase 9 read the broken reps' frame sequences (`load_sequences`, the 32 channels of models/deep/sequences.py),
+cached in failure_seqs.pkl.
 """
 from __future__ import annotations
 
@@ -32,6 +34,7 @@ JUMP = (0.6, 1.0)
 JUMP_FRAMES = (5, 15)
 SWAP_SHARE = (0.4, 0.6)
 CACHE = ARTIFACTS / "confidence" / "failures.pkl"
+CACHE_SEQS = ARTIFACTS / "confidence" / "failure_seqs.pkl"
 
 JOINTS = ("head", "left_shoulder", "right_shoulder", "left_elbow", "right_elbow", "left_wrist", "right_wrist",
           "left_hip", "right_hip", "left_knee", "right_knee", "left_ankle", "right_ankle")   # COMMON_13
@@ -131,3 +134,43 @@ def load(table: pd.DataFrame) -> pd.DataFrame:
     with open(CACHE, "wb") as f:
         pickle.dump({"version": VERSION, "failures": out}, f, protocol=pickle.HIGHEST_PROTOCOL)
     return out
+
+
+def sequences_of(rec, ref: dict, kinds=KINDS) -> dict:
+    """{"rec_id|kind": [T, 32]} for the unbroken rep ("none") and every broken copy (models/deep/sequences.py)."""
+    from data_pipeline.features import frame_features
+    from models.deep.sequences import prepare
+    out = {}
+    for kind in ("none",) + tuple(kinds):
+        p = rec.joints if kind == "none" else break_rep(rec.joints, kind, rng_for(rec.rec_id, kind))
+        names, feats = frame_features(np.asarray(p, dtype=np.float32), ref)
+        out[f"{rec.rec_id}|{kind}"] = prepare(np.asarray(feats), list(names))
+    return out
+
+
+def load_sequences(table: pd.DataFrame) -> dict:
+    """The frame sequences of the broken copies of every row of `table` (cached like `load`)."""
+    from data_pipeline.features import reference_lengths
+    from data_pipeline.recording import load_dataset
+    need = set(table.rec_id)
+    if CACHE_SEQS.exists():
+        with open(CACHE_SEQS, "rb") as f:
+            cached = pickle.load(f)
+        if cached.get("version") == VERSION and need <= cached["rec_ids"]:
+            return {k: v for k, v in cached["seqs"].items() if k.split("|")[0] in need}
+    seqs = {}
+    for ds in sorted(table.dataset.unique()):
+        recs = load_dataset(ds, "4_reps")
+        by_set_view = defaultdict(list)
+        for r in recs:
+            by_set_view[(r.meta["set_rec_id"], r.meta.get("view"))].append(r)
+        for r in recs:
+            if r.rec_id in need:
+                seqs.update(sequences_of(r, reference_lengths(by_set_view[(r.meta["set_rec_id"], r.meta.get("view"))])))
+    found = {k.split("|")[0] for k in seqs}
+    if need - found:
+        raise ValueError(f"{len(need - found)} reps not found in 4_reps, e.g. {sorted(need - found)[:3]}")
+    CACHE_SEQS.parent.mkdir(parents=True, exist_ok=True)
+    with open(CACHE_SEQS, "wb") as f:
+        pickle.dump({"version": VERSION, "rec_ids": need, "seqs": seqs}, f, protocol=pickle.HIGHEST_PROTOCOL)
+    return seqs
