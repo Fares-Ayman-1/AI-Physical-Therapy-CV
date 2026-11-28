@@ -94,7 +94,8 @@ def create_session(db: Session, patient: User, data) -> tuple[dict, bool]:
                               rules_version=data.rules_version, model_version=data.model_version)
     for r in data.reps:
         rep = RepResult(set_no=r.set_no, rep_no=r.rep_no, start_angle=r.start_angle, peak_angle=r.peak_angle,
-                        duration_ms=r.duration_ms, is_correct=r.is_correct, quality=r.quality)
+                        duration_ms=r.duration_ms, is_correct=r.is_correct, quality=r.quality,
+                        ai_exercise=r.ai_exercise, ai_exercise_p=r.ai_exercise_p, confidence=r.confidence)
         rep.errors = [RepError(exercise_error_id=codes[m]) for m in dict.fromkeys(r.mistakes)]
         session.reps.append(rep)
     db.add(session)
@@ -182,6 +183,7 @@ def report(db: Session, viewer: User, session_id: uuid.UUID, lang: str) -> dict:
     errors = {e.id: e for e in db.scalars(select(ExerciseError).where(ExerciseError.exercise_id == exercise.id))}
     counts: Counter = Counter()
     ai = uses_ai_models(s.model_version)
+    for_therapist = ai and viewer.role == "therapist"          # models B and E: the physiotherapist only
     reps = []
     for i, r in enumerate(s.reps, start=1):
         labels = []
@@ -190,7 +192,10 @@ def report(db: Session, viewer: User, session_id: uuid.UUID, lang: str) -> dict:
             labels.append(texts.get(e.exercise_error_id, (errors[e.exercise_error_id].code, ""))[0])
         reps.append({"rep": i, "set_no": r.set_no, "rep_no": r.rep_no, "start_angle": r.start_angle,
                      "peak_angle": r.peak_angle, "rom": r.rom, "duration_ms": r.duration_ms,
-                     "is_correct": r.is_correct, "mistakes": labels, "quality": r.quality if ai else None})
+                     "is_correct": r.is_correct, "mistakes": labels, "quality": r.quality if ai else None,
+                     "ai_exercise": r.ai_exercise if for_therapist else None,
+                     "ai_exercise_p": r.ai_exercise_p if for_therapist else None,
+                     "confidence": r.confidence if for_therapist else None})
     mistakes = [{"code": errors[eid].code, "label": texts.get(eid, (errors[eid].code, ""))[0],
                  "dimension": errors[eid].dimension, "count": n} for eid, n in counts.most_common()]
     summary = db.get(SessionSummary, (s.id, lang)) or db.get(SessionSummary, (s.id, "en"))

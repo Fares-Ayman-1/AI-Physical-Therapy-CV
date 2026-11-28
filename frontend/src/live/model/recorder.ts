@@ -8,7 +8,14 @@ import type { CleanFrames } from './clean'
 import { cleanVideo, MEDIAPIPE_INDEX, N_JOINTS, nanMedian, slice, TARGET_FPS } from './clean'
 import { frameFeatures, referenceLengths, summarize } from './features'
 
-export type RepFeatures = { summary: Record<string, number>; nFrames: number; durationS: number }
+/** The rep's summaries (model A), and its cleaned frames and per-frame features (models B and E). */
+export type RepFeatures = {
+  summary: Record<string, number>
+  nFrames: number
+  durationS: number
+  frames?: CleanFrames
+  feats?: number[][]
+}
 
 const MIN_CONF = 0.5
 const MAX_SET_SECONDS = 15 * 60 // a set longer than this keeps only its last 15 minutes
@@ -54,8 +61,9 @@ export class RepRecorder {
     const cuts = this.reps.map(([a, b]) => cut(clean, a, b)).filter((c): c is CleanFrames => c !== null)
     const rep = cut(clean, startT, endT)
     if (!rep) return null
-    const summary = summarize(frameFeatures(rep, referenceLengths(cuts)), rep.t)
-    return { summary, nFrames: rep.n, durationS: Math.round((rep.n / TARGET_FPS) * 1000) / 1000 }
+    const feats = frameFeatures(rep, referenceLengths(cuts))
+    const summary = summarize(feats, rep.t)
+    return { summary, nFrames: rep.n, durationS: Math.round((rep.n / TARGET_FPS) * 1000) / 1000, frames: rep, feats }
   }
 }
 

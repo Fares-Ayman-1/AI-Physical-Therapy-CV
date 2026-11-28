@@ -57,6 +57,9 @@ function ReportView({ report }: { report: Report }) {
   const best = reps.find((r) => r.peak_angle === report.best_angle) ?? null
   // sessions recorded with the AI models have a quality per rep (older ones: null everywhere)
   const withAi = reps.some((r) => r.quality !== null)
+  // models B and E (sessions from bundle models-2026-11-28 on): shown to the physiotherapist only
+  const withB = reps.some((r) => r.ai_exercise !== null)
+  const withE = reps.some((r) => r.confidence !== null)
 
   const saveNote = (e: FormEvent) => {
     e.preventDefault()
@@ -154,6 +157,8 @@ function ReportView({ report }: { report: Report }) {
                 <th scope="col">{t('therapist.report.set')}</th>
                 <th scope="col">{t('therapist.report.peak')}</th>
                 {withAi && <th scope="col" title={t('therapist.report.aiFormHint')}>{t('therapist.report.aiForm')}</th>}
+                {withB && <th scope="col" title={t('therapist.report.aiExerciseHint')}>{t('therapist.report.aiExercise')}</th>}
+                {withE && <th scope="col" title={t('therapist.report.aiMovementHint')}>{t('therapist.report.aiMovement')}</th>}
                 <th scope="col">{t('therapist.report.mistakes')}</th>
                 <th scope="col">{t('therapist.table.status')}</th>
               </tr>
@@ -167,6 +172,17 @@ function ReportView({ report }: { report: Report }) {
                   {withAi && (
                     <td data-label={t('therapist.report.aiForm')} className="tp-num">
                       {r.quality === null ? '–' : formatNumber(Math.round(r.quality), lang)}
+                    </td>
+                  )}
+                  {withB && (
+                    <td data-label={t('therapist.report.aiExercise')}>
+                      {r.ai_exercise === null || r.ai_exercise_p === null ? '–'
+                        : `${t(`therapist.report.aiClasses.${r.ai_exercise}`)} · ${formatPercent(100 * r.ai_exercise_p, lang)}`}
+                    </td>
+                  )}
+                  {withE && (
+                    <td data-label={t('therapist.report.aiMovement')} className="tp-num">
+                      {r.confidence === null ? '–' : formatNumber(Math.round(100 * r.confidence), lang)}
                     </td>
                   )}
                   <td data-label={t('therapist.report.mistakes')}>{r.mistakes.length ? r.mistakes.join(lang === 'ar' ? '، ' : ', ') : '–'}</td>

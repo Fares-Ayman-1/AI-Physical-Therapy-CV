@@ -3,7 +3,17 @@ import datetime as dt
 import uuid
 from decimal import Decimal
 
-from sqlalchemy import CheckConstraint, Computed, ForeignKey, Index, Numeric, SmallInteger, UniqueConstraint, func
+from sqlalchemy import (
+    CheckConstraint,
+    Computed,
+    ForeignKey,
+    Index,
+    Numeric,
+    SmallInteger,
+    String,
+    UniqueConstraint,
+    func,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import LANGS, UUIDPK, Base, TimestampMixin, between, one_of
@@ -47,6 +57,11 @@ class ExerciseSession(TimestampMixin, Base):
     )
 
 
+# the classes of model B (models/README.md, phase 6): the six app exercises' families and "other"
+AI_EXERCISES = ("squat", "sit_to_stand", "shoulder_abduction", "shoulder_flexion", "elbow_flexion", "knee_extension",
+                "other")
+
+
 class RepResult(TimestampMixin, Base):
     """One repetition. The range of motion is computed by the database (peak - start)."""
     __tablename__ = "rep_results"
@@ -61,6 +76,11 @@ class RepResult(TimestampMixin, Base):
     duration_ms: Mapped[int]
     is_correct: Mapped[bool]
     quality: Mapped[Decimal | None] = mapped_column(Numeric(5, 2))  # ML quality score; empty until the model exists
+    # models B and E (phase 11), for the physiotherapist only: the exercise the rep looks like, its probability,
+    # and how normal the movement looks for the planned exercise (0-1); empty for sessions without them
+    ai_exercise: Mapped[str | None] = mapped_column(String(32))
+    ai_exercise_p: Mapped[Decimal | None] = mapped_column(Numeric(4, 3))
+    confidence: Mapped[Decimal | None] = mapped_column(Numeric(4, 3))
 
     session: Mapped[ExerciseSession] = relationship(back_populates="reps")
     errors: Mapped[list["RepError"]] = relationship(cascade="all, delete-orphan")
@@ -73,6 +93,10 @@ class RepResult(TimestampMixin, Base):
         between("peak_angle", 0, 180),
         CheckConstraint("duration_ms > 0", name="duration_positive"),
         between("quality", 0, 100),
+        one_of("ai_exercise", AI_EXERCISES),
+        between("ai_exercise_p", 0, 1),
+        between("confidence", 0, 1),
+        CheckConstraint("(ai_exercise IS NULL) = (ai_exercise_p IS NULL)", name="ai_exercise_with_p"),
     )
 
 

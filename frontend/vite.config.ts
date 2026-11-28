@@ -74,10 +74,25 @@ function ortWasm(): Plugin {
   }
 }
 
+// The AI model files (public/models/<bundle>/**/*.onnx) get gzip copies in the build too (15 MB, 9 MB compressed).
+const MODELS_DIR = join(import.meta.dirname, 'public/models')
+function modelsGzip(): Plugin {
+  return {
+    name: 'models-gzip',
+    generateBundle() {
+      for (const rel of readdirSync(MODELS_DIR, { recursive: true }) as string[]) {
+        if (!rel.endsWith('.onnx')) continue
+        const name = `models/${rel.replace(/\\/g, '/')}.gz`
+        this.emitFile({ type: 'asset', fileName: name, source: gzipSync(readFileSync(join(MODELS_DIR, rel)), { level: 9 }) })
+      }
+    },
+  }
+}
+
 // In development the app runs on :5173 and /api is forwarded to FastAPI on :8000, so the browser sees one
 // origin, as in production (where FastAPI serves the built app itself).
 export default defineConfig({
-  plugins: [react(), htmlLang(), mediapipeWasm(), ortWasm()],
+  plugins: [react(), htmlLang(), mediapipeWasm(), ortWasm(), modelsGzip()],
   server: {
     port: 5173,
     proxy: { '/api': 'http://localhost:8000' },

@@ -143,7 +143,9 @@ Codes match `design/DESIGN.md`. Every page has a PNG design in `design/screens/`
 - dark mode;
 - an admin role;
 - language-model summaries (template summaries are used instead);
-- the ML quality / mistake model (rules only until the model is trained and exported to ONNX).
+- an ML mistake-type model (the mistake codes still come from the rules; model C needs the team's own
+  recordings), and the abnormal-movement alert (model E's alert fired on 44 % of phone sessions in the final
+  test, so it stays off).
 
 ## 5. Data model
 
@@ -260,7 +262,7 @@ and paginated lists (`limit`, `offset`, `total`). OpenAPI docs are at `/api/v1/d
 | MediaPipe Pose (Google, Apache 2.0) | in the browser, model file served by the app | the lite model on weak phones |
 | E-mail (invitation, reset, confirmation) | printed in the server log | the Gmail API over HTTPS (Railway's Hobby plan blocks SMTP) |
 | Language model (session summaries) | not used; template summaries | optional, after the session only |
-| ML models (rep quality, mistake type) | not used; rules only | ONNX in the browser once trained |
+| ML models (`models/`, bundle `models-2026-11-28`) | ONNX in the browser (onnxruntime-web), once per finished rep: model A's form score (patient and physiotherapist); model B's recognised exercise and model E's movement confidence (physiotherapist only, a trial). Final test (`models/reports/phase10_final.md`): A F1 0.76 for incorrect reps (target 0.85 per exercise not met), B macro F1 0.94 on the test people but 66 % of phone abductions recognised | the team's phone videos; model C2 for the mistake codes |
 
 ## 10. Decisions and assumptions
 

@@ -18,6 +18,7 @@ def _places(n: int) -> AfterValidator:
 Num = Annotated[Decimal, PlainSerializer(float, return_type=float, when_used="json")]
 Angle = Annotated[Num, _places(1)]
 Score = Annotated[Num, _places(2)]
+Ratio = Annotated[Num, _places(3)]
 
 
 def _birth_date(v: dt.date | None) -> dt.date | None:

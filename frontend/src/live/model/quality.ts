@@ -1,14 +1,16 @@
 // Model A (rep quality) in the browser: an ONNX file run by onnxruntime-web, on this device only. It reads one
 // finished rep's summary numbers (recorder.ts) and gives P(the rep is incorrect), calibrated; the app saves
 // 100 x (1 - P) as the rep's quality. Version 1 fills only the quality: whether a rep is correct still comes from
-// the mistake rules (docs/models/08 §4, item 4). The files come from models/export/bundle.py (bundle BUNDLE).
+// the mistake rules (docs/models/08 §4, item 4). The files come from models/export/bundle.py
+// (copied unchanged into bundle BUNDLE by models/export/advanced.py).
 import type { RepFeatures } from './recorder'
+import { serialSession } from './serial'
 
-export const BUNDLE = 'models-2026-11-13'
+export const BUNDLE = 'models-2026-11-28'
 const BASE = `/models/${BUNDLE}/quality`
 
 /** The app's exercise codes -> the exercise names the model was trained with. */
-const FAMILY: Record<string, string> = {
+export const FAMILY: Record<string, string> = {
   squat: 'squat', sit_to_stand: 'sit_to_stand', shoulder_abduction: 'shoulder_abduction',
   forward_arm_raise: 'shoulder_flexion', elbow_flexion: 'elbow_flexion', knee_extension: 'knee_extension',
 }
@@ -19,7 +21,7 @@ type Spec = {
   decision: { thresholds: Record<string, number> }
 }
 
-type Session = {
+export type Session = {
   run(feeds: Record<string, unknown>): Promise<Record<string, { data: ArrayLike<number> }>>
 }
 
@@ -85,5 +87,6 @@ async function load(): Promise<QualityModel> {
     fetch(`${BASE}/model.onnx`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(`model.onnx ${r.status}`)))),
   ])
   const session = await ort.InferenceSession.create(new Uint8Array(bytes), { executionProviders: ['wasm'] })
-  return new QualityModel(spec, session as unknown as Session, (data, n) => new ort.Tensor('float64', data, [n, data.length / n]))
+  return new QualityModel(spec, serialSession(session as unknown as Session),
+                          (data, n) => new ort.Tensor('float64', data, [n, data.length / n]))
 }

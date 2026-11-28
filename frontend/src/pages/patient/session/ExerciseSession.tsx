@@ -25,6 +25,7 @@ import type { RepResult } from '../../../live/engine/session'
 import { isCorrect } from '../../../live/engine/session'
 import { ExerciseTracker } from '../../../live/engine/tracker'
 import { drawOverlay, overlayColors } from '../../../live/overlay'
+import { getConfidenceModel, getRecognitionModel, type Recognised } from '../../../live/model/advanced'
 import { BUNDLE, getQualityModel } from '../../../live/model/quality'
 import { send } from '../../../live/pending'
 import { canRecord, keepVideo, VideoRecorder } from '../../../live/recording'
@@ -124,6 +125,9 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
   // Model A's quality per rep (rep number -> 0-100), worked out in the background while the patient goes on
   const modelQuality = useRef(new Map<number, number>())
   const qualityJobs = useRef<Promise<void>[]>([])
+  // models B and E per rep, saved for the physiotherapist only (the patient sees neither; phase 11 decision)
+  const modelExercise = useRef(new Map<number, Recognised>())
+  const modelConfidence = useRef(new Map<number, number>())
   const [lastForm, setLastForm] = useState<{ rep: number; quality: number } | null>(null)
   // the patient's own video: recorded on this device while exercising, offered for saving on the summary page
   const camera = useRef<MediaStream | null>(null)
@@ -237,6 +241,14 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
               setLastForm((old) => (old && old.rep > rep.number ? old : { rep: rep.number, quality: q }))
             })
             .catch(() => undefined)) // no model result: the rep is saved without it
+          qualityJobs.current.push(getRecognitionModel()
+            .then((m) => m.recognise(features))
+            .then((x) => { if (x) modelExercise.current.set(rep.number, x) })
+            .catch(() => undefined))
+          qualityJobs.current.push(Promise.all([getQualityModel(), getConfidenceModel()])
+            .then(([qm, cm]) => cm.confidence(features, qm, detail.code, detail.camera_view))
+            .then((c) => { if (c !== null) modelConfidence.current.set(rep.number, c) })
+            .catch(() => undefined))
         }
       }
     }
@@ -278,6 +290,8 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
       setPhase('setup')
       frame = schedule(loop)
       void getQualityModel().catch(() => undefined) // downloaded while the patient gets into position
+      void getRecognitionModel().catch(() => undefined)
+      void getConfidenceModel().catch(() => undefined)
     })()
 
     return () => {
@@ -381,6 +395,7 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
         // with the AI model: its quality (null for a rep it could not judge); without it: the rules' rep score
         quality: ai.size ? (ai.get(r.number) ?? null) : r.score,
         mistakes: r.errors,
+        ...(ai.size ? aiAnswers(modelExercise.current.get(r.number), modelConfidence.current.get(r.number)) : {}),
       })),
     }
     await save()
@@ -608,6 +623,15 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
 }
 
 const clampAngle = (a: number) => Math.round(Math.max(0, Math.min(180, a)) * 10) / 10
+
+/** Models B and E for one rep, as the API takes them (3 decimals; null = not judged). */
+function aiAnswers(ex: Recognised | undefined, confidence: number | undefined) {
+  return {
+    ai_exercise: ex?.exercise ?? null,
+    ai_exercise_p: ex ? Math.round(ex.p * 1000) / 1000 : null,
+    confidence: confidence ?? null,
+  }
+}
 
 function ProblemView({ problem, back, onRetry }: { problem: Problem; back: string; onRetry: () => void }) {
   const { t } = useTranslation()

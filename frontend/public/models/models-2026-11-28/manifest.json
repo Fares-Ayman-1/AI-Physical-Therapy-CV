@@ -1,0 +1,32 @@
+{
+ "bundle": "models-2026-11-28",
+ "made": "2026-11-28",
+ "models": {
+  "quality": {
+   "version": "quality-1.0",
+   "files": [
+    "quality/model.onnx",
+    "quality/model.json"
+   ],
+   "bytes": 1273230
+  },
+  "recognition": {
+   "version": "recognition-2.0",
+   "files": [
+    "recognition/trees.onnx",
+    "recognition/stgcn.onnx",
+    "recognition/model.json"
+   ],
+   "bytes": 11459425
+  },
+  "confidence": {
+   "version": "confidence-2.0",
+   "files": [
+    "confidence/model.onnx",
+    "confidence/model.json"
+   ],
+   "bytes": 2089297
+  }
+ },
+ "runtime": "onnxruntime-web (WebAssembly); see each model.json for input types"
+}
