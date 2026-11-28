@@ -1,7 +1,7 @@
 // P7 Session summary (design/screens/patient/07-session-summary): accuracy, reps, best angle against the
 // target, pain, every repetition, what to work on, and the plain-language summary in either language.
-import { ArrowRight, CircleCheck, Gauge, Languages, Lightbulb, ShieldCheck, TrendingDown, TrendingUp, TriangleAlert } from 'lucide-react'
-import { useState } from 'react'
+import { ArrowRight, CircleCheck, Download, Gauge, Languages, Lightbulb, ShieldCheck, Sparkles, Trash2, TrendingDown, TrendingUp, TriangleAlert, Video } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useParams } from 'react-router-dom'
 
@@ -13,6 +13,8 @@ import type { Lang } from '../../i18n/config'
 import { formatDate, formatNumber, formatPercent } from '../../i18n/format'
 import { localeHref } from '../../i18n/href'
 import { useLang } from '../../i18n/useLang'
+import type { SessionVideo } from '../../live/recording'
+import { forgetVideo, getVideo, saveVideo } from '../../live/recording'
 import { usePageTitle } from '../../usePageTitle'
 import { PageBar, QueryView, RepStrip } from './common'
 import { painBand, useAngle } from './helpers'
@@ -57,6 +59,9 @@ function Summary({ report }: { report: SessionReport }) {
   const previous = sessions.data?.data.find((s) => s.exercise_code === report.exercise_code && s.started_at < report.started_at)
   const delta = previous ? Math.round(report.score - previous.score) : null
   const when = formatDate(report.started_at, lang, { weekday: 'short', day: 'numeric', month: 'short' })
+  // the AI model's form score (a trial): only sessions recorded with the model have one
+  const forms = report.reps.map((r) => r.quality).filter((q): q is number => q !== null)
+  const avgForm = forms.length ? forms.reduce((a, b) => a + b, 0) / forms.length : null
 
   return (
     <>
@@ -102,14 +107,23 @@ function Summary({ report }: { report: SessionReport }) {
             {report.pain !== null ? <span className="pt-tile__sub">{t(`patient.pain.band.${painBand(report.pain)}`)}</span> : null}
           </div>
         </div>
+        {avgForm !== null ? (
+          <p className="pt-ai-form" title={t('patient.summary.aiFormHint')}>
+            <Icon icon={Sparkles} size={16} />
+            <span>{t('patient.summary.aiForm', { score: formatNumber(Math.round(avgForm), lang) })}</span>
+          </p>
+        ) : null}
       </section>
+
+      <VideoCard sessionId={report.id} />
 
       <section className="pt-block card" aria-labelledby="reps-title">
         <div className="pt-section-head">
           <h2 id="reps-title">{t('patient.summary.breakdown')}</h2>
           <p>{t('patient.summary.total', { n: formatNumber(report.reps_total, lang) })}</p>
         </div>
-        <RepStrip reps={report.reps.map((r) => ({ n: r.rep, correct: r.is_correct }))} lang={lang} />
+        <RepStrip reps={report.reps.map((r) => ({ n: r.rep, correct: r.is_correct, form: r.quality }))} lang={lang} />
+        {avgForm !== null ? <p className="pt-muted">{t('patient.summary.aiFormRepsNote')}</p> : null}
         <p className="pt-legend">
           <span className="pt-legend__good">{t('patient.summary.legendGood', { n: formatNumber(report.reps_correct, lang) })}</span>
           <span className="pt-legend__bad">{t('patient.summary.legendBad', { n: formatNumber(report.reps_total - report.reps_correct, lang) })}</span>
@@ -158,5 +172,43 @@ function Summary({ report }: { report: SessionReport }) {
         <span>{t('patient.summary.sent', { therapist: today.data?.therapist_name ?? '' })}</span>
       </p>
     </>
+  )
+}
+
+/** The video of the session just done, if this phone recorded one: watch it, save it on the device, or delete it.
+ *  It only exists in this visit's memory; it was never sent anywhere. */
+function VideoCard({ sessionId }: { sessionId: string }) {
+  const { t } = useTranslation()
+  const [video, setVideo] = useState<SessionVideo | null>(() => getVideo(sessionId))
+  const [saved, setSaved] = useState(false)
+  const url = useMemo(() => (video ? URL.createObjectURL(video.blob) : null), [video])
+  useEffect(() => () => {
+    if (url) URL.revokeObjectURL(url)
+  }, [url])
+  if (!video || !url) return null
+  const remove = () => {
+    forgetVideo(sessionId)
+    setVideo(null)
+  }
+  return (
+    <section className="pt-block card pt-video" aria-labelledby="video-title">
+      <h2 id="video-title" className="pt-kicker-title">
+        <Icon icon={Video} size={20} />
+        {t('patient.summary.video.title')}
+      </h2>
+      <p className="pt-muted">{t('patient.summary.video.body')}</p>
+      <video src={url} controls playsInline preload="metadata" />
+      <div className="pt-video__actions">
+        <Button onClick={() => { saveVideo(video); setSaved(true) }}>
+          <Icon icon={Download} size={18} />
+          {t('patient.summary.video.save')}
+        </Button>
+        <Button variant="secondary" onClick={remove}>
+          <Icon icon={Trash2} size={18} />
+          {t('patient.summary.video.delete')}
+        </Button>
+      </div>
+      {saved ? <p className="pt-muted" role="status">{t('patient.summary.video.saved')}</p> : null}
+    </section>
   )
 }

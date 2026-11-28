@@ -14,6 +14,8 @@ const MODEL_URL =
 
 /** Sent with every session, so results can be traced to the model that produced them. */
 export const MODEL_VERSION = 'pose_landmarker_lite/float16/1 · tasks-vision 1.2.2'
+/** The same, short enough to be followed by the AI models' bundle in the 60 characters the API allows. */
+export const POSE_SHORT = 'pose_lite/float16/1 · tv 1.2.2'
 
 export type PoseFrame = { xy: Point[]; vis: number[] } | null
 

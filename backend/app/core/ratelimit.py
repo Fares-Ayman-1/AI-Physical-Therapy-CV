@@ -1,7 +1,6 @@
 """Rate limits. Per client IP (slowapi) for the API, tighter for the auth endpoints; per physiotherapist for adding
 patients; and per account for wrong passwords. Counted in memory: one server for now (TODO-PRODUCTION.md).
-The client IP is request.client.host: behind a proxy, start uvicorn with --proxy-headers and
---forwarded-allow-ips set to the proxy's address, so it is the visitor's address and cannot be spoofed."""
+Behind the host's proxy the client IP comes from the header that proxy sets (settings.client_ip_header)."""
 import threading
 import time
 from collections import deque
@@ -14,7 +13,18 @@ from slowapi.util import get_remote_address
 from app.core.config import settings
 from app.core.security import decode_access_token
 
-limiter = Limiter(key_func=get_remote_address, default_limits=[settings.rate_limit_default])
+
+def client_ip(request: Request) -> str:
+    """The visitor's address: the host proxy's header when one is configured (the proxy replaces any copy the
+    visitor sends), else the connection's own address."""
+    if settings.client_ip_header:
+        value = request.headers.get(settings.client_ip_header, "").split(",")[0].strip()
+        if value:
+            return value
+    return get_remote_address(request)
+
+
+limiter = Limiter(key_func=client_ip, default_limits=[settings.rate_limit_default])
 AUTH_LIMIT = settings.rate_limit_auth
 NEW_PATIENTS_LIMIT = settings.rate_limit_new_patients
 
@@ -27,7 +37,7 @@ def user_key(request: Request) -> str:
             return "user:" + decode_access_token(header[7:])["sub"]
         except jwt.PyJWTError:
             pass
-    return get_remote_address(request)
+    return client_ip(request)
 
 
 class FailedLogins:

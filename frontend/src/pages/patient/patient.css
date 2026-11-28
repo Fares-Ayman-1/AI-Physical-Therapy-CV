@@ -310,6 +310,39 @@ html[data-text-size='extra_large'] :is(.p-main, .pt-page > main) {
   font-weight: var(--weight-bold);
 }
 
+/* with the AI form score under each number */
+.rep-strip--form {
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+}
+
+.rep-strip--form .rep-strip__rep {
+  block-size: auto;
+  padding-block: var(--space-1);
+}
+
+.rep-strip__form {
+  font-size: var(--text-xs, 0.75rem);
+  font-weight: var(--weight-regular, 400);
+  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+
+/* the patient's own session video (kept on the device only) */
+.pt-video video {
+  display: block;
+  inline-size: 100%;
+  max-block-size: 60vh;
+  margin-block: var(--space-3);
+  border-radius: var(--radius-md, 12px);
+  background: #000;
+}
+
+.pt-video__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
 .rep-strip__rep--wrong {
   border: 2px solid var(--color-error);
   background: var(--color-error-bg);
@@ -847,6 +880,16 @@ html[data-text-size='extra_large'] :is(.p-main, .pt-page > main) {
 .pt-delta--down {
   background: var(--color-warn-bg);
   color: var(--color-warn);
+}
+
+/* the AI model's average form score under the tiles (a trial) */
+.pt-ai-form {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-muted, inherit);
+  font-size: var(--text-sm);
 }
 
 .pt-tiles {

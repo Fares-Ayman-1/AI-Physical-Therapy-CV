@@ -11,7 +11,7 @@
         "tags": [
           "system"
         ],
-        "summary": "Is the API up, and can it reach the database?",
+        "summary": "Is the API up, can it reach the database, and which version is live?",
         "operationId": "health_api_v1_health_get",
         "responses": {
           "200": {
@@ -4504,6 +4504,69 @@
             "maxItems": 10,
             "title": "Mistakes",
             "description": "Mistake codes of the exercise, e.g. incomplete_rom."
+          },
+          "ai_exercise": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "squat",
+                  "sit_to_stand",
+                  "shoulder_abduction",
+                  "shoulder_flexion",
+                  "elbow_flexion",
+                  "knee_extension",
+                  "other"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ai Exercise",
+            "description": "Model B: the exercise the rep looks like."
+          },
+          "ai_exercise_p": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "ge": 0,
+                "le": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ai Exercise P",
+            "description": "Model B: its probability."
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "ge": 0,
+                "le": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence",
+            "description": "Model E: how normal the movement looks for the planned exercise."
           }
         },
         "additionalProperties": false,
@@ -4560,6 +4623,54 @@
             "type": "array",
             "title": "Mistakes",
             "description": "Mistake labels in the reader's language."
+          },
+          "quality": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Quality",
+            "description": "The AI model's form score 0-100 (100 = like a correct rep), for sessions recorded with the AI models; null otherwise (older sessions saved the rules' score)."
+          },
+          "ai_exercise": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ai Exercise",
+            "description": "Physiotherapist only: the exercise the rep looks like to model B (null for the patient and for sessions without it)."
+          },
+          "ai_exercise_p": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ai Exercise P",
+            "description": "Physiotherapist only: model B's probability of it."
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence",
+            "description": "Physiotherapist only: model E's movement confidence 0-1."
           }
         },
         "type": "object",
@@ -4572,7 +4683,8 @@
           "rom",
           "duration_ms",
           "is_correct",
-          "mistakes"
+          "mistakes",
+          "quality"
         ],
         "title": "RepOut"
       },

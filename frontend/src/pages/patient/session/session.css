@@ -144,6 +144,15 @@
   font-size: var(--text-xl);
 }
 
+/* The AI model's form score of the last rep (a trial) */
+.ls-counter__form {
+  margin-block-start: var(--space-1);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
 /* One message at a time */
 .ls-feedback {
   position: absolute;

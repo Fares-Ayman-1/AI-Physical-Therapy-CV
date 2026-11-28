@@ -56,3 +56,20 @@ def test_files_and_api_paths(site):
     assert site.get("/favicon.svg").text == "<svg/>"
     r = site.get("/api/v1/nothing-here")
     assert r.status_code == 404 and r.json()["error"]["code"] == "not_found"
+
+
+def test_the_ai_runtime_is_sent_compressed_and_kept(site, tmp_path):
+    import gzip
+    folder = tmp_path / "ort" / "1.22.0"
+    folder.mkdir(parents=True)
+    body = b"\0asm" + b"x" * 5000
+    (folder / "ort.wasm").write_bytes(body)
+    (folder / "ort.wasm.gz").write_bytes(gzip.compress(body))
+    packed = site.get("/ort/1.22.0/ort.wasm", headers={"Accept-Encoding": "gzip, br"})
+    assert packed.status_code == 200 and packed.headers["content-encoding"] == "gzip"
+    assert packed.headers["content-type"] == "application/wasm" and packed.content == body   # the client unpacks it
+    assert "immutable" in packed.headers["cache-control"] and packed.headers["vary"] == "Accept-Encoding"
+    (folder / "ort.mjs").write_text("export {}", encoding="utf-8")
+    assert site.get("/ort/1.22.0/ort.mjs").headers["content-type"].startswith("text/javascript")  # a module script
+    plain = site.get("/ort/1.22.0/ort.wasm", headers={"Accept-Encoding": "identity"})
+    assert "content-encoding" not in plain.headers and plain.content == body

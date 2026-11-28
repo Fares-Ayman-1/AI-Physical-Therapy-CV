@@ -25,9 +25,12 @@ import type { RepResult } from '../../../live/engine/session'
 import { isCorrect } from '../../../live/engine/session'
 import { ExerciseTracker } from '../../../live/engine/tracker'
 import { drawOverlay, overlayColors } from '../../../live/overlay'
+import { getConfidenceModel, getRecognitionModel, type Recognised } from '../../../live/model/advanced'
+import { BUNDLE, getQualityModel } from '../../../live/model/quality'
 import { send } from '../../../live/pending'
+import { canRecord, keepVideo, VideoRecorder } from '../../../live/recording'
 import type { PoseFrame } from '../../../live/pose'
-import { detect, getPoseModel, MODEL_VERSION } from '../../../live/pose'
+import { detect, getPoseModel, MODEL_VERSION, POSE_SHORT } from '../../../live/pose'
 import { canSpeak, speak, stopSpeaking } from '../../../live/voice'
 import { PageBar, QueryView, RepStrip } from '../common'
 import { useAngle } from '../helpers'
@@ -119,6 +122,17 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
   const engine = useRef<{ tracker: ExerciseTracker; feedback: Feedback } | null>(null)
   const timing = useRef({ startedAt: '', frames: 0, liveSeconds: 0, lastFrame: 0 })
   const payload = useRef<SessionIn | null>(null)
+  // Model A's quality per rep (rep number -> 0-100), worked out in the background while the patient goes on
+  const modelQuality = useRef(new Map<number, number>())
+  const qualityJobs = useRef<Promise<void>[]>([])
+  // models B and E per rep, saved for the physiotherapist only (the patient sees neither; phase 11 decision)
+  const modelExercise = useRef(new Map<number, Recognised>())
+  const modelConfidence = useRef(new Map<number, number>())
+  const [lastForm, setLastForm] = useState<{ rep: number; quality: number } | null>(null)
+  // the patient's own video: recorded on this device while exercising, offered for saving on the summary page
+  const camera = useRef<MediaStream | null>(null)
+  const recorder = useRef(new VideoRecorder())
+  const recorded = useRef<{ blob: Blob; ext: string } | null>(null)
   const voiceRef = useRef(voice)
 
   useEffect(() => {
@@ -163,6 +177,7 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
     const schedule = (fn: () => void) => (simulate ? window.setTimeout(fn, 16) : requestAnimationFrame(fn))
     const unschedule = (id: number) => (simulate ? window.clearTimeout(id) : cancelAnimationFrame(id))
     let wakeLock: { release: () => Promise<void> } | null = null
+    const videoRecorder = recorder.current
     newEngine()
 
     /** The next pose: from the camera through the model, or (development only) from the simulated person.
@@ -216,6 +231,25 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
       if (res.rep) {
         const rep = res.rep
         setReps((old) => [...old, rep])
+        const features = res.features
+        if (features) {
+          qualityJobs.current.push(getQualityModel()
+            .then((m) => m.quality(features, detail.code, detail.camera_view))
+            .then((q) => {
+              if (q === null) return
+              modelQuality.current.set(rep.number, q)
+              setLastForm((old) => (old && old.rep > rep.number ? old : { rep: rep.number, quality: q }))
+            })
+            .catch(() => undefined)) // no model result: the rep is saved without it
+          qualityJobs.current.push(getRecognitionModel()
+            .then((m) => m.recognise(features))
+            .then((x) => { if (x) modelExercise.current.set(rep.number, x) })
+            .catch(() => undefined))
+          qualityJobs.current.push(Promise.all([getQualityModel(), getConfidenceModel()])
+            .then(([qm, cm]) => cm.confidence(features, qm, detail.code, detail.camera_view))
+            .then((c) => { if (c !== null) modelConfidence.current.set(rep.number, c) })
+            .catch(() => undefined))
+        }
       }
     }
 
@@ -223,6 +257,7 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
       if (import.meta.env.DEV && new URLSearchParams(window.location.search).has('simulate')) {
         const sim = await import('../../../live/simulate')
         simulate = (seconds) => sim.simulatedPose(exercise, seconds)
+        camera.current = canvas.current?.captureStream?.(30) ?? null // no camera: record the drawn person
         simStart = performance.now()
         setMirrored(false)
         setPhase('setup')
@@ -232,6 +267,7 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
       try {
         stream = await startCamera(video.current!)
         if (stopped) return stopCamera(stream)
+        camera.current = stream
         setMirrored(isMirrored(stream))
       } catch (e) {
         const p = e instanceof CameraError ? e.problem : 'failed'
@@ -253,11 +289,16 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
       setProblem(null)
       setPhase('setup')
       frame = schedule(loop)
+      void getQualityModel().catch(() => undefined) // downloaded while the patient gets into position
+      void getRecognitionModel().catch(() => undefined)
+      void getConfidenceModel().catch(() => undefined)
     })()
 
     return () => {
       stopped = true
       unschedule(frame)
+      videoRecorder.discard() // still recording here = the session was left without saving
+      camera.current = null
       stopCamera(stream)
       stopSpeaking()
       void wakeLock?.release().catch(() => undefined)
@@ -276,6 +317,12 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
       angleHint.current.textContent = left > 2 ? t('patient.live.toGo', { angle: angle(left) }) : t('patient.live.reached')
     }
   }
+
+  // Record only while the patient exercises: not during the camera check, a pause or the rest between sets.
+  useEffect(() => {
+    if (phase === 'live') recorder.current.record(camera.current)
+    else if (phase === 'paused' || phase === 'rest') recorder.current.pause()
+  }, [phase])
 
   const setReps_ = reps.filter((r) => r.setNo === setNo)
 
@@ -324,6 +371,9 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
     }
     setPhase('saving')
     stopSpeaking()
+    await Promise.race([Promise.allSettled(qualityJobs.current), new Promise((r) => window.setTimeout(r, 3000))])
+    const ai = modelQuality.current
+    recorded.current ??= await recorder.current.stop()
     const tm = timing.current
     payload.current ??= {
       client_id: crypto.randomUUID(),
@@ -334,7 +384,7 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
       score: e.tracker.session.score(),
       avg_fps: tm.liveSeconds > 1 ? Math.min(240, Math.round((tm.frames / tm.liveSeconds) * 10) / 10) : null,
       rules_version: detail.rules_version,
-      model_version: MODEL_VERSION,
+      model_version: ai.size ? `${POSE_SHORT} · ${BUNDLE}` : MODEL_VERSION,
       reps: done.map((r) => ({
         set_no: r.setNo,
         rep_no: r.repNo,
@@ -342,8 +392,10 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
         peak_angle: clampAngle(r.peakAngle),
         duration_ms: Math.max(1, Math.min(120_000, Math.round(r.durationS * 1000))),
         is_correct: isCorrect(r),
-        quality: r.score,
+        // with the AI model: its quality (null for a rep it could not judge); without it: the rules' rep score
+        quality: ai.size ? (ai.get(r.number) ?? null) : r.score,
         mistakes: r.errors,
+        ...(ai.size ? aiAnswers(modelExercise.current.get(r.number), modelConfidence.current.get(r.number)) : {}),
       })),
     }
     await save()
@@ -354,6 +406,9 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
     setSaveError(false)
     try {
       const report = await send(payload.current)
+      if (recorded.current) {
+        keepVideo(report.id, { ...recorded.current, exercise: detail.name, startedAt: payload.current.started_at })
+      }
       navigate(localeHref(`/patient/session/${report.id}/pain`, lang), { replace: true })
     } catch {
       setSaveError(true)
@@ -430,6 +485,7 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
             <Icon icon={Lock} size={14} />
             {t('privacy.short')}
           </p>
+          {canRecord() ? <p className="ls-privacy">{t('patient.setup.recordNote')}</p> : null}
         </section>
       ) : null}
 
@@ -441,6 +497,11 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
               <strong>{formatNumber(count, lang)}</strong>
               <span>/ {formatNumber(row.reps, lang)}</span>
             </span>
+            {lastForm ? (
+              <span className="ls-counter__form" title={t('patient.live.aiFormHint')}>
+                {t('patient.live.aiForm', { score: formatNumber(Math.round(lastForm.quality), lang) })}
+              </span>
+            ) : null}
           </div>
           <p className={`ls-feedback ls-feedback--${message?.kind ?? 'none'}`} role="status" aria-live="assertive">
             {message?.text ?? ''}
@@ -562,6 +623,15 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
 }
 
 const clampAngle = (a: number) => Math.round(Math.max(0, Math.min(180, a)) * 10) / 10
+
+/** Models B and E for one rep, as the API takes them (3 decimals; null = not judged). */
+function aiAnswers(ex: Recognised | undefined, confidence: number | undefined) {
+  return {
+    ai_exercise: ex?.exercise ?? null,
+    ai_exercise_p: ex ? Math.round(ex.p * 1000) / 1000 : null,
+    confidence: confidence ?? null,
+  }
+}
 
 function ProblemView({ problem, back, onRetry }: { problem: Problem; back: string; onRetry: () => void }) {
   const { t } = useTranslation()

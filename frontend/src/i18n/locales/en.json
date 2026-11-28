@@ -371,7 +371,8 @@
       "seen": "Seen",
       "notSeen": "Not seen",
       "count": "{{seen}} of {{all}} joints seen",
-      "start": "Start session"
+      "start": "Start session",
+      "recordNote": "The session is recorded on this phone only. At the end you can save the video or let it be deleted."
     },
     "live": {
       "starting": "Starting the camera and the coach…",
@@ -398,7 +399,9 @@
       "exitBody_one": "You did {{count}} repetition. It will be saved.",
       "exitBody_other": "You did {{count}} repetitions. They will be saved.",
       "exitSave": "End and save",
-      "exitStay": "Keep going"
+      "exitStay": "Keep going",
+      "aiForm": "AI form {{score}}/100",
+      "aiFormHint": "A trial score from the AI model: 100 = looks like a correct rep."
     },
     "rest": {
       "setDone": "Set {{set}} of {{sets}} done",
@@ -484,7 +487,18 @@
       "written": "Written automatically from your numbers",
       "readIn_ar": "Read in Arabic (اقرأ بالعربية)",
       "readIn_en": "Read in English",
-      "sent": "Sent to {{therapist}}. Only numbers were shared; your video never left your device."
+      "sent": "Sent to {{therapist}}. Only numbers were shared; your video never left your device.",
+      "aiForm": "AI form score (trial): {{score}}/100 on average",
+      "aiFormHint": "A trial score from the AI model: 100 = looks like a correct rep. Your physiotherapist sees it too.",
+      "aiFormRep": "AI form score",
+      "aiFormRepsNote": "The small number under each rep is its AI form score (trial).",
+      "video": {
+        "title": "Your session video",
+        "body": "This video is only on this phone; it was never sent anywhere. Save it to watch your form later. It is deleted when you leave the app.",
+        "save": "Save to this phone",
+        "delete": "Delete video",
+        "saved": "Saved to your downloads."
+      }
     },
     "progress": {
       "introRecent": "Your numbers over the last 4 weeks",
@@ -694,6 +708,21 @@
       "rep": "Rep",
       "set": "Set",
       "peak": "Peak angle",
+      "aiForm": "Form (AI)",
+      "aiFormHint": "The AI model's form score: 100 = looks like a correct rep. A trial: it does not decide whether a rep counts.",
+      "aiExercise": "Exercise (AI)",
+      "aiExerciseHint": "The exercise this rep looks like to the AI model, with its probability. A trial: on phone videos it recognised about two thirds of shoulder abductions; the patient does not see it.",
+      "aiMovement": "Movement (AI)",
+      "aiMovementHint": "How normal the movement looks for the planned exercise, 0-100 (low = unusual). A trial; the patient does not see it and it raises no alert.",
+      "aiClasses": {
+        "squat": "Squat",
+        "sit_to_stand": "Sit-to-stand",
+        "shoulder_abduction": "Shoulder abduction",
+        "shoulder_flexion": "Forward arm raise",
+        "elbow_flexion": "Elbow flexion",
+        "knee_extension": "Knee extension",
+        "other": "Another exercise"
+      },
       "mistakes": "Mistakes",
       "mistakeSummary": "Mistakes in this session",
       "noMistakes": "No mistakes in this session.",

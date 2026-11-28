@@ -1,0 +1,8 @@
+{
+  "name": "ai-physical-therapy-railway",
+  "private": true,
+  "description": "Railway's SDK for .railway/railway.ts (railway config plan / apply).",
+  "devDependencies": {
+    "railway": "3.16.0"
+  }
+}

@@ -109,8 +109,14 @@ export type RepIn = {
   peak_angle: number
   duration_ms: number
   is_correct: boolean
-  quality: number
+  /** 0-100; null when not known */
+  quality: number | null
   mistakes: string[]
+  /** model B (the physiotherapist sees it): the exercise the rep looks like and its probability 0-1 */
+  ai_exercise?: string | null
+  ai_exercise_p?: number | null
+  /** model E (the physiotherapist sees it): how normal the movement looks for the planned exercise, 0-1 */
+  confidence?: number | null
 }
 
 export type SessionIn = {
@@ -144,7 +150,12 @@ export type SessionReport = {
   target_angle: number | null
   score: number
   pain: number | null
-  reps: { rep: number; set_no: number; rep_no: number; peak_angle: number; is_correct: boolean; mistakes: string[] }[]
+  reps: {
+    rep: number; set_no: number; rep_no: number; peak_angle: number; is_correct: boolean; mistakes: string[]
+    quality: number | null
+    /** models B and E: filled for the physiotherapist only (null for the patient and older sessions) */
+    ai_exercise: string | null; ai_exercise_p: number | null; confidence: number | null
+  }[]
   mistakes: { code: string; label: string; dimension: string; count: number }[]
   summary: { lang: Lang; body: string; generated_by: string } | null
 }

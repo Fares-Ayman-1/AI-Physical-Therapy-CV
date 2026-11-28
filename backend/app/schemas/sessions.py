@@ -4,7 +4,10 @@ from typing import Literal
 
 from pydantic import Field, model_validator
 
-from app.schemas.common import Angle, In, Lang, Num, Out, Score
+from app.schemas.common import Angle, In, Lang, Num, Out, Ratio, Score
+
+AIExercise = Literal["squat", "sit_to_stand", "shoulder_abduction", "shoulder_flexion", "elbow_flexion",
+                     "knee_extension", "other"]                 # model B's classes (app/models/results.py)
 
 
 class RepIn(In):
@@ -17,11 +20,17 @@ class RepIn(In):
     quality: Score | None = Field(None, ge=0, le=100)
     mistakes: list[str] = Field(default_factory=list, max_length=10,
                                 description="Mistake codes of the exercise, e.g. incomplete_rom.")
+    ai_exercise: AIExercise | None = Field(None, description="Model B: the exercise the rep looks like.")
+    ai_exercise_p: Ratio | None = Field(None, ge=0, le=1, description="Model B: its probability.")
+    confidence: Ratio | None = Field(None, ge=0, le=1,
+                                     description="Model E: how normal the movement looks for the planned exercise.")
 
     @model_validator(mode="after")
     def correct_means_no_mistakes(self):
         if self.is_correct == bool(self.mistakes):
             raise ValueError("a rep is correct exactly when it has no mistakes")
+        if (self.ai_exercise is None) != (self.ai_exercise_p is None):
+            raise ValueError("ai_exercise and ai_exercise_p come together")
         return self
 
 
@@ -71,6 +80,12 @@ class RepOut(Out):
     duration_ms: int
     is_correct: bool
     mistakes: list[str] = Field(description="Mistake labels in the reader's language.")
+    quality: Num | None = Field(description="The AI model's form score 0-100 (100 = like a correct rep), for sessions "
+                                "recorded with the AI models; null otherwise (older sessions saved the rules' score).")
+    ai_exercise: str | None = Field(None, description="Physiotherapist only: the exercise the rep looks like to model "
+                                    "B (null for the patient and for sessions without it).")
+    ai_exercise_p: Num | None = Field(None, description="Physiotherapist only: model B's probability of it.")
+    confidence: Num | None = Field(None, description="Physiotherapist only: model E's movement confidence 0-1.")
 
 
 class MistakeCount(Out):

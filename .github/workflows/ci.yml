@@ -62,3 +62,14 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+
+  image:
+    # The image Railway builds (Dockerfile): it must build here first.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build --tag ai-physical-therapy:ci .
+      - name: No .env or tests inside the image
+        run: |
+          docker run --rm --entrypoint sh ai-physical-therapy:ci -c \
+            'test ! -e /app/backend/.env && test ! -e /app/backend/tests && test "$(id -un)" = app'
