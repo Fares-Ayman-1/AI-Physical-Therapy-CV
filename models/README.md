@@ -18,7 +18,7 @@ can be rebuilt.
 | 8 | **Model C1**: KERAAL error types (research), leave-one-person-out; also the 4-class version (correct + 3 codes). C2 needs the team's own mistake videos | `python -m models.mistakes.keraal` | approved 2026-11-28 |
 | 9 | **Model E (advanced) and F**: sequence autoencoder and model A's learned space for the confidence; movement phases (F1) and mistake timing on KERAAL (F2, research) | `python -m models.confidence.advanced`, `python -m models.phases.phases`, `python -m models.phases.timing` | approved 2026-11-28 |
 | 10 | **Final results**: the one test on the test people, external test on MobiPhysio, leave-one-dataset-out check, model cards | `python -m models.final.test` (`--report-only` rebuilds the report from the saved predictions) | approved 2026-11-28 |
-| 11 | **Into the app**: model files, `onnxruntime-web`, the API changes (on the web-app branch) | | |
+| 11 | **Into the app**: export of B-5a and E-4b (bundle models-2026-11-28), checked against Python and in onnxruntime-web; on the web-app branch they run once per finished rep for the physiotherapist's report only (no patient warning, the alert stays off), with the TypeScript inputs checked against Python | `python -m models.export.advanced --web <node_modules>`, `python -m models.export.parity_inputs <parity.json> <out.json>` | approved 2026-11-28 |
 
 The plan behind every phase (data, settings, targets) is the model guide in `docs/models/`.
 
@@ -65,6 +65,9 @@ The plan behind every phase (data, settings, targets) is the model guide in `doc
 | `final/load.py` | phase 10: the final models as saved, and their predictions (test sequences made without the training caches) | yes |
 | `final/test.py` | phase 10: the one test on the test people, MobiPhysio, leave-one-dataset-out, the report | yes |
 | `final/cards.py` | phase 10: writes the model cards | yes |
+| `export/advanced.py` | phase 11: B-5a and E-4b as ONNX (torch wrappers holding the whole chosen computation), the checks, bundle models-2026-11-28 | yes |
+| `export/web_check_multi.mjs` | phase 11: runs the multi-input files with onnxruntime-web (Node) | yes |
+| `export/parity_inputs.py` | phase 11: the app's test data for models B's and E's inputs | yes |
 | `cards/` | one model card per final model (A, B, C1, D, E) | yes |
 | `export/` | phase 5, part 2: exact LightGBM -> ONNX copy (`trees.py`), the graphs of A, B and E (`graphs.py`), the bundle with its checks (`bundle.py`), the onnxruntime-web check (`web_check.mjs`) | yes |
 | `tests/` | tests of the shared code and every phase | yes |
