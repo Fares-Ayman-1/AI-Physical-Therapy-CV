@@ -1,6 +1,6 @@
 # Model card: model D, clinical score (KIMORE TS)
 
-**Purpose.** A clinical score (0-100, KIMORE's TS) for a whole set of one exercise. Research; not in the app.
+**Purpose.** A clinical score (KIMORE's TS, 10-50) for a set of one exercise. In the app since 3 Dec 2026 for the mini squat and the shoulder raises, shown to the physiotherapist only as a trial.
 
 **model_version:** `clinical-d1-1.0` (phase 7, D-2a LightGBM).
 
@@ -12,7 +12,7 @@
 
 </details>
 
-**Output.** TS (0-100).
+**Output.** TS on KIMORE's scale: 10 to 50 (PO + CF, 0-25 each), not 0-100.
 
 **Training data.** 248 scored KIMORE training sets (63 people, 4 exercises).
 
