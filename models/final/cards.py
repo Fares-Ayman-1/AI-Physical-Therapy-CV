@@ -99,7 +99,7 @@ def write_all(pred: dict, res: dict) -> None:
     top = tc.subject.value_counts()
     card("model_c1_keraal_errors", "model C1, KERAAL error types (research)", [
         "**Purpose.** Research only: which of KERAAL's three error codes an incorrect rep has. Not used by the app "
-        "(KERAAL's codes are not the app's mistake codes; model C2 needs the team's recordings).", "",
+        "(KERAAL's codes are not the app's mistake codes; model C2, on the team's recordings, was cancelled).", "",
         "**model_version:** `mistakes-c1-1.0` (phase 8, C1-1 logistic regression, C = "
         f"{c['params']['C']}, one model per exercise).", "",
         *inputs_block(c["cols"], "the rep's 184 summaries, the number of frames and the duration"),

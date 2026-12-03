@@ -1,6 +1,6 @@
 # Model card: model C1, KERAAL error types (research)
 
-**Purpose.** Research only: which of KERAAL's three error codes an incorrect rep has. Not used by the app (KERAAL's codes are not the app's mistake codes; model C2 needs the team's recordings).
+**Purpose.** Research only: which of KERAAL's three error codes an incorrect rep has. Not used by the app (KERAAL's codes are not the app's mistake codes; model C2, on the team's recordings, was cancelled).
 
 **model_version:** `mistakes-c1-1.0` (phase 8, C1-1 logistic regression, C = 0.01, one model per exercise).
 
