@@ -1,0 +1,109 @@
+{
+ "model_version": "clinical-1.0",
+ "made": "2026-12-03",
+ "step": "D-2a LightGBM",
+ "inputs": {
+  "dtype": "float64",
+  "shape": [
+   "N",
+   57
+  ],
+  "names": [
+   "shoulder_left__range__mean",
+   "shoulder_left__speed_p95__mean",
+   "shoulder_left__std__mean",
+   "shoulder_right__range__mean",
+   "shoulder_right__speed_p95__mean",
+   "shoulder_right__std__mean",
+   "elbow_left__range__mean",
+   "elbow_left__speed_p95__mean",
+   "elbow_left__std__mean",
+   "elbow_right__range__mean",
+   "elbow_right__speed_p95__mean",
+   "elbow_right__std__mean",
+   "hip_left__range__mean",
+   "hip_left__speed_p95__mean",
+   "hip_left__std__mean",
+   "hip_right__range__mean",
+   "hip_right__speed_p95__mean",
+   "hip_right__std__mean",
+   "knee_left__range__mean",
+   "knee_left__speed_p95__mean",
+   "knee_left__std__mean",
+   "knee_right__range__mean",
+   "knee_right__speed_p95__mean",
+   "knee_right__std__mean",
+   "trunk_tilt_mid__range__mean",
+   "trunk_tilt_mid__speed_p95__mean",
+   "trunk_tilt_mid__std__mean",
+   "trunk_lean__range__mean",
+   "trunk_lean__speed_p95__mean",
+   "trunk_lean__std__mean",
+   "shoulder_line_tilt__range__mean",
+   "shoulder_line_tilt__speed_p95__mean",
+   "shoulder_line_tilt__std__mean",
+   "shoulder_width__range__mean",
+   "shoulder_width__speed_p95__mean",
+   "shoulder_width__std__mean",
+   "shoulder_left__range__std",
+   "shoulder_right__range__std",
+   "elbow_left__range__std",
+   "elbow_right__range__std",
+   "hip_left__range__std",
+   "hip_right__range__std",
+   "knee_left__range__std",
+   "knee_right__range__std",
+   "trunk_tilt_mid__range__std",
+   "trunk_lean__range__std",
+   "shoulder_line_tilt__range__std",
+   "shoulder_width__range__std",
+   "n_reps",
+   "duration_mean",
+   "duration_cv",
+   "moving_range_mean",
+   "moving_range_cv",
+   "exercise_lifting_of_the_arms",
+   "exercise_lateral_tilt_of_the_trunk",
+   "exercise_trunk_rotation",
+   "exercise_squatting"
+  ],
+  "how": "set numbers of one set of reps, then the one-hot of KIMORE's exercise"
+ },
+ "outputs": {
+  "ts": "KIMORE's clinical score, 10 to 50 (not 0-100); higher = better"
+ },
+ "kimore_exercises": [
+  "lifting_of_the_arms",
+  "lateral_tilt_of_the_trunk",
+  "trunk_rotation",
+  "squatting"
+ ],
+ "app_to_kimore": {
+  "squat": "squatting",
+  "shoulder_abduction": "lifting_of_the_arms",
+  "forward_arm_raise": "lifting_of_the_arms"
+ },
+ "set": {
+  "size": 5,
+  "rule": "the session's reps in order, in groups of 5 (a last group of 3 or 4 reps counts; fewer is dropped); the session score is the mean of its sets"
+ },
+ "moving_signals": {
+  "lifting_of_the_arms": [
+   "shoulder_left",
+   "shoulder_right"
+  ],
+  "lateral_tilt_of_the_trunk": [
+   "trunk_lean"
+  ],
+  "trunk_rotation": [
+   "shoulder_width"
+  ],
+  "squatting": [
+   "knee_left",
+   "knee_right"
+  ]
+ },
+ "app_use": "once per finished session, shown to the physiotherapist only, as a trial",
+ "final_test": "phase 10: MAE 6.37 vs 8.19 for the mean (all 53 test sets); squatting 8.81 vs 8.18 (worse than the mean), lifting of the arms 4.56 vs 6.07; MobiPhysio rank rho -0.35",
+ "licence": "trained on KIMORE (the authors' terms)"
+}

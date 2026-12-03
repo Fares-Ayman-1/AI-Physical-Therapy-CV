@@ -115,6 +115,13 @@ function ReportView({ report }: { report: Report }) {
           sub={report.pain !== null ? t(`patient.pain.band.${painBand(report.pain)}`) : t('therapist.report.noPain')}
           tone={report.pain !== null && report.pain >= 7 ? 'error' : undefined}
         />
+        {report.clinical_score !== null && (
+          <Metric
+            label={t('therapist.report.clinical')}
+            value={t('therapist.report.clinicalValue', { score: formatNumber(report.clinical_score, lang, { maximumFractionDigits: 1 }) })}
+            sub={t('therapist.report.clinicalSub')}
+          />
+        )}
       </section>
 
       {reps.length ? (

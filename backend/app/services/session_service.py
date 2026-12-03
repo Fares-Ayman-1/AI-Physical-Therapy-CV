@@ -91,7 +91,8 @@ def create_session(db: Session, patient: User, data) -> tuple[dict, bool]:
                               started_at=data.started_at, ended_at=data.ended_at, status=data.status,
                               reps_total=len(data.reps), reps_correct=sum(r.is_correct for r in data.reps),
                               best_angle=best, score=data.score, avg_fps=data.avg_fps,
-                              rules_version=data.rules_version, model_version=data.model_version)
+                              rules_version=data.rules_version, model_version=data.model_version,
+                              clinical_score=data.clinical_score)
     for r in data.reps:
         rep = RepResult(set_no=r.set_no, rep_no=r.rep_no, start_angle=r.start_angle, peak_angle=r.peak_angle,
                         duration_ms=r.duration_ms, is_correct=r.is_correct, quality=r.quality,
@@ -207,7 +208,9 @@ def report(db: Session, viewer: User, session_id: uuid.UUID, lang: str) -> dict:
             "started_at": s.started_at, "ended_at": s.ended_at,
             "minutes": round((s.ended_at - s.started_at).total_seconds() / 60), "status": s.status,
             "reps_total": s.reps_total, "reps_correct": s.reps_correct, "best_angle": s.best_angle,
-            "target_angle": pe.target_angle, "score": s.score, "pain": pain.pain if pain else None, "reps": reps,
+            "target_angle": pe.target_angle, "score": s.score,
+            "clinical_score": s.clinical_score if for_therapist else None,
+            "pain": pain.pain if pain else None, "reps": reps,
             "mistakes": mistakes,
             "summary": {"lang": summary.lang, "body": summary.body, "generated_by": summary.generated_by}
             if summary else None}

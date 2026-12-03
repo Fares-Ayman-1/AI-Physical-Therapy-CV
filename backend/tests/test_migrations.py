@@ -37,7 +37,7 @@ def test_chain_runs_down_to_empty_and_back_up():
     command.upgrade(cfg, "head")
     assert _tables() == TABLES
     with engine.connect() as conn:
-        assert conn.scalar(text("select version_num from alembic_version")) == "0007"
+        assert conn.scalar(text("select version_num from alembic_version")) == "0008"
     from app.core.database import SessionLocal
     with SessionLocal() as db:  # put the reference data back for the other tests
         seed_reference(db)

@@ -26,6 +26,14 @@
     "confidence/model.json"
    ],
    "bytes": 2089297
+  },
+  "clinical": {
+   "version": "clinical-1.0",
+   "files": [
+    "clinical/model.onnx",
+    "clinical/model.json"
+   ],
+   "bytes": 373796
   }
  },
  "runtime": "onnxruntime-web (WebAssembly); see each model.json for input types"
