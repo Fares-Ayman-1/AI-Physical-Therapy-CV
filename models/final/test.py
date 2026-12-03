@@ -524,7 +524,7 @@ def report(pred: dict, res: dict, seconds: float) -> list[str]:
           "mainly one person.", "", md_table(c["table"]), "",
           md_table(c["codes"]), "", md_table(c["people"]), "",
           "Confusion (rows = true code):", "", md_table(c["confusion"].reset_index()), "",
-          "## Model D, KIMORE clinical score (TS, 0-100)", "",
+          "## Model D, KIMORE clinical score (TS, 10-50)", "",
           "Phase 7's LightGBM on the set features; D-0b = the training mean of the exercise.", "",
           md_table(d["table"]), "", md_table(d["groups"]), "",
           f"5-fold (training people): MAE {d['cv']['mae']:.2f}, Spearman rho {d['cv']['spearman']:.2f}. Inside the "

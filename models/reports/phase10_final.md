@@ -1,6 +1,6 @@
 # Phase 10 (FINAL RESULTS) report
 
-Made by `python -m models.final.test`; the test people were predicted once on 2026-11-28 01:30 (in 28 s); this report took 1 minutes.
+Made by `python -m models.final.test`; the test people were predicted once on 2026-11-28 01:30 (in 28 s); this report took 3 minutes.
 
 **The test people were never used for a choice.** Every model below is the one its phase saved (`models/final/load.py`); nothing was trained or changed for this test, and no choice is made from these numbers. Measured: one camera view per sample (the app's view), ExeCheck originals only. Intervals: 95 %, 1000 bootstraps of the test people; a group with one person has none. The 5-fold numbers (training people) are given for comparison.
 
@@ -146,7 +146,7 @@ Confusion (rows = true code):
 | Error2 |        8 |       25 |       19 |
 | Error3 |        3 |        5 |       33 |
 
-## Model D, KIMORE clinical score (TS, 0-100)
+## Model D, KIMORE clinical score (TS, 10-50)
 
 Phase 7's LightGBM on the set features; D-0b = the training mean of the exercise.
 

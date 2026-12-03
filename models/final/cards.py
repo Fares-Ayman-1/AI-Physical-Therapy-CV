@@ -119,12 +119,12 @@ def write_all(pred: dict, res: dict) -> None:
     t_all, _ = S.set_table()
     trs = t_all[t_all.split == "train"]
     card("model_d_clinical", "model D, clinical score (KIMORE TS)", [
-        "**Purpose.** A clinical score (0-100, KIMORE's TS) for a whole set of one exercise. Research; not in the "
-        "app.", "",
+        "**Purpose.** A clinical score (KIMORE's TS, 10-50) for a set of one exercise. In the app since 3 Dec 2026 for "
+        "the mini squat and the shoulder raises, shown to the physiotherapist only as a trial.", "",
         "**model_version:** `clinical-d1-1.0` (phase 7, D-2a LightGBM).", "",
         *inputs_block(d["cols"], "set aggregates of the reps' summaries (mean, spread), the number of reps, the "
                       "duration, the moving joint's range, and the KIMORE exercise"),
-        "**Output.** TS (0-100).", "",
+        "**Output.** TS on KIMORE's scale: 10 to 50 (PO + CF, 0-25 each), not 0-100.", "",
         f"**Training data.** {len(trs)} scored KIMORE training sets ({trs.subject.nunique()} people, "
         f"{trs.exercise.nunique()} exercises).", "",
         f"**Testing.** 5 person-grouped folds; the {Dd['table'].iloc[0]['sets']} test sets "
