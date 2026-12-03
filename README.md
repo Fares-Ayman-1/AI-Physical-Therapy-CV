@@ -30,18 +30,19 @@ It is an **assistant, not a replacement**: the physiotherapist makes every clini
 
 ---
 
-## Where we are (October 2026)
+## Where we are (December 2026)
 
 | Part                                                                                               | Status                                              |
 | -------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
 | Project proposal + technical guide (English 42 pages, Arabic 48 pages)                             | ✅ done                                             |
 | Data: 9 datasets chosen and licences checked; the core ones downloaded (about 35 GB, not in git)   | ✅ done                                             |
-| Prototype: live coach for 3 exercises (skeleton, angle, rep counter, mistake rules, voice, report) | ✅ works; **not yet tested on a real person** |
 | Data pipeline: raw datasets → one clean, labelled training set, split by person                   | ✅ all 7 phases done                                |
-| Machine-learning models                                                                            | ⏭️ next                                           |
-| Web app, server, patient and therapist dashboards                                                  | 🗓️ planned                                        |
+| Machine-learning models (`models/`): 11 phases and one final test on held-back people              | ✅ done; models A, B, D and E run in the app        |
+| Web app: live coach for 6 exercises, patient and therapist portals, Arabic and English, on Railway | ✅ live since 12 November; **not yet tested on a real person** |
+| Session summaries written by a language model (Claude), checked, with the template as fallback     | ✅ built; on when `ANTHROPIC_API_KEY` is set        |
 
-The accuracy numbers in the proposal are **targets**, not results. No model has been trained yet.
+The final numbers are in `models/reports/phase10_final.md`: some targets are met, some are not, and each
+model's limits are in its model card (`models/cards/`). The phone tests with our own videos were cancelled.
 
 ---
 
@@ -276,32 +277,28 @@ Our 20-step plan ([pipline.jpeg](pipline.jpeg)) and where each step stands:
 | 4  | Pose estimation                              | ✅ MediaPipe, in the prototype and for the video datasets |
 | 5  | Pose cleaning                                | ✅ phase 3                                                |
 | 6  | Skeleton normalisation                       | ✅ phase 3                                                |
-| 7  | Exercise recognition                         | ⬜ not started (the user picks the exercise)              |
-| 8  | Rep segmentation                             | ✅ live counter in the prototype, cutter in phase 4       |
-| 9  | Phase detection                              | ⬜ not started                                            |
-| 10 | Feature extraction                           | ✅ phase 6                                                |
-| 11 | Form assessment (right / wrong)              | ⏭️ next: model training; rules in the prototype today   |
-| 12 | Mistake classification                       | ⏭️ next: model training; rules in the prototype today   |
-| 13 | When the mistake happens                     | ⬜ not started (KERAAL's error times are kept for it)     |
-| 14 | Severity                                     | ⬜ not started                                            |
-| 15 | Form score                                   | 🟡 rule-based score in the prototype                      |
-| 16 | Feedback knowledge base                      | 🟡 the prototype's exercise JSON files (English + Arabic) |
-| 17 | Feedback in natural language (LLM summaries) | ⬜ not started                                            |
-| 18 | Real-time use                                | 🟡 the prototype runs live on a webcam                    |
-| 19 | Backend (server, database)                   | ⬜ not started                                            |
-| 20 | Deployment                                   | ⬜ not started                                            |
+| 7  | Exercise recognition                         | ✅ model B in the app, for the physiotherapist (a trial)  |
+| 8  | Rep segmentation                             | ✅ live counter in the web app, cutter in phase 4         |
+| 9  | Phase detection                              | 🟡 model F1 (rules on the main angle); research, not in the app |
+| 10 | Feature extraction                           | ✅ phase 6, ported to the browser                         |
+| 11 | Form assessment (right / wrong)              | ✅ the rules decide; model A's form score per rep         |
+| 12 | Mistake classification                       | 🟡 the rules name mistakes; C1 research; C2 cancelled     |
+| 13 | When the mistake happens                     | 🟡 model F2 on KERAAL, research only                      |
+| 14 | Severity                                     | ⬜ not done (tables for the physiotherapist to agree)     |
+| 15 | Form score                                   | ✅ session score, model A per rep, model D clinical score |
+| 16 | Feedback knowledge base                      | ✅ the exercise library in the database (English + Arabic) |
+| 17 | Feedback in natural language (LLM summaries) | ✅ Claude writes the summary when a key is set; template otherwise |
+| 18 | Real-time use                                | ✅ the web app runs live in the browser                   |
+| 19 | Backend (server, database)                   | ✅ FastAPI + PostgreSQL                                   |
+| 20 | Deployment                                   | ✅ Railway, live since 12 November 2026                   |
 
-**Next steps:**
+**Still open:**
 
-1. **Test on real people:** the team first, then volunteers.
-2. **Train the models:** recognise the exercise, judge each repetition, name the mistake. Simple baselines
-   come first, chosen with the person-grouped folds. The test people are used once, at the end, plus
-   MobiPhysio as the external test.
-3. **Grow to 5 exercises in the browser:** add a forward arm raise and sit-to-stand.
-4. **Build the portals:** patient and therapist dashboards, plans, pain log, alerts, and summaries in
-   Arabic and English.
-5. **Measure everything:** a goniometer study, test videos, speed tests and a volunteer survey.
-6. **A physiotherapist reviews every threshold** before any patient uses the app.
+1. **Test on real people:** the team first, then volunteers, on the live site.
+2. **Measure the remaining targets:** a goniometer study, rep counting on real people, speed tests and a
+   volunteer survey. The phone tests with our own videos were cancelled on 3 December 2026.
+3. **A physiotherapist reviews every threshold** and a sample of the AI summaries before any patient uses the
+   app.
 
 ---
 
