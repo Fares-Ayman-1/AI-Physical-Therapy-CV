@@ -23,7 +23,7 @@ from app.models import (
     SessionSummary,
     User,
 )
-from app.services import alert_service, auth_service
+from app.services import alert_service, auth_service, llm_summary
 from app.services.common import TZ, error_texts, exercise_names, session_query, week_of
 from app.services.exercise_service import error_ids_by_code
 
@@ -38,7 +38,8 @@ def _best(peaks: list, direction: str | None):
 
 
 def _summaries(exercise: Exercise, names: dict, total: int, correct: int, best, target, top_error) -> dict:
-    """Plain-language summaries in both languages, written from the numbers only (no language model yet)."""
+    """The template summaries in both languages, from the numbers only: used when the language model is off or its
+    text fails a check (llm_summary)."""
     en_name, ar_name = names["en"], names["ar"]
     en = [f"You finished {en_name.lower()}: {total} reps, {correct} correct."]
     ar = [f"أنهيت تمرين {ar_name}: {total} تكرارًا، منها {correct} صحيحًا."]
@@ -102,14 +103,19 @@ def create_session(db: Session, patient: User, data) -> tuple[dict, bool]:
     db.add(session)
 
     counts = Counter(m for r in data.reps for m in r.mistakes)
-    top = None
-    if counts:
-        top_id = codes[counts.most_common(1)[0][0]]
-        top = {lang: error_texts(db, lang)[top_id][1] for lang in ("en", "ar")}
+    texts = {lang: error_texts(db, lang) for lang in ("en", "ar")}
+    # most frequent first: the label and the patient's advice of each mistake, in both languages
+    ranked = [{"code": code, "reps": n, "label": {lang: texts[lang][codes[code]][0] for lang in texts},
+               "advice": {lang: texts[lang][codes[code]][1] for lang in texts}} for code, n in counts.most_common()]
+    top = ranked[0]["advice"] if ranked else None
     names = {lang: exercise_names(db, lang).get(exercise.id, exercise.code) for lang in ("en", "ar")}
-    for lang, body in _summaries(exercise, names, session.reps_total, session.reps_correct, best, row.target_angle,
-                                 top).items():
-        db.add(SessionSummary(session_id=session.id, lang=lang, body=body, generated_by=SUMMARY_VERSION))
+    template = _summaries(exercise, names, session.reps_total, session.reps_correct, best, row.target_angle, top)
+    facts = llm_summary.facts(names, data.status, session.reps_total, session.reps_correct, best, row.target_angle,
+                              [{"en": f"{m['label']['en']}: {m['advice']['en']}",
+                                "ar": f"{m['label']['ar']}: {m['advice']['ar']}", "reps": m["reps"]} for m in ranked])
+    bodies, generated_by = llm_summary.write(facts, template, SUMMARY_VERSION)
+    for lang, body in bodies.items():
+        db.add(SessionSummary(session_id=session.id, lang=lang, body=body, generated_by=generated_by))
     db.flush()
     alert_service.after_session(db, patient.id, session, exercise.code, direction)
     try:

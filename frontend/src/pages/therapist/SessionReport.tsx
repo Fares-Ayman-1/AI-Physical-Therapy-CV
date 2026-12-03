@@ -21,7 +21,7 @@ import { localeHref } from '../../i18n/href'
 import { useLang } from '../../i18n/useLang'
 import { usePageTitle } from '../../usePageTitle'
 import { QueryView } from '../patient/common'
-import { painBand, useAngle } from '../patient/helpers'
+import { painBand, useAngle, writtenKey } from '../patient/helpers'
 import { Metric, TherapistPrivacy } from './common'
 import './therapist.css'
 
@@ -225,7 +225,7 @@ function ReportView({ report }: { report: Report }) {
           {report.summary ? (
             <section className="tp-card card" aria-labelledby="summary-title">
               <h2 id="summary-title">{t('therapist.report.patientSummary')}</h2>
-              <p className="tp-muted">{t('patient.summary.written')}</p>
+              <p className="tp-muted">{t(writtenKey(report.summary.generated_by))}</p>
               <blockquote className="pt-quote" lang={report.summary.lang} dir={report.summary.lang === 'ar' ? 'rtl' : 'ltr'}>
                 {report.summary.body}
               </blockquote>

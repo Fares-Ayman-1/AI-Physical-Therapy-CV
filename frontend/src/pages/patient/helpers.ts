@@ -20,6 +20,10 @@ export function greetingKey(now = new Date()): string {
 
 export const firstName = (fullName: string) => fullName.split(/\s+/).filter((w) => !w.endsWith('.'))[0] ?? fullName
 
+/** Who wrote a session summary: the template ("summary-template-…") or the language model (its model and prompt). */
+export const writtenKey = (generatedBy: string | undefined) =>
+  !generatedBy || generatedBy.startsWith('summary-template') ? 'patient.summary.written' : 'patient.summary.writtenAi'
+
 export const STOP_PAIN = 7
 
 /** "none" 0, "mild" 1-3, "moderate" 4-6, "severe" 7-10 (the bands on the design's scale). */

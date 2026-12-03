@@ -485,6 +485,7 @@
       "mistakeReps_other": "{{count}} reps ({{reps}})",
       "yours": "Your summary",
       "written": "Written automatically from your numbers",
+      "writtenAi": "Written by AI (Claude) from your numbers only; your physiotherapist has the final word",
       "readIn_ar": "Read in Arabic (اقرأ بالعربية)",
       "readIn_en": "Read in English",
       "sent": "Sent to {{therapist}}. Only numbers were shared; your video never left your device.",

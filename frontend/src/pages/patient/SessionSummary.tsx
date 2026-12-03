@@ -17,7 +17,7 @@ import type { SessionVideo } from '../../live/recording'
 import { forgetVideo, getVideo, saveVideo } from '../../live/recording'
 import { usePageTitle } from '../../usePageTitle'
 import { PageBar, QueryView, RepStrip } from './common'
-import { painBand, useAngle } from './helpers'
+import { painBand, useAngle, writtenKey } from './helpers'
 import './patient.css'
 
 export function SessionSummary() {
@@ -156,7 +156,7 @@ function Summary({ report }: { report: SessionReport }) {
       {summary || loadingOther ? (
         <section className="pt-block card" aria-labelledby="text-title">
           <h2 id="text-title">{t('patient.summary.yours')}</h2>
-          <p className="pt-chip">{t('patient.summary.written')}</p>
+          <p className="pt-chip">{t(writtenKey(summary?.generated_by ?? report.summary?.generated_by))}</p>
           <blockquote className="pt-quote" lang={summaryLang} dir={summaryLang === 'ar' ? 'rtl' : 'ltr'}>
             {summary?.body ?? t('app.loading')}
           </blockquote>

@@ -28,6 +28,9 @@ FastAPI + SQLAlchemy 2.0 + Alembic + PostgreSQL. How to run it: `../CONVENTIONS.
 - **One server for now:** rate-limit counters and the daily alert job live in the process (`TODO-PRODUCTION.md`).
 - **Logs** go to stdout. They never hold passwords, tokens, e-mail bodies or database row values.
 - **Lint and tests:** `ruff check .` and `pytest` (the same as `.github/workflows/ci.yml`).
+- **AI session summaries:** set `ANTHROPIC_API_KEY` to let Claude write them (`app/services/llm_summary.py`);
+  without it the template does. After any change to the prompt or the model, run
+  `python -m scripts.summary_eval` (32 fixed sessions, a few cents) and keep every case passing.
 
 ## Deployment (Railway)
 

@@ -12,4 +12,5 @@ PyJWT==2.15.1
 slowapi==0.1.10
 APScheduler==3.11.3
 sentry-sdk==2.74.0  # error tracking; off unless SENTRY_DSN is set
+anthropic==2.16.0  # session summaries written by Claude; off unless ANTHROPIC_API_KEY is set
 tzdata==2026.6  # time zones (Africa/Cairo) on Windows and slim containers

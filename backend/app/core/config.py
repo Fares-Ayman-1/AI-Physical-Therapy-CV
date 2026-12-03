@@ -68,6 +68,13 @@ class Settings(BaseSettings):
     # https://storage.googleapis.com, which then has to be listed here.
     csp_connect_extra: str = ""
 
+    # Session summaries written by a language model (Claude). Empty key: off, the template writes them. Only the
+    # session's numbers and the exercise's own texts are sent, never a name or an id; any failure falls back to the
+    # template.
+    anthropic_api_key: str = ""
+    summary_model: str = "claude-haiku-5-5"
+    summary_timeout_seconds: float = 8.0
+
     enable_scheduler: bool = True
 
     @field_validator("database_url")
