@@ -34,3 +34,6 @@ backend/.venv/
 node_modules/
 frontend/dist/
 *.tsbuildinfo
+
+# the team's own phone recordings (consent forms apply; never committed)
+data/10_own_recordings/
