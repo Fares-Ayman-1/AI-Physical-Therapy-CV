@@ -87,9 +87,13 @@ def test_refresh_rotates_and_a_reused_token_ends_the_login(client, db):
     assert r.status_code == 200 and r.json()["access_token"]
     second = client.cookies.get("refresh_token")
     assert second and second != first
+    # Replace the cookie rather than add a second one: with two cookies of the same name, which one the server reads
+    # depends on the cookie jar's order.
+    client.cookies.clear()
     client.cookies.set("refresh_token", first, path="/api/v1/auth")  # an attacker replays the old cookie
     r = client.post(f"{API}/auth/refresh")
     assert r.status_code == 401 and r.json()["error"]["code"] == "token_reused"
+    client.cookies.clear()
     client.cookies.set("refresh_token", second, path="/api/v1/auth")  # the whole family is now revoked
     assert client.post(f"{API}/auth/refresh").status_code == 401
     assert t  # the access token itself is short-lived and simply expires
