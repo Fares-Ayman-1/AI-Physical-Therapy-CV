@@ -714,6 +714,9 @@
       "aiExerciseHint": "The exercise this rep looks like to the AI model, with its probability. A trial: on phone videos it recognised about two thirds of shoulder abductions; the patient does not see it.",
       "aiMovement": "Movement (AI)",
       "aiMovementHint": "How normal the movement looks for the planned exercise, 0-100 (low = unusual). A trial; the patient does not see it and it raises no alert.",
+      "clinical": "Clinical score (AI)",
+      "clinicalValue": "{{score}} / 50",
+      "clinicalSub": "A trial on KIMORE's clinical scale (10-50): weak on squats and on phone video",
       "aiClasses": {
         "squat": "Squat",
         "sit_to_stand": "Sit-to-stand",

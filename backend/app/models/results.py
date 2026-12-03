@@ -37,6 +37,8 @@ class ExerciseSession(TimestampMixin, Base):
     avg_fps: Mapped[Decimal | None] = mapped_column(Numeric(5, 1))
     rules_version: Mapped[int]
     model_version: Mapped[str | None]  # empty while only rules are used
+    # model D (KIMORE's clinical score, 10-50) for a mini squat or shoulder raise; physiotherapist only, a trial
+    clinical_score: Mapped[Decimal | None] = mapped_column(Numeric(3, 1))
     received_at: Mapped[dt.datetime] = mapped_column(server_default=func.now())
 
     reps: Mapped[list["RepResult"]] = relationship(
@@ -54,6 +56,7 @@ class ExerciseSession(TimestampMixin, Base):
         between("best_angle", 0, 180),
         between("score", 0, 100),
         CheckConstraint("avg_fps > 0", name="avg_fps_positive"),
+        between("clinical_score", 0, 50),
     )
 
 

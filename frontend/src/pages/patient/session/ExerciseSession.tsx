@@ -26,6 +26,7 @@ import { isCorrect } from '../../../live/engine/session'
 import { ExerciseTracker } from '../../../live/engine/tracker'
 import { drawOverlay, overlayColors } from '../../../live/overlay'
 import { getConfidenceModel, getRecognitionModel, type Recognised } from '../../../live/model/advanced'
+import { getClinicalModel, type Rep as ClinicalRep } from '../../../live/model/clinical'
 import { BUNDLE, getQualityModel } from '../../../live/model/quality'
 import { send } from '../../../live/pending'
 import { canRecord, keepVideo, VideoRecorder } from '../../../live/recording'
@@ -128,6 +129,8 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
   // models B and E per rep, saved for the physiotherapist only (the patient sees neither; phase 11 decision)
   const modelExercise = useRef(new Map<number, Recognised>())
   const modelConfidence = useRef(new Map<number, number>())
+  // each rep's numbers, for model D's clinical score at the end (mini squat and shoulder raises; physiotherapist only)
+  const repNumbers = useRef(new Map<number, ClinicalRep>())
   const [lastForm, setLastForm] = useState<{ rep: number; quality: number } | null>(null)
   // the patient's own video: recorded on this device while exercising, offered for saving on the summary page
   const camera = useRef<MediaStream | null>(null)
@@ -233,6 +236,7 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
         setReps((old) => [...old, rep])
         const features = res.features
         if (features) {
+          repNumbers.current.set(rep.number, { summary: features.summary, durationS: features.durationS })
           qualityJobs.current.push(getQualityModel()
             .then((m) => m.quality(features, detail.code, detail.camera_view))
             .then((q) => {
@@ -292,6 +296,7 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
       void getQualityModel().catch(() => undefined) // downloaded while the patient gets into position
       void getRecognitionModel().catch(() => undefined)
       void getConfidenceModel().catch(() => undefined)
+      void getClinicalModel().catch(() => undefined)
     })()
 
     return () => {
@@ -374,6 +379,14 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
     await Promise.race([Promise.allSettled(qualityJobs.current), new Promise((r) => window.setTimeout(r, 3000))])
     const ai = modelQuality.current
     recorded.current ??= await recorder.current.stop()
+    // model D: KIMORE's clinical score of the session's reps in order (null for other exercises or too few reps)
+    const clinicalReps = done.map((r) => repNumbers.current.get(r.number)).filter((r): r is ClinicalRep => !!r)
+    const clinical = ai.size && clinicalReps.length
+      ? await Promise.race([
+        getClinicalModel().then((m) => m.sessionScore(detail.code, clinicalReps)).catch(() => null),
+        new Promise<null>((r) => window.setTimeout(() => r(null), 3000)),
+      ])
+      : null
     const tm = timing.current
     payload.current ??= {
       client_id: crypto.randomUUID(),
@@ -385,6 +398,7 @@ function SessionRunner({ row, detail, back, voiceOn, speed }: {
       avg_fps: tm.liveSeconds > 1 ? Math.min(240, Math.round((tm.frames / tm.liveSeconds) * 10) / 10) : null,
       rules_version: detail.rules_version,
       model_version: ai.size ? `${POSE_SHORT} · ${BUNDLE}` : MODEL_VERSION,
+      clinical_score: clinical,
       reps: done.map((r) => ({
         set_no: r.setNo,
         rep_no: r.repNo,

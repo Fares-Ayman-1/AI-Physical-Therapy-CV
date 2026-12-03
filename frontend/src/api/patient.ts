@@ -129,6 +129,8 @@ export type SessionIn = {
   avg_fps: number | null
   rules_version: number
   model_version: string
+  /** model D: KIMORE's clinical score (10-50) of a mini squat or shoulder-raise session */
+  clinical_score?: number | null
   reps: RepIn[]
 }
 
@@ -149,6 +151,8 @@ export type SessionReport = {
   best_angle: number | null
   target_angle: number | null
   score: number
+  /** model D, filled for the physiotherapist only (KIMORE's scale, 10-50) */
+  clinical_score: number | null
   pain: number | null
   reps: {
     rep: number; set_no: number; rep_no: number; peak_angle: number; is_correct: boolean; mistakes: string[]

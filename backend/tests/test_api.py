@@ -193,6 +193,22 @@ def test_models_b_and_e_are_shown_to_the_physiotherapist_only(client, db):
     assert own[0]["quality"] == 80.0                         # the patient keeps the form score
 
 
+def test_model_d_score_is_shown_to_the_physiotherapist_only(client, db):
+    t = therapist(db, client)
+    p = patient(client, t)
+    plan = active_plan(client, db, t, p)
+    body = session_body(plan)
+    body["model_version"] = "pose_lite/float16/1 · tv 1.2.2 · models-2026-11-28"
+    body["clinical_score"] = 38.4
+    s = client.post(f"{API}/sessions", headers=p["headers"], json=body)
+    assert s.status_code == 201, s.json()
+    assert client.get(f"{API}/sessions/{s.json()['id']}", headers=t["headers"]).json()["clinical_score"] == 38.4
+    assert client.get(f"{API}/sessions/{s.json()['id']}", headers=p["headers"]).json()["clinical_score"] is None
+    too_high = session_body(plan, started=dt.datetime.now(dt.UTC) - dt.timedelta(minutes=40))
+    too_high["clinical_score"] = 51
+    assert client.post(f"{API}/sessions", headers=p["headers"], json=too_high).status_code == 422
+
+
 def test_models_b_and_e_answers_are_checked(client, db):
     t = therapist(db, client)
     p = patient(client, t)

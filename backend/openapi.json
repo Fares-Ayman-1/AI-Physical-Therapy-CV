@@ -4810,6 +4810,27 @@
             ],
             "title": "Model Version"
           },
+          "clinical_score": {
+            "anyOf": [
+              {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ],
+                "ge": 0,
+                "le": 50
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clinical Score",
+            "description": "Model D: KIMORE's clinical score (10-50) of a mini squat or shoulder-raise session; physiotherapist only."
+          },
           "reps": {
             "items": {
               "$ref": "#/components/schemas/RepIn"
@@ -5038,6 +5059,18 @@
           "score": {
             "type": "number",
             "title": "Score"
+          },
+          "clinical_score": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clinical Score",
+            "description": "Physiotherapist only: model D's clinical score (KIMORE's scale, 10-50), a trial; null otherwise."
           },
           "pain": {
             "anyOf": [

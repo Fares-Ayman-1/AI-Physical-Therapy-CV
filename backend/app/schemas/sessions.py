@@ -45,6 +45,9 @@ class SessionIn(In):
     avg_fps: Num | None = Field(None, gt=0, le=240)
     rules_version: int = Field(ge=1, le=10_000)
     model_version: str | None = Field(None, max_length=60)
+    clinical_score: Angle | None = Field(None, ge=0, le=50,
+                                         description="Model D: KIMORE's clinical score (10-50) of a mini squat or "
+                                                     "shoulder-raise session; physiotherapist only.")
     reps: list[RepIn] = Field(max_length=500)
 
     @model_validator(mode="after")
@@ -119,6 +122,8 @@ class SessionReportOut(Out):
     best_angle: Num | None
     target_angle: Num | None
     score: Num
+    clinical_score: Num | None = Field(None, description="Physiotherapist only: model D's "
+                                      "clinical score (KIMORE's scale, 10-50), a trial; null otherwise.")
     pain: int | None
     reps: list[RepOut]
     mistakes: list[MistakeCount]
