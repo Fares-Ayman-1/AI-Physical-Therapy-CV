@@ -37,3 +37,6 @@ frontend/dist/
 
 # Railway SDK for .railway/railway.ts
 .railway/node_modules/
+
+# the team's own phone recordings (consent forms apply; never committed)
+data/10_own_recordings/
