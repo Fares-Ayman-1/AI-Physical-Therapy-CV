@@ -301,6 +301,15 @@ KIMORE's set numbers over the reps in groups of 5 and shows the physiotherapist 
 test, and the report says so next to the number. Its export uses ONNX's older tree operator, because onnxruntime 1.22
 summed this model's trees wrongly with the newer one.
 
+**AI session summaries** joined on 3 December 2026. They use a language model, not one of our trained models:
+after the session is saved, the server sends Claude (Anthropic's `claude-haiku-5-5`) the session's numbers and the
+exercise's own mistake texts, never a name, an id or a date, and gets back a short summary in English and Arabic.
+Every answer is checked before it is used: each number in the text must come from the session, each text must be in
+its own language, and its length must be sensible. If the model is off, slow, refuses or fails a check, the fixed
+template writes the summary, as before. The text is labelled "Written by AI" for the patient and the
+physiotherapist, and a script runs the prompt on 32 fixed sessions after every change. It is off until the API
+key is set on the server.
+
 ## 10. Limits and next steps
 
 **Limits we know about:**
