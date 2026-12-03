@@ -555,9 +555,10 @@ def report(pred: dict, res: dict, seconds: float) -> list[str]:
                                                     "almost never"))])), "",
           "KIMORE test squats by group (chosen):", "", md_table(e["kimore"]), "",
           "## What the test does not cover", "",
-          "- The team's own phone videos (the guide's real external test for A, B, C2 and E): not recorded yet.",
-          "- Model C2 (the app's mistake codes) needs those recordings; model F's networks were not chosen "
-          "(phase 9), so F has no test here.",
+          "- The team's own phone videos (the guide's planned external test for A, B, C2 and E): cancelled on "
+          "3 December 2026, so MobiPhysio is the only phone-video check.",
+          "- Model C2 (the app's mistake codes) was cancelled with those recordings; model F's networks were not "
+          "chosen (phase 9), so F has no test here.",
           "- Times per rep in the browser: measured in phase 5 for the exported models only.", ""]
     return md
 

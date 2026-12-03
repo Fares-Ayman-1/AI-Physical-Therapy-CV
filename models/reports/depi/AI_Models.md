@@ -31,7 +31,7 @@ The trained models add what rules cannot see. The project plan names six of them
 |-------|---------------------|---------------------------|
 | **A** rep quality | Was this repetition done right? | **In the app** since 13 Nov: a form score 0-100 per rep, shown to the patient and the physiotherapist |
 | **B** exercise recognition | Which exercise is the patient doing? | **In the app** since 28 Nov, for the physiotherapist's report only |
-| **C** mistake type | Which mistake was made? | C1 (public KERAAL data): a research result; C2 (the app's own mistake codes) needs the team's own recordings |
+| **C** mistake type | Which mistake was made? | C1 (public KERAAL data): a research result; C2 (the app's own mistake codes, on the team's own recordings): cancelled |
 | **D** clinical score | What clinical score would this set get? | **In the app** since 3 Dec, for the physiotherapist only: mini squat and shoulder raises |
 | **E** movement confidence | Does this rep look like a normal rep of the planned exercise? | **In the app** since 28 Nov, for the physiotherapist's report only; its alert stays off |
 | **F** phases and timing | Where in the rep are we? When did the mistake happen? | Research: the rules stay better than the networks tried |
@@ -176,8 +176,9 @@ error codes, and one of them has 125 of the 206 reps).
 **A shortcut found:** in the groups whose codes are explained, each exercise has almost one code, so the
 models partly learn *which group* a person belongs to. On the volunteers who made all three mistakes on
 purpose, logistic regression is below chance (0.30); only the 1D-CNN is clearly above it (0.45). C1 is
-therefore a research result: it shows the method that **model C2** will use on the team's own recordings,
-where every person makes every mistake and every mistake code is the app's own.
+therefore a research result. **Model C2**, which would have used this method on the team's own recordings
+with the app's own mistake codes, was cancelled with those recordings (section 10), so no mistake-type model
+runs in the app; the app's mistake rules name the mistakes.
 
 ## 7. Models D, E and F
 
@@ -233,7 +234,7 @@ alarms on 10-rep sessions of normal reps at 4.3 % (aim: under 5 %).
   the whole rep; a live network sees only the past); the honest test needs 50 reps labelled by hand.
 - **F2, mistake timing** (KERAAL's marked error times, 64 incorrect reps of 6 people): a network overlaps
   the true mistake by 0.09 on average, less than simply taking the exercise's average mistake time (0.15).
-  Too little data: the timing model for the app needs the team's own recordings.
+  Too little data, and with the team's own recordings cancelled there is no timing model for the app.
 
 ## 8. The final test
 
@@ -312,13 +313,15 @@ summed this model's trees wrongly with the newer one.
   verdict.
 - KERAAL's test people are mainly one person; ExeCheck has one test person.
 
+**Cancelled (3 December 2026): the team's own phone videos.** They were planned as the real phone test of
+A, B and E, the data for model C2 (the app's own mistake codes) and the data to recalibrate E's alert on phone
+video. The project ends without them, so MobiPhysio (section 8) is the only phone-video evidence. That is why
+models B, D and E stay a trial shown only to the physiotherapist and E's alert stays off.
+
 **Next:**
 
-1. **The team's own phone videos**, with written consent from everyone filmed: the real external test for
-   A, B and E, the data for model C2 (the app's own mistake codes) and for recalibrating E's alert on phone
-   data.
-2. 50 repetitions labelled by hand for model F1.
-3. The D2 weights to the physiotherapist.
+1. 50 repetitions labelled by hand for model F1.
+2. The D2 weights to the physiotherapist.
 
 ## Appendix: model cards
 
@@ -421,7 +424,7 @@ Date: 2026-11-28. Numbers: section 8 (test people, used once).
 
 ### Model C1, KERAAL error types (research)
 
-**Purpose.** Research only: which of KERAAL's three error codes an incorrect rep has. Not used by the app (KERAAL's codes are not the app's mistake codes; model C2 needs the team's recordings).
+**Purpose.** Research only: which of KERAAL's three error codes an incorrect rep has. Not used by the app (KERAAL's codes are not the app's mistake codes; model C2, on the team's recordings, was cancelled).
 
 **model_version:** `mistakes-c1-1.0` (phase 8, C1-1 logistic regression, C = 0.01, one model per exercise).
 
