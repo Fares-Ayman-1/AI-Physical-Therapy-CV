@@ -83,3 +83,11 @@ def test_arabic_digits_are_checked_like_western_ones():
     en_ok = "You did 10 reps and 9 were correct; best angle 95° against a target of 100°. Tell your physio about pain."
     assert llm_summary.check(facts, {"en": en_ok, "ar": ar_ok}) is None
     assert llm_summary.check(facts, {"en": en_ok, "ar": ar_ok.replace("٩٥", "٩٧")}) is not None
+
+
+def test_a_pose_error_is_never_the_best_angle():
+    """A real test (3 December 2026) saved 7° as an elbow's best angle: peaks under MIN_ANGLE are pose errors."""
+    from app.services.session_service import _best
+    assert _best([62, 7, 48, 55], "decrease") == 48
+    assert _best([7, 12], "decrease") is None
+    assert _best([150, 165, 160], "increase") == 165

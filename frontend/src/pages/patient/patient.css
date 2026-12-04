@@ -793,6 +793,12 @@ html[data-text-size='extra_large'] :is(.p-main, .pt-page > main) {
   gap: var(--space-1);
 }
 
+.pt-pain__needed {
+  justify-content: center;
+  margin-block-start: calc(var(--space-3) - var(--space-5));
+  text-align: center;
+}
+
 .pt-textarea {
   min-block-size: 96px;
   padding-block: var(--space-3);
