@@ -48,7 +48,7 @@ graduation version). Services: `web` (this app) and `Postgres`.
 - **Each deploy:** a push to `web-app` that touches the app. Railway waits for the CI checks, builds the image, runs
   `python scripts/release.py` (migrations, then the reference data) and switches traffic only when
   `GET /api/v1/health` answers 200. A failed pre-deploy or health check leaves the running version serving.
-- **Which version is live:** `curl https://web-production-bafc1422.up.railway.app/api/v1/health` shows the first 12
+- **Which version is live:** `curl https://physical-therapy.quantro--ai.com/api/v1/health` shows the first 12
   characters of the git commit (`version`).
 - **E-mail:** the Gmail API (`EMAIL_BACKEND=gmail`), as the Gmail account that ran `scripts/gmail_token.py`.
 

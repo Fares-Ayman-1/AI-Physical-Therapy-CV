@@ -27,7 +27,7 @@ export default defineRailway(() => {
     },
     env: {
       ENVIRONMENT: "production",
-      APP_URL: "https://web-production-bafc1422.up.railway.app",
+      APP_URL: "https://physical-therapy.quantro--ai.com",
       DATABASE_URL: preserve(), // ${{Postgres.DATABASE_URL}}
       JWT_SECRET: preserve(),
       EMAIL_BACKEND: "gmail",
