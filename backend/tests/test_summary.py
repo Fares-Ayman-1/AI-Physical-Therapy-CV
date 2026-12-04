@@ -46,8 +46,11 @@ def test_without_a_key_the_template_writes_the_summary(client, db, monkeypatch):
 
 def test_the_model_writes_both_languages_from_the_numbers_only(client, db, model):
     s, p = _save(client, db)
-    assert s["summary"]["body"] == GOOD["en"]
-    assert s["summary"]["generated_by"] == f"{settings.summary_model} · {llm_summary.PROMPT_VERSION}"
+    # saving answers with the template at once; the model's text replaces it after the answer is sent
+    assert s["summary"]["generated_by"] == "summary-template-v1"
+    en = client.get(f"{API}/sessions/{s['id']}?lang=en", headers=p["headers"]).json()["summary"]
+    assert en["body"] == GOOD["en"]
+    assert en["generated_by"] == f"{settings.summary_model} · {llm_summary.PROMPT_VERSION}"
     ar = client.get(f"{API}/sessions/{s['id']}?lang=ar", headers=p["headers"]).json()["summary"]
     assert ar["body"] == GOOD["ar"]
     facts = model["sent"][0]
@@ -67,13 +70,30 @@ def test_the_model_writes_both_languages_from_the_numbers_only(client, db, model
 ])
 def test_an_answer_that_fails_a_check_falls_back_to_the_template(client, db, model, bad):
     model["texts"] = bad
-    s, _ = _save(client, db)
-    assert s["summary"]["generated_by"] == "summary-template-v1"
+    s, p = _save(client, db)
+    assert len(model["sent"]) == 1
+    after = client.get(f"{API}/sessions/{s['id']}", headers=p["headers"]).json()["summary"]
+    assert after["generated_by"] == "summary-template-v1"
 
 
 def test_no_answer_falls_back_to_the_template(client, db, model):
     model["texts"] = None                                                # unreachable, refused or timed out
+    s, p = _save(client, db)
+    after = client.get(f"{API}/sessions/{s['id']}", headers=p["headers"]).json()["summary"]
+    assert after["generated_by"] == "summary-template-v1"
+
+
+def test_saving_never_waits_for_the_model(client, db, model, monkeypatch):
+    """A real test (3 December 2026) waited about 30 s on "Saving your results": saving only queues the model's
+    summary for after the answer is sent, and answers with the template."""
+    from fastapi import BackgroundTasks
+
+    from app.services import session_service
+    queued = []
+    monkeypatch.setattr(BackgroundTasks, "add_task", lambda self, fn, *args, **kw: queued.append(fn))
     s, _ = _save(client, db)
+    assert model["sent"] == []                                           # not asked while saving
+    assert queued == [session_service.rewrite_summary]
     assert s["summary"]["generated_by"] == "summary-template-v1"
 
 

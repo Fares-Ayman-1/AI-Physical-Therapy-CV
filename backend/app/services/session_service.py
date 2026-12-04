@@ -9,6 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload
 
+from app.core.database import SessionLocal
 from app.core.errors import AppError, not_found
 from app.models import (
     Exercise,
@@ -63,8 +64,27 @@ def _summaries(exercise: Exercise, names: dict, total: int, correct: int, best, 
     return {"en": " ".join(en), "ar": " ".join(ar)}
 
 
-def create_session(db: Session, patient: User, data) -> tuple[dict, bool]:
-    """Returns (report, created). Sending the same client_id again returns the saved session unchanged."""
+def new_session() -> Session:
+    """A database session of its own, for work done after the answer is sent. Tests replace this function."""
+    return SessionLocal()
+
+
+def rewrite_summary(session_id: uuid.UUID, facts: dict, template: dict) -> None:
+    """After the answer is sent: the language model's summary replaces the template when it passes the checks."""
+    bodies, generated_by = llm_summary.write(facts, template, SUMMARY_VERSION)
+    if generated_by == SUMMARY_VERSION:
+        return
+    with new_session() as db:
+        for lang, body in bodies.items():
+            row = db.get(SessionSummary, (session_id, lang))
+            if row is not None:
+                row.body, row.generated_by = body, generated_by
+        db.commit()
+
+
+def create_session(db: Session, patient: User, data, later=None) -> tuple[dict, bool]:
+    """Returns (report, created). Sending the same client_id again returns the saved session unchanged.
+    later(fn, *args): runs fn after the answer is sent (the router's background tasks); None skips the model."""
     if auth_service.needs_consent(db, patient):
         raise _no_consent()
     saved = _saved(db, patient, data.client_id)
@@ -119,9 +139,12 @@ def create_session(db: Session, patient: User, data) -> tuple[dict, bool]:
     facts = llm_summary.facts(names, data.status, session.reps_total, session.reps_correct, best, row.target_angle,
                               [{"en": f"{m['label']['en']}: {m['advice']['en']}",
                                 "ar": f"{m['label']['ar']}: {m['advice']['ar']}", "reps": m["reps"]} for m in ranked])
-    bodies, generated_by = llm_summary.write(facts, template, SUMMARY_VERSION)
-    for lang, body in bodies.items():
-        db.add(SessionSummary(session_id=session.id, lang=lang, body=body, generated_by=generated_by))
+    # The template first, so saving never waits for the language model; it rewrites the summary after the answer
+    # is sent (rewrite_summary). A real test (3 December 2026) waited about 30 s on "Saving your results".
+    for lang, body in template.items():
+        db.add(SessionSummary(session_id=session.id, lang=lang, body=body, generated_by=SUMMARY_VERSION))
+    if later is not None and llm_summary.enabled():
+        later(rewrite_summary, session.id, facts, template)
     db.flush()
     alert_service.after_session(db, patient.id, session, exercise.code, direction)
     try:

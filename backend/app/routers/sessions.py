@@ -1,6 +1,6 @@
 import uuid
 
-from fastapi import APIRouter, Response, status
+from fastapi import APIRouter, BackgroundTasks, Response, status
 
 from app.core.deps import DB, CurrentUser, Patient
 from app.schemas.common import Lang
@@ -15,8 +15,9 @@ router = APIRouter(prefix="/sessions", tags=["sessions"])
              summary="Save a finished exercise (patients); sending the same client_id again returns 200",
              responses={200: {"description": "Already saved (same client_id)"}, 404: {"description": "not_found"},
                         422: {"description": "validation_error, unknown_mistake, too_many_sets, time_in_future"}})
-def create_session(body: SessionIn, patient: Patient, db: DB, response: Response):
-    report, created = session_service.create_session(db, patient, body)
+def create_session(body: SessionIn, patient: Patient, db: DB, response: Response, background: BackgroundTasks):
+    # the language model's summary is written after this answer is sent; until then the template's is saved
+    report, created = session_service.create_session(db, patient, body, later=background.add_task)
     if not created:
         response.status_code = status.HTTP_200_OK
     return report

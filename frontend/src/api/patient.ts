@@ -222,7 +222,15 @@ export function useSessionReport(id: string | undefined, lang: Lang) {
     queryKey: ['session', id, lang],
     queryFn: () => api<SessionReport>(withLang(`/sessions/${id}`, lang)),
     enabled: Boolean(id),
+    // The AI summary is written just after saving: while a new session still has the template's, ask again
+    refetchInterval: (query) => (waitingForAiSummary(query.state.data) ? 3000 : false),
   })
+}
+
+/** A session that ended under a minute ago and still shows the template's summary may get the AI's any second. */
+export function waitingForAiSummary(report: SessionReport | undefined, now = Date.now()) {
+  if (!report?.summary || !report.summary.generated_by.startsWith('summary-template')) return false
+  return now - new Date(report.ended_at).getTime() < 60_000
 }
 
 export const giveConsent = () =>
