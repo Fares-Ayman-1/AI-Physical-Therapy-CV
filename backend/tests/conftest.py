@@ -75,12 +75,17 @@ def app():
 
 
 @pytest.fixture
-def client(app, db):
+def client(app, db, monkeypatch):
     """An API client whose requests use the test's rolled-back session, so API tests never leak rows."""
+    import contextlib
+
     from app.core.database import get_db
     from app.core.ratelimit import failed_logins
     from app.integrations.email_client import get_email_client
+    from app.services import session_service
     app.dependency_overrides[get_db] = lambda: db
+    # work done after the answer is sent (the model's summary) uses the same rolled-back session
+    monkeypatch.setattr(session_service, "new_session", lambda: contextlib.nullcontext(db))
     get_email_client().sent.clear()
     failed_logins.reset()
     with TestClient(app) as c:

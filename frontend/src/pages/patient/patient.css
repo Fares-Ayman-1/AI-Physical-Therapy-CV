@@ -137,6 +137,13 @@ html[data-text-size='extra_large'] :is(.p-main, .pt-page > main) {
   white-space: nowrap;
 }
 
+/* a chip holding a sentence (who wrote the summary): wraps on a narrow phone */
+.pt-chip--long {
+  justify-self: start;
+  border-radius: var(--radius-md);
+  white-space: normal;
+}
+
 .pt-chip--target {
   border-color: color-mix(in srgb, var(--color-accent) 50%, transparent);
   background: var(--color-warn-bg);
@@ -261,6 +268,7 @@ html[data-text-size='extra_large'] :is(.p-main, .pt-page > main) {
 
 .pt-block {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* a long line inside never widens the card past the screen */
   gap: var(--space-3);
   padding: var(--space-5);
 }
