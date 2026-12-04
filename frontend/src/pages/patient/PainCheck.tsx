@@ -101,7 +101,7 @@ export function PainCheck() {
             <div className="pt-pain__scale">
               {Array.from({ length: 11 }, (_, n) => (
                 <label key={n} className={`pt-pain__n pt-pain__n--${painBand(n)}${pain === n ? ' is-checked' : ''}`}>
-                  <input type="radio" name="pain" value={n} checked={pain === n} onChange={() => setPain(n)} />
+                  <input type="radio" name="pain" value={n} checked={pain === n} onChange={() => { setPain(n); setError(undefined) }} />
                   <span>{formatNumber(n, lang)}</span>
                 </label>
               ))}
@@ -134,10 +134,13 @@ export function PainCheck() {
               {error}
             </Notice>
           ) : null}
-          <Button type="submit" size="lg" block loading={busy}>
+          {/* Off until a number is chosen: in the first test on real people (3 December 2026) both testers pressed it
+              first, and the numbers had scrolled out of sight. */}
+          <Button type="submit" size="lg" block loading={busy} disabled={pain === null} aria-describedby={pain === null ? 'pain-needed' : undefined}>
             {t('patient.pain.save')}
             {busy ? null : <Icon icon={ArrowRight} directional />}
           </Button>
+          {pain === null ? <p id="pain-needed" className="field__hint pt-pain__needed">{t('patient.pain.needed')}</p> : null}
         </form>
 
         <Notice icon={BriefcaseMedical} title={t('patient.pain.ruleTitle', { n: formatNumber(STOP_PAIN, lang) })}>

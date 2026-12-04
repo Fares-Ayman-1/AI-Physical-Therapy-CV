@@ -457,6 +457,7 @@
       "notePlaceholder": "For example: my knee felt warm after the last set.",
       "noteCount": "{{n}} / {{max}}",
       "choose": "Please choose a number first.",
+      "needed": "Choose a number from 0 to 10 above to save.",
       "save": "Save and see my summary",
       "ruleTitle": "If your pain is {{n}} or more",
       "ruleBody": "Please stop for today and contact {{therapist}}. They are told automatically.",

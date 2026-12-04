@@ -31,7 +31,13 @@ SUMMARY_VERSION = "summary-template-v1"
 STOP_PAIN = 7
 
 
+MIN_ANGLE = 20  # the app's MIN_ANGLE (live/engine/counter.ts): under it the pose was wrong, not the joint
+
+
 def _best(peaks: list, direction: str | None):
+    """The best peak of the session. A peak under MIN_ANGLE is a pose error (a real test saved 7° for an elbow,
+    3 December 2026) and never counts as the best angle."""
+    peaks = [p for p in peaks if p >= MIN_ANGLE]
     if not peaks or direction not in ("increase", "decrease"):
         return None
     return max(peaks) if direction == "increase" else min(peaks)

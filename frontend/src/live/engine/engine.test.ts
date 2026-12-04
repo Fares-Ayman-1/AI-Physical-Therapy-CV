@@ -115,6 +115,22 @@ describe('live engine (ported from the prototype)', () => {
     expect(counter.count).toBe(0)
   })
 
+  it('keeps pose errors out of the peak angle', () => {
+    // An elbow curl from 160° down to 50° and back; frames 20-21 jump to 7° and frame 25 to 30° (pose errors).
+    const counter = new RepCounter('decrease', 120, 145, 0.8)
+    let rep = null
+    for (let i = 0; i <= 60; i++) {
+      let angle = 160 - 110 * bump(i / 60)
+      if (i === 20 || i === 21) angle = 7
+      if (i === 25) angle = 30
+      const event = counter.update(angle, i / FPS)
+      if (event?.kind === 'completed') rep = event.rep
+    }
+    expect(counter.count).toBe(1)
+    expect(rep!.peakAngle).toBeGreaterThan(49) // the real bottom (50°), not the 7° or the one-frame 30°
+    expect(rep!.peakAngle).toBeLessThan(52)
+  })
+
   it('judges a squat session', () => {
     const tracker = new ExerciseTracker(buildExercise(fromPrototype(squat as unknown as PrototypeFile)), MESSAGES)
     const plan: [number, number, number][] = [
